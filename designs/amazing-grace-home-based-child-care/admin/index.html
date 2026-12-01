@@ -114,9 +114,8 @@
 (function () {
   var API = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/rpc/";
   var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
-  var TEST = new URLSearchParams(location.search).has("test");
-  var SITE = TEST ? "amazing-grace-test" : "amazing-grace";
-  var STORE = TEST ? "ag-admin-test" : "ag-admin";
+  var SITE = "amazing-grace";
+  var STORE = "ag-admin";
   var $ = function (id) { return document.getElementById(id); };
   var pw = sessionStorage.getItem(STORE) || "";
 
@@ -196,11 +195,6 @@
 
   $("signout").addEventListener("click", function () { sessionStorage.removeItem(STORE); pw = ""; show(false); });
 
-  if (TEST) {
-    var t = document.createElement("div"); t.textContent = "TEST MODE: practice notices only. They show on the site link that ends in ?test, never on the real site.";
-    t.style.cssText = "background:#24548A;color:#fff;text-align:center;font-weight:800;font-size:14px;padding:8px 12px"; document.body.insertBefore(t, document.body.firstChild);
-    document.querySelector('.top a[href="../"]').href = "../?test";
-  }
   if (pw) load().catch(function () { show(false); }); else show(false);
 })();
 </script>
