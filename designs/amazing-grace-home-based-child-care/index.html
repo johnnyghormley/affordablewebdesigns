@@ -211,7 +211,8 @@
 <div class="notices" id="notices" role="region" aria-label="Notices"></div>
 <script>
 (function () {
-  var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq.amazing-grace&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
+  var SITE = /[?&]test/.test(location.search) ? "amazing-grace-test" : "amazing-grace";
+  var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq." + SITE + "&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
   var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
   function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
   function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
@@ -541,9 +542,10 @@
 <footer>
   <div class="wrap">
     <div><b>Amazing Grace</b><br>Home Based Child Care · Texas City, TX<br><span class="tl">A Safe Place to Learn, Play &amp; Thrive</span></div>
-    <div><a href="sms:4093725560">Text (409) 372-5560</a> · <a href="mailto:gydicker2@outlook.com">gydicker2@outlook.com</a><br>© 2026 Amazing Grace Home Based Child Care · <a class="admin" href="admin/">Admin login</a></div>
+    <div><a href="sms:4093725560">Text (409) 372-5560</a> · <a href="mailto:gydicker2@outlook.com">gydicker2@outlook.com</a><br>© 2026 Amazing Grace Home Based Child Care · <a class="admin" id="adminLink" href="admin/">Admin login</a></div>
   </div>
 </footer>
 
+<script>if (/[?&]test/.test(location.search)) { document.getElementById("adminLink").href = "admin/?test"; var t = document.createElement("div"); t.textContent = "TEST MODE: showing practice notices, not the real ones"; t.style.cssText = "background:#24548A;color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px"; document.body.insertBefore(t, document.body.firstChild); }</script>
 </body>
 </html>
