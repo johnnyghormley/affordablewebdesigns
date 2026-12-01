@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Amazing Grace Home Based Child Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #3B2A20; --muted: #7B6656; --line: #EADBC4; --paper: #FBF4E6; --white: #FFFDF8; --navy: #24548A; --gold: #F3C64F; --gold-d: #E3A23A; --wood-d: #5C3520; --coral: #E07A5F; --coral-d: #C25E45; --sage: #6F9E7A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; font-size: 16px; }
+  .top { background: var(--wood-d); color: #F1DEC4; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .top b { font-family: Lobster, cursive; font-weight: 400; font-size: 24px; color: var(--gold); }
+  .top a, .top button.link { color: var(--gold); font-weight: 800; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 0 0 6px; } h2 { font-size: 21px; font-weight: 900; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .card { background: var(--white); border: 2px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+  label { display: grid; gap: 6px; font-weight: 800; font-size: 14px; margin-bottom: 14px; }
+  label small { font-weight: 600; color: var(--muted); }
+  input, textarea, select { font: inherit; padding: 11px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--navy); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .kinds { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .kinds label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+  .kinds input { width: auto; }
+  .kinds label:has(input:checked) { border-color: var(--navy); background: #EEF4FA; }
+  button.btn { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; background: var(--coral); color: #fff; }
+  button.btn:hover { background: var(--coral-d); } button.btn:disabled { opacity: .6; cursor: wait; }
+  button.ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+  button.ghost:hover { background: var(--paper); }
+  .msg { margin: 12px 0 0; font-weight: 700; } .msg.err { color: #B23A2B; } .msg.ok { color: var(--sage); }
+  .count { font-size: 13px; color: var(--muted); text-align: right; margin-top: -8px; margin-bottom: 12px; }
+  .preview { margin: 4px 0 16px; border-radius: 12px; overflow: hidden; border: 2px dashed var(--line); }
+  .preview p { margin: 6px 10px; font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .notice { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; padding: 11px 16px; font-weight: 800; background: var(--gold); color: var(--ink); }
+  .notice.holiday { background: var(--coral); color: #fff; }
+  .notice .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.55); color: var(--ink); }
+  .notice.holiday .tag { background: rgba(255,255,255,.22); color: #fff; }
+  .notice .when { font-weight: 700; font-size: 14px; }
+  ul.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.list li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
+  ul.list .t { font-weight: 800; }
+  ul.list .d { font-size: 14px; color: var(--muted); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 900; padding: 2px 9px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .pill.now { background: #DDF0E0; color: #2F6B3D; } .pill.soon { background: #E3EEF9; color: var(--navy); } .pill.done { background: #EEE7DD; color: var(--muted); }
+  .pill.k { background: #FDE6DF; color: var(--coral-d); }
+  .del { font: inherit; font-weight: 800; font-size: 14px; color: #B23A2B; background: none; border: 2px solid #F0D2CC; border-radius: 10px; padding: 6px 12px; cursor: pointer; flex: none; }
+  .empty { color: var(--muted); margin: 0; }
+  details summary { cursor: pointer; font-weight: 800; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } ul.list li { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="top"><b>Amazing Grace</b><span><a href="../">← Back to the website</a><span id="outWrap" hidden> · <button class="link" id="signout" type="button">Sign out</button></span></span></div>
+<main>
+
+  <section id="login">
+    <h1>Admin login</h1>
+    <p class="sub">Sign in to post holiday closings and other notices at the top of your website.</p>
+    <form class="card" id="loginForm">
+      <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="msg err" id="loginMsg" hidden></p>
+    </form>
+  </section>
+
+  <section id="admin" hidden>
+    <h1>Website notices</h1>
+    <p class="sub">Notices show in a banner at the very top of your website, only between the dates you pick.</p>
+
+    <form class="card" id="addForm">
+      <h2>Post a notice</h2>
+      <div class="kinds" role="radiogroup" aria-label="Type">
+        <label><input type="radio" name="kind" value="holiday" checked> Holiday / closed</label>
+        <label><input type="radio" name="kind" value="notice"> General notice</label>
+      </div>
+      <label>Message<textarea id="message" rows="3" maxlength="300" required placeholder="Closed for Christmas. We reopen Monday, December 28."></textarea></label>
+      <div class="count"><span id="chars">0</span>/300</div>
+      <div class="row">
+        <label>Show starting<input type="date" id="starts"><small>Leave blank to show right away</small></label>
+        <label>Stop showing after<input type="date" id="ends"><small>Leave blank to keep it up until you delete it</small></label>
+      </div>
+      <div class="preview"><p>Preview</p><div id="pv"></div></div>
+      <button class="btn" type="submit" id="addBtn">Post notice</button>
+      <p class="msg" id="addMsg" hidden></p>
+    </form>
+
+    <div class="card">
+      <h2>Your notices</h2>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty" hidden>No notices yet.</p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Change password</summary>
+        <form id="pwForm" style="margin-top:14px">
+          <label>New password<input type="password" id="newpw" minlength="8" autocomplete="new-password" required><small>At least 8 characters</small></label>
+          <label>Type it again<input type="password" id="newpw2" minlength="8" autocomplete="new-password" required></label>
+          <button class="btn ghost" type="submit">Save new password</button>
+          <p class="msg" id="pwMsg" hidden></p>
+        </form>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var API = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/rpc/";
+  var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
+  var SITE = "amazing-grace";
+  var $ = function (id) { return document.getElementById(id); };
+  var pw = sessionStorage.getItem("ag-admin") || "";
+
+  function rpc(fn, body) {
+    return fetch(API + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error((j && j.message) || "Something went wrong. Try again."); return j; }); });
+  }
+  function say(el, text, ok) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); el.hidden = !text; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+  function whenText(s, e) { return s && e ? (s === e ? md(s) : md(s) + " – " + md(e)) : e ? "Through " + md(e) : s ? "From " + md(s) : ""; }
+  function esc(t) { var e = document.createElement("span"); e.textContent = t || ""; return e.innerHTML; }
+
+  function show(signedIn) { $("login").hidden = signedIn; $("admin").hidden = !signedIn; $("outWrap").hidden = !signedIn; }
+
+  function render(rows) {
+    var t = today();
+    $("list").innerHTML = rows.map(function (n) {
+      var st = (n.ends_on && n.ends_on < t) ? ["done", "Ended"] : (n.starts_on && n.starts_on > t) ? ["soon", "Upcoming"] : ["now", "Showing now"];
+      var w = whenText(n.starts_on, n.ends_on);
+      return '<li><div><span class="pill ' + st[0] + '">' + st[1] + '</span><span class="pill k">' + (n.kind === "holiday" ? "Holiday" : "Notice") + '</span><div class="t">' + esc(n.message) + '</div><div class="d">' + (w || "No end date") + '</div></div><button class="del" type="button" data-id="' + n.id + '">Delete</button></li>';
+    }).join("");
+    $("empty").hidden = rows.length > 0;
+  }
+
+  function load() {
+    return rpc("site_notices_admin", { p_site: SITE, p_pw: pw }).then(function (j) {
+      if (!j.ok) { sessionStorage.removeItem("ag-admin"); pw = ""; show(false); say($("loginMsg"), j.error, false); return false; }
+      show(true); render(j.notices || []); return true;
+    });
+  }
+
+  function preview() {
+    var kind = document.querySelector("input[name=kind]:checked").value, m = $("message").value.trim();
+    $("chars").textContent = $("message").value.length;
+    var w = whenText($("starts").value, $("ends").value);
+    $("pv").innerHTML = '<div class="notice ' + (kind === "holiday" ? "holiday" : "") + '"><span class="tag">' + (kind === "holiday" ? "Holiday" : "Notice") + "</span><span>" + (esc(m) || "Your message shows here") + "</span>" + (w ? '<span class="when">' + w + "</span>" : "") + "</div>";
+  }
+  ["message", "starts", "ends"].forEach(function (id) { $(id).addEventListener("input", preview); });
+  document.querySelectorAll("input[name=kind]").forEach(function (r) { r.addEventListener("change", preview); });
+  preview();
+
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault(); pw = $("pw").value; say($("loginMsg"), "", false);
+    load().then(function (ok) { if (ok) { sessionStorage.setItem("ag-admin", pw); $("pw").value = ""; } })
+      .catch(function (err) { say($("loginMsg"), err.message, false); });
+  });
+
+  $("addForm").addEventListener("submit", function (e) {
+    e.preventDefault(); var b = $("addBtn"); b.disabled = true; say($("addMsg"), "", false);
+    rpc("site_notice_add", { p_site: SITE, p_pw: pw, p_kind: document.querySelector("input[name=kind]:checked").value,
+      p_message: $("message").value, p_starts: $("starts").value || null, p_ends: $("ends").value || null })
+      .then(function (j) {
+        if (!j.ok) { say($("addMsg"), j.error, false); return; }
+        $("message").value = ""; $("starts").value = ""; $("ends").value = ""; preview();
+        say($("addMsg"), "Posted. It's on your website now (or on its start date).", true);
+        return load();
+      }).catch(function (err) { say($("addMsg"), err.message, false); }).then(function () { b.disabled = false; });
+  });
+
+  $("list").addEventListener("click", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-id");
+    if (!id || !confirm("Delete this notice? It comes off the website right away.")) return;
+    rpc("site_notice_delete", { p_site: SITE, p_pw: pw, p_id: +id }).then(function (j) { if (!j.ok) alert(j.error); return load(); })
+      .catch(function (err) { alert(err.message); });
+  });
+
+  $("pwForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("newpw").value !== $("newpw2").value) { say($("pwMsg"), "The two passwords don't match.", false); return; }
+    rpc("site_admin_change_password", { p_site: SITE, p_pw: pw, p_new: $("newpw").value }).then(function (j) {
+      if (!j.ok) { say($("pwMsg"), j.error, false); return; }
+      pw = $("newpw").value; sessionStorage.setItem("ag-admin", pw); $("newpw").value = $("newpw2").value = "";
+      say($("pwMsg"), "Password changed. Use the new one next time.", true);
+    }).catch(function (err) { say($("pwMsg"), err.message, false); });
+  });
+
+  $("signout").addEventListener("click", function () { sessionStorage.removeItem("ag-admin"); pw = ""; show(false); });
+
+  if (pw) load().catch(function () { show(false); }); else show(false);
+})();
+</script>
+</body>
+</html>

@@ -155,6 +155,16 @@
   input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1.5px solid #E2CFB2; border-radius: 12px; font: inherit; font-weight: 400; background: var(--paper); color: var(--ink); }
   textarea { min-height: 100px; resize: vertical; }
 
+
+  /* site notices (2026-12-01): posted by Grace from /admin/, shown above the header while their dates are current */
+  .notices { display: none; }
+  .notices.on { display: block; }
+  .notice { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; padding: 11px 16px; font-weight: 800; font-size: 16px; background: var(--gold); color: var(--ink); border-bottom: 2px solid var(--gold-d); }
+  .notice.holiday { background: var(--coral); color: #fff; border-bottom-color: var(--coral-d); }
+  .notice .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.55); color: var(--ink); }
+  .notice.holiday .tag { background: rgba(255,255,255,.22); color: #fff; }
+  .notice .when { font-weight: 700; font-size: 14px; opacity: .9; }
+  footer .admin { font-size: 13px; opacity: .8; }
   footer { background: var(--wood-d); color: #F1DEC4; padding: 34px 0; font-size: 15px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; align-items: center; }
   footer b { font-family: "Lobster", cursive; font-weight: 400; font-size: 26px; color: var(--gold); }
@@ -197,6 +207,25 @@
 <body>
 
 <div class="preview"><b>Free design preview</b> for Amazing Grace Home Based Child Care by Affordable Web Designs · Like it? Call Johnny <a href="tel:8325080059">832-508-0059</a></div>
+
+<div class="notices" id="notices" role="region" aria-label="Notices"></div>
+<script>
+(function () {
+  var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq.amazing-grace&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
+  var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
+  function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
+  fetch(URL, { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+    if (!rows || !rows.length) return;
+    var box = document.getElementById("notices");
+    box.innerHTML = rows.map(function (n) {
+      var when = n.starts_on && n.ends_on ? (n.starts_on === n.ends_on ? md(n.starts_on) : md(n.starts_on) + " – " + md(n.ends_on)) : n.ends_on ? "Through " + md(n.ends_on) : "";
+      return '<div class="notice ' + (n.kind === "holiday" ? "holiday" : "") + '"><span class="tag">' + (n.kind === "holiday" ? "Holiday" : "Notice") + "</span><span>" + esc(n.message) + "</span>" + (when ? '<span class="when">' + when + "</span>" : "") + "</div>";
+    }).join("");
+    box.className = "notices on";
+  }).catch(function () {});
+})();
+</script>
 
 <header>
   <div class="wrap head">
@@ -512,7 +541,7 @@
 <footer>
   <div class="wrap">
     <div><b>Amazing Grace</b><br>Home Based Child Care · Texas City, TX<br><span class="tl">A Safe Place to Learn, Play &amp; Thrive</span></div>
-    <div><a href="sms:4093725560">Text (409) 372-5560</a> · <a href="mailto:gydicker2@outlook.com">gydicker2@outlook.com</a><br>© 2026 Amazing Grace Home Based Child Care</div>
+    <div><a href="sms:4093725560">Text (409) 372-5560</a> · <a href="mailto:gydicker2@outlook.com">gydicker2@outlook.com</a><br>© 2026 Amazing Grace Home Based Child Care · <a class="admin" href="admin/">Admin login</a></div>
   </div>
 </footer>
 
