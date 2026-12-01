@@ -211,7 +211,7 @@
 <div class="notices" id="notices" role="region" aria-label="Notices"></div>
 <script>
 (function () {
-  var SITE = /[?&]test/.test(location.search) ? "amazing-grace-test" : "amazing-grace";
+  var SITE = new URLSearchParams(location.search).has("test") ? "amazing-grace-test" : "amazing-grace";
   var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq." + SITE + "&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
   var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
   function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
@@ -546,6 +546,6 @@
   </div>
 </footer>
 
-<script>if (/[?&]test/.test(location.search)) { document.getElementById("adminLink").href = "admin/?test"; var t = document.createElement("div"); t.textContent = "TEST MODE: showing practice notices, not the real ones"; t.style.cssText = "background:#24548A;color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px"; document.body.insertBefore(t, document.body.firstChild); }</script>
+<script>if (new URLSearchParams(location.search).has("test")) { document.getElementById("adminLink").href = "admin/?test"; var t = document.createElement("div"); t.textContent = "TEST MODE: showing practice notices, not the real ones"; t.style.cssText = "background:#24548A;color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px"; document.body.insertBefore(t, document.body.firstChild); }</script>
 </body>
 </html>

@@ -114,7 +114,7 @@
 (function () {
   var API = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/rpc/";
   var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
-  var TEST = /[?&]test/.test(location.search);
+  var TEST = new URLSearchParams(location.search).has("test");
   var SITE = TEST ? "amazing-grace-test" : "amazing-grace";
   var STORE = TEST ? "ag-admin-test" : "ag-admin";
   var $ = function (id) { return document.getElementById(id); };
