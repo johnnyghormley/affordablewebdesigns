@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Innovative Learners Lab | Licensed Home Child Care in Spring, TX</title>
+<meta name="description" content="Innovative Learners Lab: a licensed child-care home in Spring, TX for infants through school-age kids, with after-school care, field trips, meals and snacks. Monday to Friday, 6:00 AM to 7:00 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1E1652; --night-2: #2B2170; --violet: #6C4CF1; --violet-l: #EEE9FF;
+    --lime: #B8E62E; --lime-d: #7FA70E; --lime-l: #F2FBD6;
+    --cyan: #22C3E6; --cyan-l: #DDF6FC; --pink: #FF4FA3; --pink-l: #FFE1F0;
+    --orange: #FF9F1C; --orange-l: #FFEED6;
+    --paper: #F7F8FC; --ink: #1B1838; --muted: #5A5878; --line: #E2E3F0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Rubik, system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; }
+  h1, h2, h3 { font-family: Righteous, "Trebuchet MS", sans-serif; font-weight: 400; line-height: 1.08; margin: 0 0 .45em; }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; letter-spacing: .04em; }
+
+  .preview { background: #111827; color: #F9FAFB; font-size: 13px; text-align: center; padding: 7px 12px; }
+  .preview b { color: #FACC15; } .preview a { color: #FACC15; font-weight: 700; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(30,22,82,.96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.1); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; color: #fff; }
+  .logo svg { flex: none; }
+  .logo span { font-family: Righteous, sans-serif; font-size: 22px; line-height: 1; }
+  .logo span em { font-style: normal; color: var(--lime); }
+  .logo small { display: block; font-family: "Space Mono", monospace; font-weight: 700; font-size: 10.5px; color: var(--cyan); letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
+  nav.links { display: flex; gap: 24px; font-weight: 600; font-size: 15px; }
+  nav.links a { text-decoration: none; color: #C9C5EE; }
+  nav.links a:hover { color: var(--lime); }
+  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--lime); color: var(--night); font-weight: 800; text-decoration: none; padding: 12px 20px; border-radius: 14px; white-space: nowrap; box-shadow: 0 4px 0 var(--lime-d); transition: transform .12s, box-shadow .12s; }
+  .call:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--lime-d); }
+
+  .hero { position: relative; overflow: hidden; color: #fff; padding: 70px 0 96px;
+    background:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/32px 32px,
+      radial-gradient(circle at 85% 30%, #4A2FC9 0, transparent 55%),
+      var(--night); }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 7px 14px; border-radius: 10px; font-size: 13px; color: var(--cyan); margin-bottom: 20px; }
+  .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(184,230,46,.25); display: inline-block; }
+  .hero h1 { font-size: clamp(42px, 6vw, 74px); }
+  .hero h1 .hl { color: var(--lime); }
+  .hero h1 .u { background: linear-gradient(transparent 62%, rgba(255,79,163,.55) 62%); padding: 0 .08em; }
+  .hero .lead { font-size: 19px; color: #CFCBF2; max-width: 560px; margin: 18px 0 30px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 14px; border: 2px solid rgba(255,255,255,.4); color: #fff; text-decoration: none; font-weight: 700; }
+  .ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .art svg { display: block; width: 100%; height: auto; max-width: 500px; margin-left: auto; }
+
+  .readout { margin-top: -48px; position: relative; z-index: 2; }
+  .readout .grid { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(30,22,82,.18); overflow: hidden; }
+  .ro { padding: 22px 22px; border-left: 1px solid var(--line); }
+  .ro:first-child { border-left: 0; }
+  .ro .mono { font-size: 11px; color: var(--violet); text-transform: uppercase; }
+  .ro b { display: block; font-family: Righteous, sans-serif; font-weight: 400; font-size: 27px; color: var(--night); line-height: 1.15; margin-top: 2px; }
+  .ro span { font-size: 14px; color: var(--muted); }
+
+  section { padding: 86px 0; }
+  .eyebrow { display: inline-block; font-family: "Space Mono", monospace; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+  .eyebrow::before { content: "// "; color: var(--pink); }
+  .sec-h { font-size: clamp(31px, 4.2vw, 48px); color: var(--night); max-width: 760px; }
+  .sec-p { color: var(--muted); max-width: 650px; margin: 0 0 42px; }
+
+  /* experiments: programs as lab cards */
+  .lab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .exp { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px; position: relative; overflow: hidden; }
+  .exp::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--c); opacity: .16; }
+  .exp .no { font-family: "Space Mono", monospace; font-weight: 700; font-size: 12px; color: var(--muted); }
+  .exp .ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--c); margin: 12px 0 14px; }
+  .exp h3 { font-size: 24px; color: var(--night); margin-bottom: 6px; }
+  .exp p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* age "periodic table" */
+  .ages { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .table { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .el { border-radius: 18px; padding: 18px 18px 20px; background: var(--bg); border: 2px solid var(--bd); position: relative; min-height: 180px; }
+  .el .n { position: absolute; top: 12px; right: 14px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 13px; color: var(--bd); }
+  .el .sym { font-family: Righteous, sans-serif; font-size: 54px; line-height: 1; color: var(--night); }
+  .el h3 { font-size: 21px; margin: 8px 0 4px; color: var(--night); }
+  .el p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .notes li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c); }
+  .notes li .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--night); }
+  .notes b { display: block; font-size: 17px; color: var(--night); }
+  .notes span { color: var(--muted); font-size: 15.5px; }
+
+  .sched { background: var(--night); color: #fff; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 32px 32px; }
+  .sched .sec-h { color: #fff; } .sched .sec-p { color: #C9C5EE; }
+  .sched-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+  .panel { border-radius: 22px; padding: 30px; background: var(--night-2); border: 1px solid rgba(255,255,255,.12); }
+  .panel h3 { font-size: 25px; }
+  .bar { position: relative; height: 54px; border-radius: 14px; background: rgba(255,255,255,.08); margin: 22px 0 10px; overflow: hidden; }
+  .bar .fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--cyan), var(--lime)); border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: var(--night); font-weight: 800; }
+  .ticks { display: flex; justify-content: space-between; font-family: "Space Mono", monospace; font-weight: 700; font-size: 12px; color: #A9A4DA; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 22px; }
+  .days div { text-align: center; padding: 10px 0; border-radius: 10px; font-weight: 700; font-size: 13.5px; background: var(--lime); color: var(--night); }
+  .days div.off { background: rgba(255,255,255,.08); color: #8E89C2; }
+  .panel p { color: #C9C5EE; margin: 12px 0 0; }
+  .big { font-family: Righteous, sans-serif; font-size: 40px; color: var(--lime); line-height: 1.05; }
+  .loc { margin-top: 18px; border-radius: 16px; overflow: hidden; }
+  .loc svg { display: block; width: 100%; height: auto; }
+
+  .about-grid { display: grid; grid-template-columns: 330px 1fr; gap: 50px; align-items: center; }
+  .idcard { background: #fff; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(30,22,82,.12); overflow: hidden; }
+  .idcard .top { background: var(--violet); color: #fff; padding: 14px 20px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: .12em; }
+  .idcard .body { padding: 22px 20px 24px; text-align: center; }
+  .idcard .av { width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%; background: var(--lime-l); display: grid; place-items: center; border: 4px solid var(--lime); }
+  .idcard b { display: block; font-family: Righteous, sans-serif; font-weight: 400; font-size: 27px; color: var(--night); }
+  .idcard span { color: var(--muted); font-size: 15px; }
+  .idcard .row { display: flex; justify-content: space-between; border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px; font-size: 14px; color: var(--muted); }
+  .idcard .row strong { color: var(--night); }
+  .about p { color: var(--muted); }
+
+  .contact { background: linear-gradient(135deg, var(--violet) 0%, #4A2FC9 60%, var(--night) 100%); color: #fff; }
+  .contact .sec-h { color: #fff; } .contact .eyebrow { color: var(--lime); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .contact .sec-p { color: #DCD6FF; }
+  .clist { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 14px; }
+  .clist li { display: flex; gap: 14px; align-items: center; font-size: 17px; }
+  .clist i { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+  .clist a { text-decoration: none; font-weight: 700; }
+  .clist small { display: block; color: #C9C2FA; font-size: 13.5px; }
+  .form { background: #fff; color: var(--ink); border-radius: 22px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+  .form h3 { font-size: 26px; color: var(--night); }
+  .form label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  .form input, .form select, .form textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--paper); color: var(--ink); }
+  .form textarea { min-height: 90px; resize: vertical; }
+  .form button { margin-top: 16px; width: 100%; border: 0; cursor: pointer; background: var(--night); color: #fff; font: inherit; font-weight: 800; padding: 14px; border-radius: 14px; font-size: 17px; box-shadow: 0 4px 0 #0E0A30; }
+  .form .small { font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+
+  footer { background: #120D3A; color: #A9A4DA; padding: 30px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer b { color: #fff; font-family: Righteous, sans-serif; font-weight: 400; font-size: 20px; }
+  footer a { color: var(--lime); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .hero-grid, .why-grid, .sched-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .art svg { margin: 0 auto; max-width: 400px; }
+    .lab, .table { grid-template-columns: 1fr 1fr; }
+    .readout .grid { grid-template-columns: 1fr 1fr; }
+    .ro:nth-child(3) { border-left: 0; }
+    .ro:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .idcard { max-width: 340px; margin: 0 auto; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 60px 0; }
+    .hero { padding: 44px 0 84px; }
+    .head { height: 64px; }
+    .logo span { font-size: 18px; } .logo small { font-size: 9px; letter-spacing: .1em; }
+    .logo svg { width: 34px; height: 34px; }
+    .call { padding: 10px 14px; font-size: 14.5px; }
+    .call .num { display: none; }
+    .lab { grid-template-columns: 1fr; }
+    .table { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .el { min-height: 0; padding: 14px; } .el .sym { font-size: 40px; } .el h3 { font-size: 18px; }
+    .ro { padding: 16px 14px; } .ro b { font-size: 21px; }
+    .panel, .form { padding: 22px; }
+    .days div { font-size: 11.5px; padding: 8px 0; }
+    .bar .fill { font-size: 14px; padding: 0 12px; }
+    .big { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview">Free design preview for <b>Innovative Learners Lab</b> by Affordable Web Designs · Like it? <a href="tel:+18325080059">Call Johnny 832-508-0059</a></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Innovative Learners Lab home">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#6C4CF1"/><path d="M16 9h10M18 9v8l-7 12a3 3 0 0 0 2.6 4.5h14.8A3 3 0 0 0 31 29l-7-12V9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.6 27h14.8l1.6 2.6a1.6 1.6 0 0 1-1.4 2.4H13.4a1.6 1.6 0 0 1-1.4-2.4z" fill="#B8E62E"/><circle cx="20" cy="22" r="1.6" fill="#22C3E6"/><circle cx="23" cy="19" r="1.1" fill="#FF4FA3"/></svg>
+      <div><span>Innovative <em>Learners</em> Lab</span><small>Home child care · Spring, TX</small></div>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="#programs">Programs</a><a href="#ages">Ages</a><a href="#why">Why us</a><a href="#hours">Hours</a><a href="#about">About</a></nav>
+    <a class="call" href="tel:+17133065078"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span><span class="num">&nbsp;(713) 306-5078</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag mono"><i></i> LICENSED HOME CHILD CARE · SPRING, TX 77373</div>
+        <h1>Where curious kids <span class="hl">learn</span>, <span class="u">play</span> and discover.</h1>
+        <p class="lead">A licensed child-care home in Spring for infants through school age, with after-school care, field trips, and meals and snacks served. Open Monday to Friday, 6:00 AM to 7:00 PM.</p>
+        <div class="btns">
+          <a class="call" href="tel:+17133065078"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (713) 306-5078</a>
+          <a class="ghost" href="#contact">Schedule a visit</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 500 460">
+          <circle cx="260" cy="230" r="190" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2" stroke-dasharray="4 10"/>
+          <!-- atom -->
+          <g transform="translate(372 108)">
+            <ellipse rx="66" ry="24" fill="none" stroke="#22C3E6" stroke-width="4"/>
+            <ellipse rx="66" ry="24" fill="none" stroke="#FF4FA3" stroke-width="4" transform="rotate(60)"/>
+            <ellipse rx="66" ry="24" fill="none" stroke="#B8E62E" stroke-width="4" transform="rotate(-60)"/>
+            <circle r="12" fill="#FF9F1C"/><circle cx="66" r="6" fill="#22C3E6"/><circle cx="-33" cy="-57" r="6" fill="#FF4FA3"/>
+          </g>
+          <!-- big flask -->
+          <g transform="translate(150 150)">
+            <path d="M58 0h64M70 0v86L14 196a18 18 0 0 0 16 26h120a18 18 0 0 0 16-26L110 86V0" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M34 158h112l20 38a18 18 0 0 1-16 26H30a18 18 0 0 1-16-26z" fill="#B8E62E"/>
+            <path d="M34 158c20-10 40 8 56 0s36-10 56 0" fill="none" stroke="#7FA70E" stroke-width="4"/>
+            <circle cx="70" cy="190" r="8" fill="#fff" opacity=".7"/><circle cx="104" cy="176" r="5" fill="#fff" opacity=".7"/>
+            <circle cx="92" cy="128" r="9" fill="#22C3E6"/><circle cx="76" cy="98" r="6" fill="#FF4FA3"/><circle cx="96" cy="66" r="4" fill="#B8E62E"/>
+          </g>
+          <!-- test tubes -->
+          <g transform="translate(44 250)">
+            <rect x="0" y="0" width="22" height="120" rx="11" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="4"/>
+            <rect x="4" y="56" width="14" height="60" rx="7" fill="#FF4FA3"/>
+            <rect x="38" y="20" width="22" height="100" rx="11" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="4"/>
+            <rect x="42" y="62" width="14" height="54" rx="7" fill="#22C3E6"/>
+            <rect x="-10" y="110" width="80" height="10" rx="5" fill="#6C4CF1"/>
+          </g>
+          <!-- light bulb -->
+          <g transform="translate(400 300)">
+            <circle r="40" fill="#FF9F1C" opacity=".2"/>
+            <path d="M-18 6a26 26 0 1 1 36 0c-6 6-8 10-8 16h-20c0-6-2-10-8-16z" fill="#FF9F1C"/>
+            <rect x="-10" y="26" width="20" height="6" rx="3" fill="#fff"/><rect x="-8" y="35" width="16" height="6" rx="3" fill="#fff"/>
+            <path d="M-6 0l6 8 6-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- formula scribbles -->
+          <text x="40" y="64" font-family="Space Mono, monospace" font-weight="700" font-size="20" fill="#22C3E6">A + B = C</text>
+          <text x="40" y="96" font-family="Space Mono, monospace" font-weight="700" font-size="16" fill="rgba(255,255,255,.5)">1, 2, 3 ...</text>
+          <g fill="#B8E62E"><path d="M300 400l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M60 180l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap readout">
+    <div class="grid">
+      <div class="ro"><div class="mono">Licensed</div><b>Texas HHSC</b><span>Child-care home, 2026</span></div>
+      <div class="ro"><div class="mono">Ages</div><b>Infant - School</b><span>All four age groups</span></div>
+      <div class="ro"><div class="mono">Group size</div><b>Up to 12</b><span>children at a time</span></div>
+      <div class="ro"><div class="mono">Hours</div><b>6 AM - 7 PM</b><span>Monday to Friday</span></div>
+    </div>
+  </div>
+
+  <section id="programs">
+    <div class="wrap">
+      <span class="eyebrow">Programs</span>
+      <h2 class="sec-h">Everything happens in the lab.</h2>
+      <p class="sec-p">Full days for the little ones, after-school time for the big kids, and outings that take learning beyond the front door.</p>
+      <div class="lab">
+        <div class="exp" style="--c:#DDF6FC"><span class="no">EXP. 01</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B8FAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><h3>Full-day home care</h3><p>Infants, toddlers and pre-K kids in a home setting, Monday to Friday, 6:00 AM to 7:00 PM.</p></div>
+        <div class="exp" style="--c:#EEE9FF"><span class="no">EXP. 02</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C4CF1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h5"/></svg></div><h3>School-age care</h3><p>A place for school-age kids to land, unwind and stay busy.</p></div>
+        <div class="exp" style="--c:#F2FBD6"><span class="no">EXP. 03</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5C7A08" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>After-school care</h3><p>Open until 7:00 PM, so pick-up works with a full workday.</p></div>
+        <div class="exp" style="--c:#FFE1F0"><span class="no">EXP. 04</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D6267D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Field trips</h3><p>Outings that turn the world around Spring into a classroom.</p></div>
+        <div class="exp" style="--c:#FFEED6"><span class="no">EXP. 05</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C46F00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3c1 1.5-1 2.5 0 4M8 4c1 1.5-1 2.5 0 4M16 4c1 1.5-1 2.5 0 4"/></svg></div><h3>Meals provided</h3><p>Meals are served during the day, so there is one less thing to pack.</p></div>
+        <div class="exp" style="--c:#DDF6FC"><span class="no">EXP. 06</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B8FAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4c0 1 .3 1.8.8 2.5A5 5 0 0 0 12 21a5 5 0 0 0 3.2-11.5c.5-.7.8-1.5.8-2.5a4 4 0 0 0-4-4z"/></svg></div><h3>Snacks provided</h3><p>Snacks to keep little scientists fueled between activities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ages" id="ages">
+    <div class="wrap">
+      <span class="eyebrow">Ages</span>
+      <h2 class="sec-h">The periodic table of little learners.</h2>
+      <p class="sec-p">Licensed by the State of Texas to care for every age group, from infants to school-age kids.</p>
+      <div class="table">
+        <div class="el" style="--bg:#DDF6FC;--bd:#22C3E6"><span class="n">01</span><div class="sym">In</div><h3>Infants</h3><p>Babies in a calm home setting.</p></div>
+        <div class="el" style="--bg:#FFE1F0;--bd:#FF4FA3"><span class="n">02</span><div class="sym">Td</div><h3>Toddlers</h3><p>Busy hands and big curiosity.</p></div>
+        <div class="el" style="--bg:#F2FBD6;--bd:#8DBB12"><span class="n">03</span><div class="sym">Pk</div><h3>Pre-K</h3><p>Getting ready for kindergarten.</p></div>
+        <div class="el" style="--bg:#EEE9FF;--bd:#6C4CF1"><span class="n">04</span><div class="sym">Sa</div><h3>School age</h3><p>After school and field trips.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap why-grid">
+      <div>
+        <span class="eyebrow">Why families choose us</span>
+        <h2 class="sec-h">Small lab. Big ideas.</h2>
+        <p class="sec-p" style="margin-bottom:0">A brand-new, state-licensed child-care home in Spring, run by its owner, with a small group and long hours that fit real work schedules.</p>
+      </div>
+      <ul class="notes">
+        <li style="--c:#B8E62E"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8E62E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Licensed by Texas HHSC</b><span>A licensed child-care home (license #1834668), permit issued June 2026.</span></div></li>
+        <li style="--c:#22C3E6"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22C3E6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><b>A small group</b><span>Licensed for up to 12 children at a time.</span></div></li>
+        <li style="--c:#FF4FA3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>13 hours a day</b><span>Drop off as early as 6:00 AM and pick up as late as 7:00 PM.</span></div></li>
+        <li style="--c:#FF9F1C"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9F1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div><b>Owner-run</b><span>Tiesha Hicks runs the program in her own home.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sched" id="hours">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#22C3E6">Hours &amp; location</span>
+      <h2 class="sec-h">Open early. Open late.</h2>
+      <p class="sec-p">Long hours, Monday through Friday, in Spring, Texas.</p>
+      <div class="sched-grid">
+        <div class="panel">
+          <h3>Daily schedule</h3>
+          <div class="bar"><div class="fill"><span>6:00 AM</span><span>7:00 PM</span></div></div>
+          <div class="ticks"><span>6A</span><span>9A</span><span>12P</span><span>3P</span><span>7P</span></div>
+          <div class="days" aria-label="Open Monday through Friday"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="off">Sat</div><div class="off">Sun</div></div>
+          <p>Closed Saturday and Sunday.</p>
+        </div>
+        <div class="panel">
+          <h3>Location</h3>
+          <div class="big">Spring, TX</div>
+          <p>A home-based program in Spring, ZIP code 77373, in Harris County. Call for directions and to set up a visit.</p>
+          <div class="loc" aria-hidden="true"><svg viewBox="0 0 400 120"><rect width="400" height="120" fill="#2B2170"/><g stroke="rgba(255,255,255,.08)"><path d="M0 30h400M0 60h400M0 90h400M50 0v120M100 0v120M150 0v120M200 0v120M250 0v120M300 0v120M350 0v120"/></g><path d="M-10 100C90 70 160 90 230 50S350 20 410 30" stroke="#22C3E6" stroke-width="5" fill="none"/><path d="M140 -10l40 140" stroke="rgba(255,255,255,.3)" stroke-width="6"/><g transform="translate(206 34)"><path d="M0 36C-15 19-19 11-19 0a19 19 0 0 1 38 0c0 11-4 19-19 36z" fill="#B8E62E"/><circle r="7" fill="#2B2170"/></g></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="idcard">
+        <div class="top">LEAD SCIENTIST · OWNER</div>
+        <div class="body">
+          <div class="av"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#5C7A08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
+          <b>Tiesha Hicks</b><span>Owner &amp; caregiver</span>
+          <div class="row"><span>Lab</span><strong>Spring, TX</strong></div>
+          <div class="row"><span>Licensed</span><strong>June 2026</strong></div>
+          <div class="row"><span>License #</span><strong>1834668</strong></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Meet the owner</span>
+        <h2 class="sec-h">Hi, I'm Tiesha Hicks.</h2>
+        <p>Innovative Learners Lab is my licensed child-care home in Spring. It is a small, home-based program for children from infancy through school age, with meals and snacks, after-school care and field trips.</p>
+        <p>With hours from 6:00 AM to 7:00 PM, Monday to Friday, I'm here for families who need care that fits a real workday. Give me a call and come see the lab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 class="sec-h">Ready to join the lab?</h2>
+        <p class="sec-p">Call to ask about openings, schedules and a time to visit.</p>
+        <ul class="clist">
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8E62E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><a href="tel:+17133065078">(713) 306-5078</a><small>Call Ms. Tiesha</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8E62E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div>Spring, TX 77373<small>Home-based, call for directions</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8E62E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div>Mon - Fri, 6:00 AM - 7:00 PM<small>Closed weekends</small></div></li>
+        </ul>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); var n=this.n.value, a=this.a.value, m=this.m.value; location.href='sms:+17133065078?&body='+encodeURIComponent('Hi Ms. Tiesha, this is '+n+'. I am asking about care at Innovative Learners Lab for: '+a+'. '+m);">
+        <h3>Ask about a spot</h3>
+        <label for="n">Your name</label><input id="n" name="n" required autocomplete="name">
+        <label for="a">Child's age group</label>
+        <select id="a" name="a"><option>Infant</option><option>Toddler</option><option>Pre-K</option><option>School age / after school</option></select>
+        <label for="m">Anything else?</label><textarea id="m" name="m" placeholder="Days you need, start date, questions..."></textarea>
+        <button type="submit">Send a message</button>
+        <p class="small">Opens a text message to (713) 306-5078. Or just call.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Innovative Learners Lab</b><br>Licensed child-care home · Spring, TX 77373</div>
+    <div><a href="tel:+17133065078">(713) 306-5078</a> · © 2026 Innovative Learners Lab</div>
+  </div>
+</footer>
+</body>
+</html>

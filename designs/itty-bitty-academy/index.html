@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Itty Bitty Academy | Licensed Home Child Care in Houston, TX 77073</title>
+<meta name="description" content="Itty Bitty Academy: a licensed child-care home in north Houston (77073) for infants through school-age children, Monday to Friday, 6:00 AM to 6:00 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0E8A8C; --teal-d: #0A6466; --teal-l: #D9F2F0;
+    --coral: #FF7657; --coral-d: #E0553A; --coral-l: #FFE3DA;
+    --butter: #FFD35C; --butter-l: #FFF4CF;
+    --lilac: #9C8CF0; --lilac-l: #ECE8FF;
+    --navy: #173A4B; --cream: #FFF8EE; --ink: #1D3340; --muted: #587080; --line: #F0E4D2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Albert Sans", system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; font-size: 17px; }
+  h1, h2, h3 { font-family: Chewy, "Comic Sans MS", system-ui, sans-serif; font-weight: 400; line-height: 1.08; margin: 0 0 .45em; letter-spacing: .01em; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  .preview { background: #1F2937; color: #F9FAFB; font-size: 13px; text-align: center; padding: 7px 12px; }
+  .preview b { color: #FACC15; } .preview a { color: #FACC15; font-weight: 700; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255,248,238,.95); backdrop-filter: blur(8px); border-bottom: 2px dashed var(--line); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+  .logo svg { flex: none; }
+  .logo span { font-family: Chewy, sans-serif; font-size: 27px; color: var(--teal-d); line-height: .95; }
+  .logo span em { font-style: normal; color: var(--coral); }
+  .logo small { display: block; font-family: "Albert Sans", sans-serif; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; margin-top: 4px; }
+  nav.links { display: flex; gap: 24px; font-weight: 700; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--muted); }
+  nav.links a:hover { color: var(--coral-d); }
+  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: #fff; font-weight: 800; text-decoration: none; padding: 12px 20px; border-radius: 999px; white-space: nowrap; box-shadow: 0 5px 0 var(--coral-d); transition: transform .12s, box-shadow .12s; }
+  .call:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--coral-d); }
+
+  .hero { position: relative; overflow: hidden; padding: 64px 0 90px; background:
+      radial-gradient(circle at 12% 20%, var(--butter-l) 0 120px, transparent 121px),
+      radial-gradient(circle at 92% 80%, var(--teal-l) 0 180px, transparent 181px), var(--cream); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--teal-l); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--teal-d); margin-bottom: 18px; }
+  .tag i { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); display: inline-block; }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 76px); color: var(--navy); }
+  .hero h1 .t { color: var(--teal); } .hero h1 .c { color: var(--coral); }
+  .hero .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 16px 0 28px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 2.5px solid var(--teal-d); color: var(--teal-d); text-decoration: none; font-weight: 800; background: #fff; }
+  .ghost:hover { background: var(--teal-l); }
+  .art svg { display: block; width: 100%; height: auto; max-width: 520px; margin-left: auto; }
+
+  .ribbon { background: var(--teal-d); color: #fff; position: relative; }
+  .ribbon .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .rb { padding: 24px 20px; border-left: 2px dashed rgba(255,255,255,.18); }
+  .rb:first-child { border-left: 0; }
+  .rb b { display: block; font-family: Chewy, sans-serif; font-weight: 400; font-size: 30px; color: var(--butter); line-height: 1.05; }
+  .rb span { font-size: 14.5px; color: #CFEDEA; }
+
+  section { padding: 84px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--coral-d); margin-bottom: 8px; }
+  .sec-h { font-size: clamp(32px, 4.4vw, 48px); color: var(--navy); max-width: 760px; }
+  .sec-p { color: var(--muted); max-width: 640px; margin: 0 0 42px; }
+
+  /* footprint trail of ages */
+  .trail { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .trail::before { content: ""; position: absolute; left: 8%; right: 8%; top: 52px; height: 0; border-top: 4px dotted #F2C9BC; }
+  .stop { position: relative; text-align: center; background: #fff; border-radius: 28px; padding: 24px 18px 26px; border: 2px solid var(--line); }
+  .stop .dot { width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--bd); }
+  .stop small { display: block; font-weight: 800; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .stop h3 { font-size: 27px; color: var(--navy); margin: 2px 0 6px; }
+  .stop p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .care { background: #fff; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { border-radius: 26px; padding: 24px; background: var(--bg); position: relative; }
+  .card svg { display: block; margin-bottom: 12px; }
+  .card h3 { font-size: 24px; color: var(--navy); margin-bottom: 4px; }
+  .card p { margin: 0; color: #46606E; font-size: 15.5px; }
+
+  .quote { margin: 46px auto 0; max-width: 820px; text-align: center; }
+  .quote p { font-family: Chewy, sans-serif; font-size: clamp(26px, 3.6vw, 38px); color: var(--teal-d); line-height: 1.2; margin: 0; }
+  .quote small { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 22px; background: #fff; border: 2px solid var(--line); }
+  .checks li .ic { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--bg); }
+  .checks b { display: block; font-size: 17px; color: var(--navy); }
+  .checks span { color: var(--muted); font-size: 15.5px; }
+
+  .visit { background: linear-gradient(180deg, var(--cream), var(--butter-l)); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { border-radius: 28px; padding: 30px; background: #fff; border: 2px solid var(--line); }
+  .panel h3 { font-size: 28px; color: var(--navy); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 16px; }
+  .week div { text-align: center; padding: 10px 0; border-radius: 14px; font-weight: 800; font-size: 13.5px; background: var(--teal-l); color: var(--teal-d); }
+  .week div.off { background: #F3EEE6; color: #B2A99B; }
+  .big { font-family: Chewy, sans-serif; font-size: 40px; color: var(--coral); line-height: 1.05; }
+  .panel p { color: var(--muted); margin: 8px 0 0; }
+  .pins { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pins span { background: var(--coral-l); color: var(--coral-d); font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+  .map { margin-top: 18px; border-radius: 20px; overflow: hidden; }
+  .map svg { display: block; width: 100%; height: auto; }
+
+  .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 50px; align-items: center; }
+  .badge { aspect-ratio: 1/1; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; text-align: center; padding: 26px; position: relative; box-shadow: 0 0 0 10px var(--teal-l); }
+  .badge b { display: block; font-family: Chewy, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; }
+  .badge span { display: block; font-size: 15px; color: #D8F3F1; margin-top: 6px; }
+  .badge em { font-style: normal; display: inline-block; margin-top: 12px; background: var(--butter); color: var(--navy); font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 999px; letter-spacing: .05em; }
+  .about p { color: var(--muted); }
+  .about .sig { font-family: Chewy, sans-serif; font-size: 34px; line-height: 1.15; color: var(--coral); margin: 10px 0 0; }
+
+  .contact { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .contact .sec-h { color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .contact .sec-p { color: #BFD3DC; }
+  .clist { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 14px; }
+  .clist li { display: flex; gap: 14px; align-items: center; font-size: 17px; }
+  .clist i { flex: none; width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+  .clist a { text-decoration: none; font-weight: 700; word-break: break-word; }
+  .clist small { display: block; color: #9FB9C4; font-size: 13.5px; }
+  .form { background: #fff; color: var(--ink); border-radius: 28px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+  .form h3 { font-size: 28px; color: var(--navy); }
+  .form label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 4px; }
+  .form input, .form select, .form textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 16px; font: inherit; font-size: 16px; background: var(--cream); color: var(--ink); }
+  .form textarea { min-height: 90px; resize: vertical; }
+  .form button { margin-top: 16px; width: 100%; border: 0; cursor: pointer; background: var(--coral); color: #fff; font: inherit; font-weight: 800; padding: 14px; border-radius: 999px; font-size: 17px; box-shadow: 0 5px 0 var(--coral-d); }
+  .form .small { font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+
+  footer { background: #10293A; color: #9FB9C4; padding: 30px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer b { color: #fff; font-family: Chewy, sans-serif; font-weight: 400; font-size: 22px; }
+  footer a { color: var(--butter); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .hero-grid, .why-grid, .visit-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .art svg { margin: 0 auto; max-width: 420px; }
+    .trail, .cards { grid-template-columns: 1fr 1fr; }
+    .trail::before { display: none; }
+    .ribbon .wrap { grid-template-columns: 1fr 1fr; }
+    .rb:nth-child(3) { border-left: 0; }
+    .rb:nth-child(n+3) { border-top: 2px dashed rgba(255,255,255,.18); }
+    .about-grid .badge { max-width: 260px; margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 60px 0; }
+    .hero { padding: 40px 0 60px; }
+    .head { height: 66px; }
+    .logo span { font-size: 22px; } .logo small { font-size: 9.5px; letter-spacing: .12em; }
+    .logo svg { width: 36px; height: 36px; }
+    .call { padding: 10px 14px; font-size: 14.5px; }
+    .call .num { display: none; }
+    .trail, .cards { grid-template-columns: 1fr; }
+    .rb { padding: 18px 14px; } .rb b { font-size: 24px; }
+    .panel, .form { padding: 22px; }
+    .week div { font-size: 11.5px; padding: 8px 0; }
+    .big { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview">Free design preview for <b>Itty Bitty Academy</b> by Affordable Web Designs · Like it? <a href="tel:+18325080059">Call Johnny 832-508-0059</a></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Itty Bitty Academy home">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0E8A8C"/><g fill="#fff"><ellipse cx="17" cy="27" rx="5.2" ry="7.5" transform="rotate(-12 17 27)"/><circle cx="12.5" cy="17" r="1.9"/><circle cx="15.6" cy="15.2" r="1.7"/><circle cx="18.7" cy="14.8" r="1.5"/><circle cx="21.4" cy="15.6" r="1.3"/></g><g fill="#FFD35C"><ellipse cx="29" cy="21" rx="4.2" ry="6" transform="rotate(12 29 21)"/><circle cx="27" cy="12.6" r="1.4"/><circle cx="29.6" cy="12" r="1.3"/><circle cx="32" cy="12.6" r="1.1"/></g></svg>
+      <div><span>Itty <em>Bitty</em> Academy</span><small>Licensed child-care home</small></div>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="#ages">Ages</a><a href="#care">Care</a><a href="#why">Why us</a><a href="#visit">Hours</a><a href="#about">About</a></nav>
+    <a class="call" href="tel:+18064714818"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span><span class="num">&nbsp;(806) 471-4818</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag"><i></i> Licensed home child care in north Houston, 77073</div>
+        <h1>Big care for <span class="t">itty bitty</span> <span class="c">steps.</span></h1>
+        <p class="lead">A licensed, home-based child care for infants, toddlers, pre-K and school-age kids. Small group, play-based learning, and meals and snacks served, Monday to Friday from 6:00 AM to 6:00 PM.</p>
+        <div class="btns">
+          <a class="call" href="tel:+18064714818"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (806) 471-4818</a>
+          <a class="ghost" href="#contact">Ask about enrollment</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 470">
+          <circle cx="270" cy="230" r="200" fill="#FFE3DA"/>
+          <circle cx="270" cy="230" r="150" fill="#fff"/>
+          <!-- winding footprint path -->
+          <path d="M70 440 C 160 380, 120 300, 220 270 S 390 250, 420 150" fill="none" stroke="#F2C9BC" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+          <g fill="#0E8A8C">
+            <g transform="translate(96 404) rotate(-35)"><ellipse rx="10" ry="15"/><circle cx="-7" cy="-20" r="3.2"/><circle cx="-1.5" cy="-23" r="3"/><circle cx="4" cy="-22" r="2.6"/><circle cx="8.5" cy="-19" r="2.2"/></g>
+          </g>
+          <g fill="#FF7657"><g transform="translate(150 352) rotate(-20)"><ellipse rx="10" ry="15"/><circle cx="-7" cy="-20" r="3.2"/><circle cx="-1.5" cy="-23" r="3"/><circle cx="4" cy="-22" r="2.6"/><circle cx="8.5" cy="-19" r="2.2"/></g></g>
+          <g fill="#FFD35C"><g transform="translate(212 296) rotate(-5)"><ellipse rx="10" ry="15"/><circle cx="-7" cy="-20" r="3.2"/><circle cx="-1.5" cy="-23" r="3"/><circle cx="4" cy="-22" r="2.6"/><circle cx="8.5" cy="-19" r="2.2"/></g></g>
+          <g fill="#9C8CF0"><g transform="translate(296 262) rotate(20)"><ellipse rx="10" ry="15"/><circle cx="-7" cy="-20" r="3.2"/><circle cx="-1.5" cy="-23" r="3"/><circle cx="4" cy="-22" r="2.6"/><circle cx="8.5" cy="-19" r="2.2"/></g></g>
+          <g fill="#0E8A8C"><g transform="translate(372 220) rotate(30)"><ellipse rx="10" ry="15"/><circle cx="-7" cy="-20" r="3.2"/><circle cx="-1.5" cy="-23" r="3"/><circle cx="4" cy="-22" r="2.6"/><circle cx="8.5" cy="-19" r="2.2"/></g></g>
+          <!-- little house / academy -->
+          <g transform="translate(360 64)">
+            <path d="M0 70 L60 18 L120 70 Z" fill="#FF7657"/>
+            <rect x="12" y="68" width="96" height="78" rx="6" fill="#0E8A8C"/>
+            <rect x="48" y="96" width="26" height="50" rx="13" fill="#FFD35C"/>
+            <rect x="20" y="82" width="20" height="20" rx="4" fill="#D9F2F0"/>
+            <rect x="82" y="82" width="20" height="20" rx="4" fill="#D9F2F0"/>
+            <circle cx="60" cy="50" r="9" fill="#fff"/><path d="M60 44v6l4 3" stroke="#FF7657" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- ABC blocks -->
+          <g transform="translate(60 120) rotate(-8)"><rect width="66" height="66" rx="12" fill="#9C8CF0"/><text x="33" y="47" text-anchor="middle" font-family="Chewy, sans-serif" font-size="42" fill="#fff">A</text></g>
+          <g transform="translate(130 150) rotate(7)"><rect width="56" height="56" rx="11" fill="#FFD35C"/><text x="28" y="41" text-anchor="middle" font-family="Chewy, sans-serif" font-size="36" fill="#173A4B">B</text></g>
+          <g transform="translate(96 72) rotate(4)"><rect width="50" height="50" rx="10" fill="#FF7657"/><text x="25" y="37" text-anchor="middle" font-family="Chewy, sans-serif" font-size="32" fill="#fff">C</text></g>
+          <!-- sparkles -->
+          <g fill="#FFD35C"><path d="M470 300l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M40 260l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+          <circle cx="250" cy="70" r="8" fill="#9C8CF0"/><circle cx="460" cy="420" r="10" fill="#0E8A8C"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <div class="rb"><b>Licensed</b><span>Texas HHSC child-care home</span></div>
+      <div class="rb"><b>Up to 12</b><span>children, a small group</span></div>
+      <div class="rb"><b>6 AM - 6 PM</b><span>Monday to Friday</span></div>
+      <div class="rb"><b>Subsidies</b><span>child-care subsidies accepted</span></div>
+    </div>
+  </div>
+
+  <section id="ages">
+    <div class="wrap">
+      <span class="eyebrow">Ages we care for</span>
+      <h2 class="sec-h">From first steps to the school bus.</h2>
+      <p class="sec-p">Itty Bitty Academy is licensed to care for children from infancy through school age, so brothers and sisters can stay together in one warm, familiar home.</p>
+      <div class="trail">
+        <div class="stop" style="--bg:#D9F2F0;--bd:#0E8A8C">
+          <div class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0A6466" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10.5 11c.8.6 2.2.6 3 0"/><path d="M6 21c1-3.5 3.3-5 6-5s5 1.5 6 5"/></svg></div>
+          <small>Infants</small><h3>Babies</h3><p>Caring for the littlest ones in a calm, homey setting.</p>
+        </div>
+        <div class="stop" style="--bg:#FFE3DA;--bd:#FF7657">
+          <div class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E0553A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/></svg></div>
+          <small>Toddlers</small><h3>Little explorers</h3><p>Play-based activities that build social and emotional skills.</p>
+        </div>
+        <div class="stop" style="--bg:#FFF4CF;--bd:#E8B530">
+          <div class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9A6E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></div>
+          <small>Pre-K</small><h3>Getting ready</h3><p>Learning through discovery on the way to kindergarten.</p>
+        </div>
+        <div class="stop" style="--bg:#ECE8FF;--bd:#9C8CF0">
+          <div class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5B4BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/><circle cx="7.5" cy="14" r=".8"/><circle cx="16.5" cy="14" r=".8"/></svg></div>
+          <small>School age</small><h3>Before &amp; after school</h3><p>A safe home base before the bell and after it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="care" id="care">
+    <div class="wrap">
+      <span class="eyebrow">Care &amp; programs</span>
+      <h2 class="sec-h">Flexible care that fits your family's week.</h2>
+      <p class="sec-p">Full days, part-time, a drop-in day when you need one, or care around the school day. Every option comes with meals and snacks.</p>
+      <div class="cards">
+        <div class="card" style="--bg:#D9F2F0"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0A6466" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Full-day care</h3><p>Monday to Friday, 6:00 AM to 6:00 PM, for infants through school age.</p></div>
+        <div class="card" style="--bg:#FFE3DA"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#E0553A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3"/></svg><h3>Part-time care</h3><p>A schedule with fewer days or hours when that is what your family needs.</p></div>
+        <div class="card" style="--bg:#FFF4CF"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#9A6E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg><h3>Drop-in care</h3><p>For the days your usual plans fall through. Call ahead to check space.</p></div>
+        <div class="card" style="--bg:#ECE8FF"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5B4BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Before &amp; after school</h3><p>School-age care around the school day, so the hours work for working parents.</p></div>
+        <div class="card" style="--bg:#D9F2F0"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0A6466" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><h3>Summer care</h3><p>Summer care and camp days for school-age kids while school is out.</p></div>
+        <div class="card" style="--bg:#FFE3DA"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#E0553A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a0 0 0 0 1 0 0 8 8 0 0 1-16 0 0 0 0 0 1 0 0z"/><path d="M12 3c1 1.5-1 2.5 0 4M8 4c1 1.5-1 2.5 0 4M16 4c1 1.5-1 2.5 0 4"/></svg><h3>Meals &amp; snacks</h3><p>Meals and snacks are provided during the day.</p></div>
+      </div>
+      <div class="quote">
+        <p>"Here every Itty Bitty step counts as a journey."</p>
+        <small>Itty Bitty Academy</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap why-grid">
+      <div>
+        <span class="eyebrow">Why families choose us</span>
+        <h2 class="sec-h">A home, not a hallway.</h2>
+        <p class="sec-p" style="margin-bottom:0">Our goal is to help every child grow their emotional, social and behavior skills and reach their developmental milestones, through developmental, play-based activities that make room for discovery and learning.</p>
+      </div>
+      <ul class="checks">
+        <li><span class="ic" style="--bg:#D9F2F0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6466" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Licensed by the State of Texas</b><span>A licensed child-care home with Texas Health and Human Services (license #1752804), with a full permit since 2023.</span></div></li>
+        <li><span class="ic" style="--bg:#FFE3DA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0553A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><b>A small group</b><span>Licensed for up to 12 children at a time.</span></div></li>
+        <li><span class="ic" style="--bg:#FFF4CF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A6E00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div><b>Owner-run, in a real home</b><span>Vilvia Haskin runs the program herself, in her own home.</span></div></li>
+        <li><span class="ic" style="--bg:#ECE8FF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B4BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><b>Child-care subsidies accepted</b><span>Ask how to use your child-care assistance here.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <span class="eyebrow">Hours &amp; location</span>
+      <h2 class="sec-h">Open early, every weekday.</h2>
+      <p class="sec-p">Drop-off starts at 6:00 AM, so the morning commute is one less thing to worry about.</p>
+      <div class="visit-grid">
+        <div class="panel">
+          <h3>Hours</h3>
+          <div class="week" aria-label="Open Monday through Friday"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="off">Sat</div><div class="off">Sun</div></div>
+          <div class="big">6:00 AM - 6:00 PM</div>
+          <p>Monday to Friday. Closed Saturday and Sunday.</p>
+          <div class="pins"><span>Full day</span><span>Part time</span><span>Drop-in</span><span>Before &amp; after school</span></div>
+        </div>
+        <div class="panel">
+          <h3>Where we are</h3>
+          <p style="margin-top:0">A home-based program in north Houston, Texas, ZIP code 77073. Call for directions and to set up a visit.</p>
+          <div class="pins"><span>Houston, TX 77073</span><span>Harris County</span></div>
+          <div class="map" aria-hidden="true"><svg viewBox="0 0 400 130"><rect width="400" height="130" fill="#D9F2F0"/><path d="M0 92c70-26 150 14 220-6s110-34 180-18v62H0z" fill="#FFF4CF"/><path d="M-10 40L410 104" stroke="#fff" stroke-width="12"/><path d="M250 -10l-30 150" stroke="#fff" stroke-width="9"/><path d="M-10 40L410 104" stroke="#FF7657" stroke-width="2" stroke-dasharray="10 10"/><g transform="translate(232 36)"><path d="M0 36C-15 19-19 11-19 0a19 19 0 0 1 38 0c0 11-4 19-19 36z" fill="#0E8A8C"/><circle r="7" fill="#fff"/></g></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="badge"><div><b>Ms. Vilvia</b><span>Owner &amp; caregiver</span><em>LICENSED SINCE 2023</em></div></div>
+      <div>
+        <span class="eyebrow">Meet the owner</span>
+        <h2 class="sec-h">Hi, I'm Vilvia Haskin.</h2>
+        <p>Itty Bitty Academy is my licensed child-care home in north Houston. I care for a small group of children, from babies to school-age kids, right here in my home, and I accept child-care subsidies.</p>
+        <p>My goal is simple: help each child build their emotional, social and behavior skills and reach their milestones, with play-based activities that make every day about discovery and learning.</p>
+        <p class="sig">Every itty bitty step counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow" style="color:#FFD35C">Contact</span>
+        <h2 class="sec-h">Let's talk about your little one.</h2>
+        <p class="sec-p">Call or email to ask about openings, schedules, or to set up a visit.</p>
+        <ul class="clist">
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD35C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><a href="tel:+18064714818">(806) 471-4818</a><small>Call Ms. Vilvia</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD35C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></i><div><a href="mailto:Ittybittyacademy@gmail.com">Ittybittyacademy@gmail.com</a><small>Email</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD35C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div>North Houston, TX 77073<small>Home-based, call for directions</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD35C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div>Mon - Fri, 6:00 AM - 6:00 PM<small>Closed weekends</small></div></li>
+        </ul>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); var n=this.n.value, p=this.p.value, a=this.a.value, m=this.m.value; location.href='mailto:Ittybittyacademy@gmail.com?subject='+encodeURIComponent('Enrollment question from '+n)+'&body='+encodeURIComponent('Hi Ms. Vilvia,\n\nMy name is '+n+' ('+p+'). I am asking about care for a child: '+a+'.\n\n'+m);">
+        <h3>Ask about enrollment</h3>
+        <label for="n">Your name</label><input id="n" name="n" required autocomplete="name">
+        <label for="p">Phone</label><input id="p" name="p" type="tel" required autocomplete="tel">
+        <label for="a">Child's age</label>
+        <select id="a" name="a"><option>Infant</option><option>Toddler</option><option>Pre-K</option><option>School age (before/after school)</option><option>Drop-in day</option></select>
+        <label for="m">Anything else?</label><textarea id="m" name="m" placeholder="Days you need, start date, questions..."></textarea>
+        <button type="submit">Send to Itty Bitty Academy</button>
+        <p class="small">Opens your email app, addressed to Ittybittyacademy@gmail.com.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Itty Bitty Academy</b><br>Licensed child-care home · North Houston, TX 77073</div>
+    <div><a href="tel:+18064714818">(806) 471-4818</a> · © 2026 Itty Bitty Academy</div>
+  </div>
+</footer>
+</body>
+</html>

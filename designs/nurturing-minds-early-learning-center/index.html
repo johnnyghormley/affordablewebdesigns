@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nurturing Minds Early Learning Center | Licensed Home Child Care in Houston, TX 77004</title>
+<meta name="description" content="Nurturing Minds Early Learning Center: a licensed child-care home in Houston (77004) since 2017, caring for infants through school age, with meals and snacks. Monday to Friday, 7:00 AM to 5:00 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terra: #C4623A; --terra-d: #9E4826; --terra-l: #F6DFD3;
+    --sage: #6E8F72; --sage-d: #4B6B50; --sage-l: #E2EBDF;
+    --plum: #3A2832; --sand: #F5EDE2; --cream: #FBF7F1; --honey: #E3A646; --honey-l: #F8EACB;
+    --ink: #33262D; --muted: #6E6066; --line: #E8DCCD;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; font-size: 17px; }
+  h1, h2, h3 { font-family: Lora, Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0 0 .45em; letter-spacing: -.01em; }
+  h1 em, h2 em { font-style: italic; color: var(--terra); font-weight: 500; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  .preview { background: #1F2937; color: #F9FAFB; font-size: 13px; text-align: center; padding: 7px 12px; }
+  .preview b { color: #FACC15; } .preview a { color: #FACC15; font-weight: 700; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(251,247,241,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 78px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+  .logo svg { flex: none; }
+  .logo span { display: block; font-family: Lora, serif; font-weight: 700; font-size: 22px; color: var(--plum); line-height: 1.05; }
+  .logo small { display: block; font-size: 11px; font-weight: 700; color: var(--sage-d); letter-spacing: .18em; text-transform: uppercase; margin-top: 4px; }
+  nav.links { display: flex; gap: 26px; font-weight: 600; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--muted); }
+  nav.links a:hover { color: var(--terra); }
+  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--terra); color: #fff; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 999px; white-space: nowrap; transition: background .15s; }
+  .call:hover { background: var(--terra-d); }
+
+  .hero { padding: 66px 0 0; background: linear-gradient(180deg, var(--sand) 0%, var(--cream) 100%); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: end; }
+  .hero-copy { padding-bottom: 84px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-d); margin-bottom: 18px; }
+  .kicker::before { content: ""; width: 34px; height: 2px; background: var(--terra); }
+  .hero h1 { font-size: clamp(40px, 5vw, 60px); color: var(--plum); }
+  .hero .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 18px 0 30px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--plum); color: var(--plum); text-decoration: none; font-weight: 700; }
+  .ghost:hover { background: var(--plum); color: #fff; }
+  .since { margin-top: 30px; display: flex; gap: 26px; flex-wrap: wrap; }
+  .since div { border-left: 2px solid var(--terra-l); padding-left: 14px; }
+  .since b { display: block; font-family: Lora, serif; font-size: 28px; color: var(--plum); line-height: 1.1; }
+  .since span { font-size: 14px; color: var(--muted); }
+  .arch { position: relative; max-width: 460px; margin-left: auto; width: 100%; }
+  .arch svg { display: block; width: 100%; height: auto; }
+
+  section { padding: 90px 0; }
+  .label { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+  .sec-h { font-size: clamp(31px, 4.2vw, 48px); color: var(--plum); max-width: 760px; }
+  .sec-p { color: var(--muted); max-width: 640px; margin: 0 0 44px; }
+
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stage { text-align: center; }
+  .stage .shape { aspect-ratio: 1/1; border-radius: 999px 999px 24px 24px; background: var(--bg); display: grid; place-items: center; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .stage .shape svg { width: 62%; height: auto; }
+  .stage small { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-d); }
+  .stage h3 { font-size: 24px; color: var(--plum); margin: 4px 0 6px; }
+  .stage p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .daily { background: var(--sage-l); }
+  .daily-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+  .rows { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; background: #fff; border-radius: 22px; padding: 18px 20px; }
+  .row .ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); }
+  .row h3 { font-size: 20px; margin: 0 0 2px; color: var(--plum); }
+  .row p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pillar { border-top: 3px solid var(--c); padding-top: 20px; }
+  .pillar .n { font-family: Lora, serif; font-style: italic; font-size: 38px; color: var(--c); line-height: 1; }
+  .pillar h3 { font-size: 21px; color: var(--plum); margin: 10px 0 6px; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .visit { background: var(--plum); color: #F3E8EC; }
+  .visit .sec-h { color: #fff; } .visit .sec-p { color: #CDB9C2; } .visit .label { color: var(--honey); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { border-radius: 28px; padding: 32px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .panel h3 { font-size: 25px; color: #fff; }
+  .clock { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-family: Lora, serif; color: var(--honey); }
+  .clock b { font-size: 46px; font-weight: 600; line-height: 1; }
+  .clock span { font-size: 22px; color: #CDB9C2; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 22px 0 8px; }
+  .week div { text-align: center; padding: 10px 0; border-radius: 999px; font-weight: 700; font-size: 13.5px; background: var(--honey); color: var(--plum); }
+  .week div.off { background: rgba(255,255,255,.08); color: #9C8690; }
+  .panel p { margin: 10px 0 0; color: #CDB9C2; }
+  .map { margin-top: 18px; border-radius: 20px; overflow: hidden; }
+  .map svg { display: block; width: 100%; height: auto; }
+
+  .about-grid { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+  .portrait { aspect-ratio: 4/5; border-radius: 999px 999px 28px 28px; background: var(--terra-l); display: grid; place-items: end center; overflow: hidden; position: relative; }
+  .portrait .cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px 20px; text-align: center; white-space: nowrap; box-shadow: 0 10px 30px rgba(58,40,50,.12); }
+  .portrait .cap b { display: block; font-family: Lora, serif; font-size: 19px; color: var(--plum); }
+  .portrait .cap span { font-size: 13px; color: var(--muted); }
+  .about p { color: var(--muted); }
+  .about blockquote { margin: 24px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--sage); font-family: Lora, serif; font-style: italic; font-size: 22px; color: var(--plum); }
+
+  .contact { background: var(--sand); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .clist { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 16px; }
+  .clist li { display: flex; gap: 14px; align-items: center; font-size: 17px; }
+  .clist i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); }
+  .clist a { text-decoration: none; font-weight: 700; color: var(--plum); }
+  .clist small { display: block; color: var(--muted); font-size: 13.5px; }
+  .form { background: #fff; border-radius: 28px; padding: 30px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(58,40,50,.1); }
+  .form h3 { font-size: 26px; color: var(--plum); }
+  .form label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 4px; }
+  .form input, .form select, .form textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; font: inherit; font-size: 16px; background: var(--cream); color: var(--ink); }
+  .form textarea { min-height: 90px; resize: vertical; }
+  .form button { margin-top: 16px; width: 100%; border: 0; cursor: pointer; background: var(--terra); color: #fff; font: inherit; font-weight: 700; padding: 14px; border-radius: 999px; font-size: 17px; }
+  .form button:hover { background: var(--terra-d); }
+  .form .small { font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+
+  footer { background: #2A1D24; color: #BDA9B2; padding: 32px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer b { color: #fff; font-family: Lora, serif; font-size: 19px; }
+  footer a { color: var(--honey); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .hero-grid, .daily-grid, .visit-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 20px; }
+    .arch { margin: 0 auto; max-width: 380px; }
+    .stages, .why-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+    .portrait { max-width: 300px; margin: 0 auto; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 62px 0; }
+    .hero { padding-top: 42px; }
+    .head { height: 68px; }
+    .logo span { font-size: 17px; } .logo small { font-size: 9.5px; letter-spacing: .12em; }
+    .logo svg { width: 36px; height: 36px; }
+    .call { padding: 10px 15px; font-size: 14.5px; }
+    .call .num { display: none; }
+    .since b { font-size: 24px; }
+    .stage h3 { font-size: 20px; } .stage p { font-size: 14.5px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .panel, .form { padding: 22px; }
+    .week div { font-size: 11.5px; padding: 8px 0; }
+    .clock b { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview">Free design preview for <b>Nurturing Minds Early Learning Center</b> by Affordable Web Designs · Like it? <a href="tel:+18325080059">Call Johnny 832-508-0059</a></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Nurturing Minds Early Learning Center home">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#F6DFD3"/><path d="M22 34V19" stroke="#3A2832" stroke-width="2.4" stroke-linecap="round"/><path d="M22 24c-6 0-9-4-9-9 5 0 9 3 9 9z" fill="#6E8F72"/><path d="M22 21c0-6 4-10 10-10 0 6-4 10-10 10z" fill="#C4623A"/><path d="M14 34h16" stroke="#3A2832" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div><span>Nurturing Minds</span><small>Early Learning Center</small></div>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="#ages">Ages</a><a href="#day">Our day</a><a href="#why">Why us</a><a href="#visit">Hours</a><a href="#about">About</a></nav>
+    <a class="call" href="tel:+17132524515"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span><span class="num">&nbsp;(713) 252-4515</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">Licensed home child care · Houston 77004</div>
+        <h1>Where little minds are <em>nurtured</em> to grow.</h1>
+        <p class="lead">A licensed, home-based early learning program near N. MacGregor Way in Houston, caring for infants through school-age children since 2017, with meals and snacks served every day.</p>
+        <div class="btns">
+          <a class="call" href="tel:+17132524515"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (713) 252-4515</a>
+          <a class="ghost" href="#contact">Schedule a visit</a>
+        </div>
+        <div class="since">
+          <div><b>2017</b><span>Licensed since</span></div>
+          <div><b>Up to 12</b><span>children, small group</span></div>
+          <div><b>7 - 5</b><span>Monday to Friday</span></div>
+        </div>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <svg viewBox="0 0 460 520">
+          <path d="M30 520V230C30 115 120 30 230 30s200 85 200 200v290z" fill="#E2EBDF"/>
+          <path d="M70 520V240c0-92 70-166 160-166s160 74 160 166v280z" fill="#FBF7F1"/>
+          <!-- sun -->
+          <circle cx="320" cy="160" r="34" fill="#E3A646"/>
+          <!-- hills -->
+          <path d="M70 430c60-40 120-46 170-22s100 30 150-6v118H70z" fill="#6E8F72"/>
+          <path d="M70 470c70-26 140-26 200-6s90 10 120-4v60H70z" fill="#4B6B50"/>
+          <!-- tree: trunk + canopy of circles -->
+          <path d="M226 440V300M226 360l-34-30M226 336l30-26" stroke="#3A2832" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <circle cx="226" cy="246" r="62" fill="#C4623A"/>
+          <circle cx="176" cy="276" r="40" fill="#E08A62"/>
+          <circle cx="280" cy="270" r="44" fill="#9E4826"/>
+          <circle cx="212" cy="200" r="34" fill="#E3A646"/>
+          <circle cx="262" cy="212" r="26" fill="#F6DFD3"/>
+          <!-- leaves falling -->
+          <path d="M140 360c-10-4-14-12-12-20 8 2 14 10 12 20z" fill="#6E8F72"/>
+          <path d="M330 340c8-6 16-6 22 0-6 6-14 6-22 0z" fill="#C4623A"/>
+          <!-- little books on grass -->
+          <g transform="translate(300 420)"><rect width="56" height="12" rx="3" fill="#E3A646"/><rect x="4" y="-12" width="48" height="12" rx="3" fill="#C4623A"/><rect x="8" y="-24" width="40" height="12" rx="3" fill="#F6DFD3"/></g>
+          <!-- birds -->
+          <path d="M120 150q10-10 20 0q10-10 20 0" stroke="#3A2832" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M160 116q7-7 14 0q7-7 14 0" stroke="#3A2832" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="ages">
+    <div class="wrap">
+      <span class="label">Ages we serve</span>
+      <h2 class="sec-h">Every stage, <em>one caring home.</em></h2>
+      <p class="sec-p">Nurturing Minds is licensed by the State of Texas to care for infants, toddlers, pre-K and school-age children, so siblings can grow up together in the same small group.</p>
+      <div class="stages">
+        <div class="stage"><div class="shape" style="--bg:#F6DFD3"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="42" r="22" fill="#fff"/><circle cx="42" cy="40" r="3" fill="#3A2832"/><circle cx="58" cy="40" r="3" fill="#3A2832"/><path d="M44 50q6 5 12 0" stroke="#C4623A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 96c4-18 14-28 26-28s22 10 26 28z" fill="#C4623A"/></svg></div><small>Stage one</small><h3>Infants</h3><p>Warm, attentive care for babies in a calm home.</p></div>
+        <div class="stage"><div class="shape" style="--bg:#E2EBDF"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="56" width="30" height="30" rx="5" fill="#6E8F72"/><rect x="54" y="56" width="30" height="30" rx="5" fill="#E3A646"/><rect x="35" y="22" width="30" height="30" rx="5" fill="#C4623A"/></svg></div><small>Stage two</small><h3>Toddlers</h3><p>Exploring, moving and making friends.</p></div>
+        <div class="stage"><div class="shape" style="--bg:#F8EACB"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 30h34c4 0 6 3 6 6v50c0-4-3-6-6-6H14z" fill="#fff" stroke="#3A2832" stroke-width="3"/><path d="M86 30H58c-2 0-4 3-4 6v50c0-4 3-6 6-6h26z" fill="#fff" stroke="#3A2832" stroke-width="3"/><path d="M22 44h20M22 54h20M62 44h16M62 54h16" stroke="#C4623A" stroke-width="3" stroke-linecap="round"/></svg></div><small>Stage three</small><h3>Pre-K</h3><p>Building the skills for a confident start in school.</p></div>
+        <div class="stage"><div class="shape" style="--bg:#E6DDE2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 18l36 16-36 16-36-16z" fill="#3A2832"/><path d="M28 42v18c0 8 10 14 22 14s22-6 22-14V42l-22 10z" fill="#6E8F72"/><path d="M82 36v24" stroke="#E3A646" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="64" r="5" fill="#E3A646"/></svg></div><small>Stage four</small><h3>School age</h3><p>A familiar, homey place for older kids, too.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="daily" id="day">
+    <div class="wrap daily-grid">
+      <div>
+        <span class="label">Our day</span>
+        <h2 class="sec-h">Small group. <em>Full days.</em> Good food.</h2>
+        <p class="sec-p" style="margin-bottom:0">A steady, homey rhythm from 7:00 AM to 5:00 PM, with meals and snacks provided so families have one less thing to pack.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="ic" style="--bg:#F8EACB"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B07914" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h3>Full-day care</h3><p>Monday to Friday, 7:00 AM to 5:00 PM.</p></div></div>
+        <div class="row"><span class="ic" style="--bg:#F6DFD3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9E4826" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3c1 1.5-1 2.5 0 4M8 4c1 1.5-1 2.5 0 4M16 4c1 1.5-1 2.5 0 4"/></svg></span><div><h3>Meals provided</h3><p>Meals are served as part of the day.</p></div></div>
+        <div class="row"><span class="ic" style="--bg:#E2EBDF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B6B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4c0 1 .3 1.8.8 2.5A5 5 0 0 0 12 21a5 5 0 0 0 3.2-11.5c.5-.7.8-1.5.8-2.5a4 4 0 0 0-4-4z"/></svg></span><div><h3>Snacks provided</h3><p>Snacks between activities keep little ones going.</p></div></div>
+        <div class="row"><span class="ic" style="--bg:#E6DDE2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2832" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div><h3>A real home setting</h3><p>Children spend the day in a home, not a big center.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <span class="label">Why families choose us</span>
+      <h2 class="sec-h">Rooted in the neighborhood <em>since 2017.</em></h2>
+      <p class="sec-p">The facts that matter when you choose who cares for your child.</p>
+      <div class="why-grid">
+        <div class="pillar" style="--c:#C4623A"><div class="n">01</div><h3>State licensed</h3><p>A licensed child-care home with Texas Health and Human Services (license #1634209), with a full permit.</p></div>
+        <div class="pillar" style="--c:#6E8F72"><div class="n">02</div><h3>Since 2017</h3><p>Licensed and caring for Houston families since February 2017.</p></div>
+        <div class="pillar" style="--c:#E3A646"><div class="n">03</div><h3>Small group</h3><p>Licensed for up to 12 children at a time.</p></div>
+        <div class="pillar" style="--c:#3A2832"><div class="n">04</div><h3>Owner-run</h3><p>Tamara Sweat runs the program herself, in her own home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <span class="label">Hours &amp; location</span>
+      <h2 class="sec-h">Come see us.</h2>
+      <p class="sec-p">Call ahead to set up a visit and ask about openings.</p>
+      <div class="visit-grid">
+        <div class="panel">
+          <h3>Hours</h3>
+          <div class="clock"><b>7:00 AM</b><span>to</span><b>5:00 PM</b></div>
+          <div class="week" aria-label="Open Monday through Friday"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="off">Sat</div><div class="off">Sun</div></div>
+          <p>Monday to Friday. Closed Saturday and Sunday.</p>
+        </div>
+        <div class="panel">
+          <h3>Location</h3>
+          <p style="margin-top:0">A home-based program on N. MacGregor Way in Houston, TX 77004 (Harris County). Call for the full address and directions.</p>
+          <div class="map" aria-hidden="true"><svg viewBox="0 0 400 130"><rect width="400" height="130" fill="#4A3540"/><path d="M-10 110C60 80 120 96 190 70S320 30 410 44" stroke="#6E8F72" stroke-width="22" fill="none" opacity=".55"/><path d="M-10 104C60 74 120 90 190 64S320 24 410 38" stroke="#E3A646" stroke-width="3" fill="none" stroke-dasharray="8 8"/><path d="M120 -10l60 150" stroke="rgba(255,255,255,.18)" stroke-width="8"/><g transform="translate(196 34)"><path d="M0 36C-15 19-19 11-19 0a19 19 0 0 1 38 0c0 11-4 19-19 36z" fill="#C4623A"/><circle r="7" fill="#fff"/></g></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="portrait" aria-hidden="false">
+        <svg viewBox="0 0 340 425" width="100%" aria-hidden="true"><circle cx="170" cy="190" r="110" fill="#fff" opacity=".55"/><path d="M170 330V220" stroke="#3A2832" stroke-width="8" stroke-linecap="round"/><path d="M170 270c-34 0-54-22-54-54 32 0 54 20 54 54z" fill="#6E8F72"/><path d="M170 240c0-38 24-62 62-62 0 38-24 62-62 62z" fill="#C4623A"/><path d="M170 310c-22 0-36-14-36-36 22 0 36 14 36 36z" fill="#4B6B50"/></svg>
+        <div class="cap"><b>Tamara Sweat</b><span>Owner &amp; caregiver</span></div>
+      </div>
+      <div>
+        <span class="label">Meet the owner</span>
+        <h2 class="sec-h">Hi, I'm <em>Tamara Sweat.</em></h2>
+        <p>Nurturing Minds Early Learning Center is my licensed child-care home in Houston's 77004 area. I've been licensed by the State of Texas since 2017, and I care for a small group of children, from infants to school age, right here in my home.</p>
+        <p>Every day includes meals and snacks, and a home setting where children are known, cared for and given room to grow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="label">Contact</span>
+        <h2 class="sec-h">Let's find the <em>right fit</em> for your family.</h2>
+        <p class="sec-p">Call to ask about openings, schedules or a visit.</p>
+        <ul class="clist">
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><a href="tel:+17132524515">(713) 252-4515</a><small>Call Ms. Tamara</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div>N. MacGregor Way, Houston, TX 77004<small>Home-based, call for directions</small></div></li>
+          <li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div>Mon - Fri, 7:00 AM - 5:00 PM<small>Closed weekends</small></div></li>
+        </ul>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); var n=this.n.value, a=this.a.value, m=this.m.value; location.href='sms:+17132524515?&body='+encodeURIComponent('Hi Ms. Tamara, this is '+n+'. I am asking about care at Nurturing Minds for: '+a+'. '+m);">
+        <h3>Ask about an opening</h3>
+        <label for="n">Your name</label><input id="n" name="n" required autocomplete="name">
+        <label for="a">Child's age group</label>
+        <select id="a" name="a"><option>Infant</option><option>Toddler</option><option>Pre-K</option><option>School age</option></select>
+        <label for="m">Anything else?</label><textarea id="m" name="m" placeholder="Days you need, start date, questions..."></textarea>
+        <button type="submit">Send a message</button>
+        <p class="small">Opens a text message to (713) 252-4515. Or just call.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Nurturing Minds Early Learning Center</b><br>Licensed child-care home · Houston, TX 77004</div>
+    <div><a href="tel:+17132524515">(713) 252-4515</a> · © 2026 Nurturing Minds Early Learning Center</div>
+  </div>
+</footer>
+</body>
+</html>
