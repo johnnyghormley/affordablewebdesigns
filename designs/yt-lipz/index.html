@@ -4,307 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Y.T.Lipz | Lip Gloss · Texas City, TX</title>
-<meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas, Texas City, TX. Six shades in clear squeeze tubes.">
+<title>Y.T.Lipz Lip Gloss | Texas City, TX</title>
+<meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas, Texas City, TX. Six shades in clear 5 mL tubes with decorated caps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #2B0E1E; --plum: #4A1433; --pink: #E3357B; --pink-soft: #FFD6E6; --blush: #FFF4F7; --cream: #FFFAF5;
-    --gold: #C79A2B; --muted: #7A5A6A; --line: #F2D3DF;
-    --holo: linear-gradient(110deg, #F7C6D9, #F8E3A1 25%, #BFE6D6 50%, #C9C4F2 75%, #F7C6D9);
-  }
+  :root { --ink: #121212; --muted: #6B6B6B; --line: #E7E7E7; --soft: #F6F4F3; --pink: #E3357B; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: Outfit, system-ui, sans-serif; color: var(--ink); line-height: 1.6; background: var(--cream); }
-  h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; }
-  h2 { font-family: "Oleo Script", cursive; font-weight: 400; font-size: clamp(32px, 4.4vw, 46px); color: var(--plum); }
+  body { margin: 0; font-family: Jost, system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; letter-spacing: .01em; }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  button { font: inherit; color: inherit; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
   .preview { background: #1F2937; color: #F9FAFB; font-size: 13px; text-align: center; padding: 7px 12px; }
   .preview b { color: #FACC15; } .preview a { color: #FACC15; font-weight: 600; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(255,250,245,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 70px; }
-  .logo { font-family: "Oleo Script", cursive; font-weight: 700; font-size: 32px; color: var(--ink); text-decoration: none; letter-spacing: .5px; }
-  .logo span { color: var(--pink); }
-  nav { display: flex; gap: 22px; font-weight: 500; }
-  nav a { text-decoration: none; color: var(--muted); } nav a:hover { color: var(--pink); }
-  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: #fff; font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(227,53,123,.3); }
-  .call:hover { filter: brightness(.95); }
+  /* announcement + header, product-store style */
+  .announce { border-bottom: 1px solid var(--line); text-align: center; font-size: 13px; padding: 10px 16px; letter-spacing: .06em; }
+  header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; height: 84px; }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; border-radius: 50%; text-decoration: none; }
+  .icon-btn:hover { background: var(--soft); }
+  .logo { font-family: "Oleo Script", cursive; font-weight: 700; font-size: 34px; text-decoration: none; line-height: 1; }
+  .logo i { font-style: normal; color: var(--pink); }
+  .head-right { display: flex; align-items: center; gap: 6px; }
+  .call { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ink); padding: 9px 16px; text-decoration: none; font-size: 15px; font-weight: 500; }
+  .call:hover { background: var(--ink); color: #fff; }
+  .menu { display: none; border-top: 1px solid var(--line); padding: 10px 40px 18px; }
+  .menu.open { display: block; }
+  .menu a { display: block; padding: 10px 0; text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--line); }
 
-  .hero { position: relative; overflow: hidden; padding: 64px 0 72px; background: radial-gradient(900px 500px at 85% 10%, #FFE3EE, transparent 60%), radial-gradient(700px 400px at 0% 100%, #FFF0D6, transparent 60%), var(--blush); }
-  .hgrid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--plum); margin-bottom: 18px; }
-  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px var(--pink-soft); }
-  .hero .brand { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(64px, 11vw, 120px); line-height: .95; margin: 0 0 14px; color: var(--ink); }
-  .hero .brand .dot { color: var(--pink); }
-  .hero h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--plum); max-width: 520px; }
-  .hero p { font-size: 18px; color: var(--muted); max-width: 500px; margin: 0 0 28px; }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .ghost { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--plum); color: var(--plum); text-decoration: none; font-weight: 600; }
-  .ghost:hover { background: var(--plum); color: #fff; }
-  .tubes { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(74,20,51,.15)); }
-  .holo-bar { height: 8px; background: var(--holo); }
+  /* product */
+  .product { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; padding: 40px 0 72px; }
+  .gallery { position: sticky; top: 110px; align-self: start; }
+  .stage { position: relative; aspect-ratio: 1 / 1; background: radial-gradient(70% 60% at 50% 42%, #FFFFFF, #F4F1F0 70%, #ECE7E5); overflow: hidden; }
+  .stage .smear { position: absolute; left: 6%; bottom: 13%; width: 46%; }
+  .stage .hero-tube { position: absolute; right: 18%; bottom: 7%; height: 84%; }
+  .stage .hero-tube.second { right: 5%; bottom: 7%; height: 66%; transform: rotate(9deg); transform-origin: bottom center; opacity: .96; }
+  .stage .tag { position: absolute; left: 16px; top: 16px; background: #fff; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border: 1px solid var(--line); }
+  .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
+  .thumbs button { aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--soft); cursor: pointer; padding: 6px; display: grid; place-items: center; }
+  .thumbs button[aria-pressed="true"] { border: 2px solid var(--ink); }
+  .thumbs svg { height: 100%; width: auto; }
 
-  section { padding: 76px 0; }
-  .eyebrow { color: var(--pink); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin: 0 0 6px; }
-  .lead { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0; }
+  .info h1 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 400; line-height: 1.15; margin: 0 0 14px; letter-spacing: .01em; }
+  .price { font-size: 19px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
+  .opt-label { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  .opt-label b { color: var(--ink); font-weight: 500; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .swatches button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); padding: 3px; background: #fff; cursor: pointer; }
+  .swatches button span { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 -4px 8px rgba(0,0,0,.22), inset 0 3px 6px rgba(255,255,255,.55); }
+  .swatches button[aria-pressed="true"] { border: 2px solid var(--ink); }
+  .caps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 26px; }
+  .caps button { border: 1px solid var(--line); background: #fff; padding: 6px 2px 4px; cursor: pointer; display: grid; justify-items: center; gap: 2px; font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .caps button svg { height: 64px; width: auto; }
+  .caps button[aria-pressed="true"] { border: 2px solid var(--ink); color: var(--ink); }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--ink); margin-bottom: 16px; }
+  .qty button { width: 46px; height: 46px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+  .qty output { width: 44px; text-align: center; font-size: 16px; }
+  .buy { display: block; width: 100%; background: var(--ink); color: #fff; border: 0; padding: 17px; font-size: 16px; letter-spacing: .06em; cursor: pointer; text-align: center; text-decoration: none; margin-bottom: 10px; }
+  .buy:hover { background: #333; }
+  .buy.alt { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+  .buy.alt:hover { background: var(--soft); }
+  .note { font-size: 14px; color: var(--muted); margin: 12px 0 26px; }
+  .note b { color: var(--pink); font-weight: 600; }
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 17px 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details .body { padding: 0 0 18px; color: #444; font-size: 15px; }
+  details ul { margin: 0; padding-left: 18px; }
 
-  .shades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
-  .shade { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; gap: 18px; align-items: center; transition: transform .2s, box-shadow .2s; }
-  .shade:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(74,20,51,.10); }
-  .sw { flex: none; width: 74px; height: 74px; border-radius: 50%; position: relative; box-shadow: inset 0 -6px 14px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.08); }
-  .sw::after { content: ""; position: absolute; left: 16px; top: 12px; width: 24px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.75); transform: rotate(-25deg); }
-  .sw.shim { background-blend-mode: screen; }
-  .shade h3 { font-size: 20px; margin: 0 0 2px; color: var(--plum); }
-  .shade p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* collection grid */
+  .band { border-top: 1px solid var(--line); padding: 64px 0; }
+  .band h2 { font-weight: 400; font-size: clamp(26px, 3vw, 34px); margin: 0 0 6px; }
+  .band .lead { color: var(--muted); margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { text-decoration: none; display: block; cursor: pointer; border: 0; background: none; text-align: left; padding: 0; }
+  .card .im { aspect-ratio: 4 / 5; background: radial-gradient(70% 60% at 50% 40%, #fff, #F2EEED); display: grid; place-items: center; overflow: hidden; }
+  .card .im svg { height: 86%; width: auto; transition: transform .35s; }
+  .card:hover .im svg { transform: scale(1.04); }
+  .card h3 { font-weight: 400; font-size: 17px; margin: 12px 0 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
 
-  .tube-sec { background: var(--plum); color: #fff; position: relative; overflow: hidden; }
-  .tube-sec::before { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(227,53,123,.35), transparent); }
-  .tgrid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .tube-sec h2 { color: #fff; } .tube-sec .eyebrow { color: #FFB3CF; }
-  .tube-sec p { color: #F1D9E5; font-size: 18px; }
-  .feats { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
-  .feats li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
-  .feats svg { flex: none; color: #FFB3CF; }
-  .big-tube { max-width: 200px; margin: 0 auto; display: block; width: 100%; height: auto; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about .mark { background: var(--soft); aspect-ratio: 16 / 10; display: grid; place-items: center; }
+  .about .mark span { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(56px, 8vw, 96px); line-height: 1; }
+  .about .mark i { font-style: normal; color: var(--pink); }
+  .about p { color: #444; font-size: 17px; }
 
-  .why ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .why li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-  .why li b { display: block; font-size: 18px; color: var(--plum); margin-bottom: 2px; }
-  .why li span { color: var(--muted); font-size: 15px; }
-  .why li .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink); margin-bottom: 12px; }
-
-  .about { background: var(--blush); }
-  .agrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: center; }
-  .card-logo { background: #fff; border-radius: 26px; padding: 40px 28px; text-align: center; border: 1px solid var(--line); position: relative; overflow: hidden; }
-  .card-logo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--holo); }
-  .card-logo .lg { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(48px, 7vw, 68px); line-height: 1; }
-  .card-logo small { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
-  .about p { font-size: 18px; color: var(--muted); }
-
-  .contact { background: var(--ink); color: #fff; }
-  .contact h2 { color: #fff; } .contact .eyebrow { color: #FFB3CF; }
-  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  .cline { display: block; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; text-decoration: none; }
-  .cline small { display: block; color: #D9B8C8; } .cline b { font-size: 20px; }
-  form { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; display: grid; gap: 12px; }
-  label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
-  input, select, textarea { font: inherit; padding: 12px; border: 1px solid #E8C9D6; border-radius: 12px; background: #fff; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); border-color: transparent; }
-  form button { font: inherit; font-weight: 700; background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 14px; cursor: pointer; }
-  form .fine { font-size: 13px; color: var(--muted); margin: 0; }
-  footer { background: #1A0812; color: #D9B8C8; padding: 22px 0; font-size: 14px; }
-  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .foot .logo { font-size: 24px; color: #fff; }
+  footer { background: var(--soft); border-top: 1px solid var(--line); padding: 44px 0 24px; font-size: 15px; }
+  .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+  footer h4 { font-weight: 500; margin: 0 0 10px; font-size: 15px; letter-spacing: .04em; }
+  footer a { text-decoration: none; display: block; color: #444; padding: 3px 0; }
+  footer .copy { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; color: var(--muted); font-size: 13px; }
 
   @media (max-width: 900px) {
-    .hgrid, .tgrid, .agrid, .cgrid { grid-template-columns: 1fr; }
-    .shades { grid-template-columns: 1fr 1fr; }
-    .why ul { grid-template-columns: 1fr 1fr; }
-    nav { display: none; }
-    .hero { padding-top: 40px; }
-    .hart { order: -1; max-width: 460px; margin: 0 auto; }
+    .page { padding: 0 18px; }
+    .product { grid-template-columns: 1fr; gap: 26px; padding-top: 0; }
+    .gallery { position: static; margin: 0 -18px; }
+    .thumbs { padding: 0 18px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .about { grid-template-columns: 1fr; gap: 24px; }
+    .fgrid { grid-template-columns: 1fr 1fr; }
+    .call span { display: none; }
+    .call { border: 0; padding: 10px; }
+    .head { height: 68px; gap: 8px; }
+    .logo { font-size: 30px; }
+    .menu { padding: 10px 18px 18px; }
   }
-  @media (max-width: 560px) {
-    .shades, .why ul { grid-template-columns: 1fr; }
-    .logo { font-size: 27px; }
-    .call { padding: 10px 14px; font-size: 15px; }
-    section { padding: 56px 0; }
+  @media (max-width: 480px) {
+    .caps { grid-template-columns: repeat(3, 1fr); }
+    .caps button svg { height: 58px; }
   }
 </style>
 </head>
 <body>
 <div class="preview">Free design preview for <b>Y.T.Lipz</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
+<div class="announce">Y.T.Lipz lip gloss · launching soon in Texas City, TX</div>
 
 <header>
-  <div class="wrap head">
-    <a class="logo" href="#top" aria-label="Y.T.Lipz home">Y<span>.</span>T<span>.</span>Lipz</a>
-    <nav aria-label="Main"><a href="#shades">Shades</a><a href="#tube">The tube</a><a href="#about">About</a><a href="#order">Order</a></nav>
-    <a class="call" href="sms:4096824848">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Text 409-682-4848
-    </a>
+  <div class="page head">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="logo" href="#top">Y<i>.</i>T<i>.</i>Lipz</a>
+    <div class="head-right">
+      <a class="call" href="sms:4096824848" aria-label="Text Yvonne at 409-682-4848">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Text 409-682-4848</span>
+      </a>
+      <a class="icon-btn" href="#buy" aria-label="Order">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
+    </div>
   </div>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="#top">Lip gloss</a><a href="#shades">All shades</a><a href="#about">About Y.T.Lipz</a><a href="sms:4096824848">Text to order</a>
+  </nav>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hgrid">
-    <div>
-      <span class="chip"><i></i> Coming soon · Texas City, TX</span>
-      <p class="brand">Y<span class="dot">.</span>T<span class="dot">.</span>Lipz</p>
-      <h1>Glossy lips in six shades, from clear to gold shimmer.</h1>
-      <p>Squeeze, swipe and shine. Y.T.Lipz lip gloss comes in clear squeeze tubes with a pink cap, so you can see your shade before you put it on.</p>
-      <div class="btns">
-        <a class="call" href="#order">Text to order</a>
-        <a class="ghost" href="#shades">See the shades</a>
+<main id="top" class="page">
+  <section class="product">
+    <div class="gallery" aria-label="Product images">
+      <div class="stage" id="stage"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="info" id="buy">
+      <h1 id="title">Lip Gloss | Hot Pink</h1>
+      <p class="price">Price coming soon</p>
+      <p class="sub">Text Yvonne to order or ask about a shade.</p>
+
+      <p class="opt-label">Shade: <b id="shadeName">Hot Pink</b></p>
+      <div class="swatches" id="swatches" role="group" aria-label="Shade"></div>
+
+      <p class="opt-label">Tube: <b id="capName">Rose Gold Crystal</b></p>
+      <div class="caps" id="caps" role="group" aria-label="Tube cap style"></div>
+
+      <p class="opt-label">Quantity</p>
+      <div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="More">+</button></div>
+
+      <a class="buy" id="orderBtn" href="sms:4096824848">Text to order</a>
+      <a class="buy alt" href="tel:4096824848">Call Yvonne · 409-682-4848</a>
+      <p class="note"><b>Coming soon.</b> Y.T.Lipz is getting ready to launch in Texas City. Your text goes straight to Yvonne.</p>
+
+      <details open>
+        <summary>What you get</summary>
+        <div class="body">One Y.T.Lipz lip gloss in the shade you pick, in a clear 5 mL wand tube with a decorated cap.</div>
+      </details>
+      <details>
+        <summary>The shades</summary>
+        <div class="body"><ul id="shadeList"></ul></div>
+      </details>
+      <details>
+        <summary>How to apply</summary>
+        <div class="body">Twist off the cap, swipe the wand across your lips and press them together. Add another coat for extra shine.</div>
+      </details>
+      <details>
+        <summary>Ordering</summary>
+        <div class="body">Send Yvonne a text at <a href="sms:4096824848">409-682-4848</a> with your shade, tube and how many you'd like, and she'll get back to you.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="shades">
+    <h2>Shop all shades</h2>
+    <p class="lead">Six glosses to start, from clear to gold shimmer.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="about">
+      <div class="mark" aria-hidden="true"><span>Y<i>.</i>T<i>.</i>Lipz</span></div>
+      <div>
+        <h2>About Y.T.Lipz</h2>
+        <p>Y.T.Lipz is the lip gloss line from Yvonne Thomas in Texas City, Texas. She's starting with six shades, each one in a clear tube with a decorated cap, and she's getting ready to launch.</p>
+        <p>Want to be one of the first to try it? Send Yvonne a text and ask about your shade.</p>
+        <a class="buy" href="sms:4096824848" style="max-width:320px">Text Yvonne</a>
       </div>
     </div>
-    <div class="hart">
-      <svg class="tubes" viewBox="0 0 560 420" role="img" aria-label="Six Y.T.Lipz lip gloss tubes in clear, orange, pink, hot pink, red and gold">
-        <defs>
-          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
-          <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#E88BB0"/><stop offset=".4" stop-color="#F7B9D1"/><stop offset="1" stop-color="#D9719C"/></linearGradient>
-          <linearGradient id="g-clear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7F1"/><stop offset="1" stop-color="#DDE7DA"/></linearGradient>
-          <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F08A3C"/><stop offset="1" stop-color="#B04E14"/></linearGradient>
-          <linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C4CF"/><stop offset="1" stop-color="#CF8E9E"/></linearGradient>
-          <linearGradient id="g-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0598F"/><stop offset="1" stop-color="#C02A62"/></linearGradient>
-          <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3242C"/><stop offset="1" stop-color="#6E0E14"/></linearGradient>
-          <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D23C"/><stop offset="1" stop-color="#C79A12"/></linearGradient>
-          <pattern id="sparkle" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#fff" opacity=".7"/><circle cx="10" cy="10" r=".8" fill="#fff" opacity=".55"/></pattern>
-          <g id="tube">
-            <rect x="-18" y="0" width="36" height="44" rx="5" fill="url(#cap)"/>
-            <rect x="-18" y="38" width="36" height="6" fill="#C9648E" opacity=".45"/>
-            <path d="M-17 44 L-27 236 L27 236 L17 44 Z" fill="#fff" fill-opacity=".1" stroke="#E9DDE3" stroke-width="1.5"/>
-            <rect x="-29" y="234" width="58" height="16" rx="2" fill="#F4EEF1" stroke="#E0D3DA" stroke-width="1.5"/>
-            <path d="M-25 242 h50" stroke="#D8C9D1" stroke-width="1" stroke-dasharray="2 2"/>
-          </g>
-        </defs>
-        <ellipse cx="280" cy="392" rx="250" ry="16" fill="#4A1433" opacity=".08"/>
-        <!-- six tubes: gloss fill drawn inside each clear tube -->
-        <g transform="translate(70 120) rotate(-8)">
-          <path d="M-14 90 L-24 232 L24 232 L14 90 Z" fill="url(#g-clear)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(152 104) rotate(-4)">
-          <path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#g-orange)"/><path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(236 92)">
-          <path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#g-pink)"/><path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-          <text x="0" y="160" text-anchor="middle" transform="rotate(-90 0 160)" font-family="Oleo Script" font-size="20" fill="#2B0E1E">Y.T.Lipz</text>
-        </g>
-        <g transform="translate(322 92)">
-          <path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#g-hot)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-          <text x="0" y="160" text-anchor="middle" transform="rotate(-90 0 160)" font-family="Oleo Script" font-size="20" fill="#fff">Y.T.Lipz</text>
-        </g>
-        <g transform="translate(406 104) rotate(4)">
-          <path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#g-red)"/><path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(488 120) rotate(8)">
-          <path d="M-14 84 L-24 232 L24 232 L14 84 Z" fill="url(#g-gold)"/><path d="M-14 84 L-24 232 L24 232 L14 84 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g fill="#E3357B"><path d="M520 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M40 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C79A2B"/><path d="M300 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C79A2B"/></g>
-      </svg>
-    </div>
-  </div>
-</section>
-<div class="holo-bar" aria-hidden="true"></div>
-
-<section id="shades">
-  <div class="wrap">
-    <p class="eyebrow">The collection</p>
-    <h2>Six shades to start</h2>
-    <p class="lead">From an everyday clear shine to a bold red, there's a gloss for every look.</p>
-    <div class="shades">
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFFFFF, #E4EDE2 55%, #C9D6C6)"></div><div><h3>Clear</h3><p>Glassy, see-through shine that goes with everything.</p></div></article>
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFB27A, #E8722C 50%, #9A3F0E)"></div><div><h3>Orange Shimmer</h3><p>Warm orange with a golden shimmer.</p></div></article>
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FBE2E8, #E8AFBD 50%, #B97B8B)"></div><div><h3>Pink Shimmer</h3><p>Soft pink with a fine sparkle.</p></div></article>
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FF8DB6, #E3357B 50%, #A31F55)"></div><div><h3>Hot Pink</h3><p>Bright, glossy, can't-miss pink.</p></div></article>
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #E7535A, #A8141D 50%, #5C0A10)"></div><div><h3>Red Shimmer</h3><p>Deep red with a rich shimmer.</p></div></article>
-      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFF08A, #EDC21E 50%, #A57D07)"></div><div><h3>Gold Shimmer</h3><p>Golden yellow that catches the light.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="tube-sec" id="tube">
-  <div class="wrap tgrid">
-    <div>
-      <p class="eyebrow">The tube</p>
-      <h2>Squeeze. Swipe. Shine.</h2>
-      <p>Every Y.T.Lipz gloss comes in a clear squeeze tube topped with a pink cap. Easy to toss in your purse, and you always know which shade you're grabbing.</p>
-      <ul class="feats">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Clear tube, so you can see the shade</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Squeeze tube: no wand, no mess</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Pretty pink cap</li>
-      </ul>
-    </div>
-    <svg class="big-tube" viewBox="0 0 200 420" role="img" aria-label="A clear Y.T.Lipz squeeze tube with a pink cap, filled with hot pink gloss">
-      <defs>
-        <linearGradient id="bcap" x1="0" x2="1"><stop offset="0" stop-color="#E88BB0"/><stop offset=".4" stop-color="#FBC8DB"/><stop offset="1" stop-color="#D9719C"/></linearGradient>
-        <linearGradient id="bfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2669B"/><stop offset="1" stop-color="#B8235A"/></linearGradient>
-        <linearGradient id="bglass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
-      </defs>
-      <rect x="64" y="10" width="72" height="88" rx="10" fill="url(#bcap)"/>
-      <path d="M68 98 L48 370 L152 370 L132 98 Z" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-      <path d="M72 150 L54 366 L146 366 L128 150 Z" fill="url(#bfill)"/>
-      <path d="M72 110 L56 350" stroke="url(#bglass)" stroke-width="10" stroke-linecap="round"/>
-      <text x="100" y="262" text-anchor="middle" transform="rotate(-90 100 262)" font-family="Oleo Script" font-size="36" fill="#fff">Y.T.Lipz</text>
-      <rect x="44" y="366" width="112" height="30" rx="3" fill="#FBF3F7" stroke="#fff" stroke-opacity=".6"/>
-      <path d="M50 381 h100" stroke="#E2C7D4" stroke-width="2" stroke-dasharray="3 3"/>
-    </svg>
-  </div>
-</section>
-
-<section class="why">
-  <div class="wrap">
-    <p class="eyebrow">Why Y.T.Lipz</p>
-    <h2>Small brand, big shine</h2>
-    <ul>
-      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="12" cy="16" r="3.5"/></svg></div><b>6 shades</b><span>Clear, orange, pink, hot pink, red and gold.</span></li>
-      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1"/><path d="M8.5 7 7 21h10L15.5 7"/></svg></div><b>Squeeze tubes</b><span>Clear tubes with pink caps.</span></li>
-      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><b>Owner-run</b><span>Started by Yvonne Thomas.</span></li>
-      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><b>Texas City, TX</b><span>A local lip gloss brand.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap agrid">
-    <div class="card-logo" aria-hidden="true">
-      <div class="lg">Y<span style="color:var(--pink)">.</span>T<span style="color:var(--pink)">.</span>Lipz</div>
-      <small>Lip gloss · Texas City</small>
-    </div>
-    <div>
-      <p class="eyebrow">About</p>
-      <h2>Meet Yvonne</h2>
-      <p>Y.T.Lipz is the lip gloss line from Yvonne Thomas in Texas City, Texas. She's starting with six shades in clear squeeze tubes, and she's getting ready to launch.</p>
-      <p>Want to be one of the first to try it? Send Yvonne a text and ask about your shade.</p>
-      <div class="btns"><a class="call" href="sms:4096824848">Text Yvonne</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="order">
-  <div class="wrap cgrid">
-    <div>
-      <p class="eyebrow">Order</p>
-      <h2>Get your gloss</h2>
-      <p style="color:#E8CCDA;font-size:18px">Pick your shade and send a text. Yvonne will get back to you.</p>
-      <a class="cline" href="sms:4096824848"><small>Text</small><b>409-682-4848</b></a>
-      <a class="cline" href="tel:4096824848"><small>Call</small><b>409-682-4848</b></a>
-      <div class="cline"><small>Based in</small><b>Texas City, TX</b></div>
-    </div>
-    <form id="orderForm">
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Shade
-        <select name="shade">
-          <option>Clear</option><option>Orange Shimmer</option><option>Pink Shimmer</option><option selected>Hot Pink</option><option>Red Shimmer</option><option>Gold Shimmer</option><option>Not sure yet</option>
-        </select>
-      </label>
-      <label>How many?<input name="qty" type="number" min="1" value="1"></label>
-      <label>Anything else?<textarea name="msg" rows="3"></textarea></label>
-      <button type="submit">Text my order to Yvonne</button>
-      <p class="fine">Opens a text message to 409-682-4848 with your order filled in.</p>
-    </form>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span class="logo">Y.T.Lipz</span>
-    <span>Text <a href="sms:4096824848">409-682-4848</a> · Texas City, TX · © 2026 Y.T.Lipz</span>
+  <div class="page">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Texas City, TX</p></div>
+      <div><h4>Shop</h4><a href="#top">Lip gloss</a><a href="#shades">All shades</a></div>
+      <div><h4>Contact</h4><a href="sms:4096824848">Text 409-682-4848</a><a href="tel:4096824848">Call 409-682-4848</a></div>
+    </div>
+    <p class="copy">© 2026 Y.T.Lipz</p>
   </div>
 </footer>
 
 <script>
-  document.getElementById("orderForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = e.target;
-    var body = "Hi Yvonne, it's " + f.name.value + ". I'd like " + (f.qty.value || 1) + " Y.T.Lipz gloss in " + f.shade.value + "." + (f.msg.value ? " " + f.msg.value : "");
-    location.href = "sms:4096824848?&body=" + encodeURIComponent(body);
+(() => {
+  // Shades: base / dark edge / light highlight colors, shimmer speck color (null = no shimmer), label ink.
+  const SHADES = [
+    { key: "clear", name: "Clear", desc: "Glassy, see-through shine", base: "#EEF2EE", dark: "#B9C4BC", light: "#FFFFFF", sh: null, clear: true, ink: "#2B0E1E" },
+    { key: "orange", name: "Orange Shimmer", desc: "Warm orange with a golden shimmer", base: "#E2691F", dark: "#7A2E06", light: "#FFAE6E", sh: "#FFE3A3", ink: "#fff" },
+    { key: "pink", name: "Pink Shimmer", desc: "Soft pink with a fine sparkle", base: "#E6A9B8", dark: "#9B5F70", light: "#FCE4EA", sh: "#FFFFFF", ink: "#2B0E1E" },
+    { key: "hot", name: "Hot Pink", desc: "Bright, glossy pink", base: "#E0307A", dark: "#8A0F42", light: "#FF8FBA", sh: null, ink: "#fff" },
+    { key: "red", name: "Red Shimmer", desc: "Deep red with a rich shimmer", base: "#A3121C", dark: "#3F0408", light: "#E5525A", sh: "#FFB3A8", ink: "#fff" },
+    { key: "gold", name: "Gold Shimmer", desc: "Golden yellow that catches the light", base: "#E9BD17", dark: "#8A6502", light: "#FFF08A", sh: "#FFFFFF", ink: "#2B0E1E" }
+  ];
+  // Decorated cap styles, like the tubes she bought: metal colors (dark, mid, light) + finish.
+  const CAPS = [
+    { key: "silvercrystal", name: "Silver Crystal", m: ["#5E6368", "#BFC5CB", "#F8FAFC"], finish: "crystal" },
+    { key: "rosecrystal", name: "Rose Gold Crystal", m: ["#7C4A3E", "#D39B88", "#FCE6DC"], finish: "crystal" },
+    { key: "holo", name: "Holographic", m: ["#4B3A57", "#B9A7C9", "#F4EEFF"], finish: "holo" },
+    { key: "pearl", name: "Pearl Band", m: ["#6E4337", "#C98F7A", "#F6D8CB"], finish: "bands" },
+    { key: "roseglitter", name: "Rose Glitter", m: ["#6F3C35", "#C88577", "#F3C9BE"], finish: "glitter" },
+    { key: "pinkcrystal", name: "Pink Crystal", m: ["#7E2A4C", "#D7779F", "#FFD1E3"], finish: "crystal" }
+  ];
+  let uidN = 0;
+
+  // A realistic clear 5 mL wand tube: thick clear plastic bottle, gloss inside, wand, decorated cap.
+  function tube(s, c, opts = {}) {
+    const u = "t" + (++uidN), [m1, m2, m3] = c.m;
+    const label = opts.label !== false;
+    const capArt = {
+      crystal: `<rect x="40" y="24" width="60" height="192" fill="url(#${u}rs)"/>`,
+      bands: `<rect x="40" y="46" width="60" height="30" fill="url(#${u}rs)"/><rect x="40" y="104" width="60" height="30" fill="url(#${u}rs)"/><rect x="40" y="162" width="60" height="30" fill="url(#${u}rs)"/>
+              <path d="M40 46h60M40 76h60M40 104h60M40 134h60M40 162h60M40 192h60" stroke="${m1}" stroke-opacity=".5" stroke-width="1.2"/>`,
+      glitter: `<rect x="40" y="24" width="60" height="192" filter="url(#${u}cg)"/><rect x="40" y="24" width="60" height="192" filter="url(#${u}cg2)"/>`,
+      holo: `<rect x="40" y="24" width="60" height="192" fill="url(#${u}holo)"/><rect x="40" y="24" width="60" height="192" filter="url(#${u}cg)" opacity=".7"/>`
+    }[c.finish];
+    return `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} Y.T.Lipz lip gloss in a clear tube with a ${c.name.toLowerCase()} cap">
+<defs>
+  <linearGradient id="${u}metal" x1="0" x2="1"><stop offset="0" stop-color="${m1}"/><stop offset=".22" stop-color="${m2}"/><stop offset=".38" stop-color="${m3}"/><stop offset=".55" stop-color="${m2}"/><stop offset=".85" stop-color="${m1}"/><stop offset="1" stop-color="${m2}"/></linearGradient>
+  <linearGradient id="${u}shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="${u}holo" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#F7B6D2"/><stop offset=".2" stop-color="#F9E3A0"/><stop offset=".4" stop-color="#A8E6D2"/><stop offset=".6" stop-color="#B9B3F2"/><stop offset=".8" stop-color="#F5A9C9"/><stop offset="1" stop-color="#9FD9F0"/></linearGradient>
+  <radialGradient id="${u}gem" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${m3}"/><stop offset=".7" stop-color="${m2}"/><stop offset="1" stop-color="${m1}"/></radialGradient>
+  <pattern id="${u}rs" width="8.6" height="14" patternUnits="userSpaceOnUse" x="40" y="24">
+    <rect width="8.6" height="14" fill="${m1}"/>
+    <circle cx="4.3" cy="3.5" r="3.4" fill="url(#${u}gem)"/><circle cx="3.3" cy="2.4" r=".9" fill="#fff"/>
+    <circle cx="0" cy="10.5" r="3.4" fill="url(#${u}gem)"/><circle cx="8.6" cy="10.5" r="3.4" fill="url(#${u}gem)"/><circle cx="7.6" cy="9.4" r=".9" fill="#fff"/>
+  </pattern>
+  <filter id="${u}cg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 12 -6.9"/></filter>
+  <filter id="${u}cg2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 ${parseInt(m1.slice(1,3),16)/255}  0 0 0 0 ${parseInt(m1.slice(3,5),16)/255}  0 0 0 0 ${parseInt(m1.slice(5,7),16)/255}  0 0 0 10 -5.6"/></filter>
+  <filter id="${u}sh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="${2 + s.key.length}"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 13 -7.6"/></filter>
+  <linearGradient id="${u}fill" x1="0" x2="1"><stop offset="0" stop-color="${s.dark}"/><stop offset=".2" stop-color="${s.base}"/><stop offset=".36" stop-color="${s.light}"/><stop offset=".52" stop-color="${s.base}"/><stop offset=".86" stop-color="${s.dark}"/><stop offset="1" stop-color="${s.base}"/></linearGradient>
+  <linearGradient id="${u}glass" x1="0" x2="1"><stop offset="0" stop-color="#9AA4AE" stop-opacity=".55"/><stop offset=".07" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" stop-color="#E9EEF2" stop-opacity=".35"/><stop offset=".84" stop-color="#E9EEF2" stop-opacity=".3"/><stop offset=".94" stop-color="#8E99A4" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="${u}hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff" stop-opacity=".85"/><stop offset=".85" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${u}base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#D5DCE2" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="${u}collar" x1="0" x2="1"><stop offset="0" stop-color="#8D949B"/><stop offset=".35" stop-color="#F5F7F9"/><stop offset=".6" stop-color="#C3C9CF"/><stop offset="1" stop-color="#7D848B"/></linearGradient>
+  <clipPath id="${u}cap"><path d="M40 216V34q0-10 10-10h40q10 0 10 10v182z"/></clipPath>
+  <clipPath id="${u}cav"><path d="M47.5 230h45v248q0 13-13 13h-19q-13 0-13-13z"/></clipPath>
+  <filter id="${u}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="72" cy="522" rx="40" ry="6" fill="#000" opacity=".28" filter="url(#${u}blur)"/>
+<!-- bottle: thick clear plastic -->
+<path d="M42 222h56v276q0 22-22 22h-12q-22 0-22-22z" fill="url(#${u}glass)" stroke="#A9B2BA" stroke-opacity=".55"/>
+<!-- gloss inside -->
+<g clip-path="url(#${u}cav)">
+  <rect x="47" y="224" width="46" height="270" fill="url(#${u}fill)" opacity="${s.clear ? .55 : 1}"/>
+  ${s.sh ? `<rect x="47" y="224" width="46" height="270" filter="url(#${u}sh)" opacity=".6"/>` : ""}
+  ${s.clear ? `<rect x="66" y="222" width="8" height="200" fill="#DCE2E6" opacity=".9"/><rect x="63" y="420" width="14" height="60" rx="7" fill="#E9ECEE"/>` : `<rect x="66" y="222" width="8" height="200" fill="#000" opacity=".07"/>`}
+  <rect x="47" y="230" width="46" height="7" fill="#fff" opacity=".3"/>
+</g>
+<!-- glass reflections -->
+<rect x="44.5" y="228" width="3.5" height="266" rx="1.7" fill="url(#${u}hl)" opacity=".95"/>
+<rect x="55" y="238" width="4" height="240" rx="2" fill="url(#${u}hl)" opacity=".55"/>
+<rect x="61" y="250" width="1.5" height="200" rx=".7" fill="url(#${u}hl)" opacity=".35"/>
+<rect x="92.5" y="234" width="2" height="254" rx="1" fill="url(#${u}hl)" opacity=".6"/>
+<path d="M45 490q2 24 24 26h4q-22-4-24-26z" fill="#fff" opacity=".6"/>
+<rect x="44" y="487" width="52" height="30" rx="14" fill="url(#${u}base)" opacity=".5"/>
+${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anchor="middle" font-family="Oleo Script, cursive" font-weight="700" font-size="25" fill="${s.ink}" opacity=".92">Y.T.Lipz</text>` : ""}
+<!-- collar -->
+<rect x="42" y="212" width="56" height="12" fill="url(#${u}collar)"/>
+<!-- cap -->
+<g clip-path="url(#${u}cap)">
+  <rect x="40" y="24" width="60" height="192" fill="url(#${u}metal)"/>
+  ${capArt}
+  <rect x="40" y="24" width="60" height="192" fill="url(#${u}shade)"/>
+  <rect x="52" y="28" width="5" height="184" fill="#fff" opacity=".28"/>
+  <g fill="#fff">
+    <path d="M55 58l1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2 4-1.2z"/>
+    <path d="M86 116l.9 3 3 .9-3 .9-.9 3-.9-3-3-.9 3-.9z" opacity=".85"/>
+    <path d="M60 172l1.4 4.6 4.6 1.4-4.6 1.4-1.4 4.6-1.4-4.6-4.6-1.4 4.6-1.4z"/>
+    <path d="M80 40l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z" opacity=".8"/>
+    <circle cx="48" cy="96" r="1.1" opacity=".9"/><circle cx="74" cy="148" r=".9" opacity=".8"/><circle cx="92" cy="196" r="1" opacity=".85"/>
+  </g>
+</g>
+<path d="M40 216V34q0-10 10-10h40q10 0 10 10v182" fill="none" stroke="${m1}" stroke-opacity=".6"/>
+<ellipse cx="70" cy="27" rx="27" ry="2.4" fill="#fff" opacity=".55"/>
+</svg>`;
+  }
+
+  // A gloss swatch smear for the main image.
+  function smear(s) {
+    const u = "s" + (++uidN);
+    return `<svg class="smear" viewBox="0 0 260 110" aria-hidden="true">
+<defs>
+  <linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.light}"/><stop offset=".45" stop-color="${s.base}"/><stop offset="1" stop-color="${s.dark}"/></linearGradient>
+  <filter id="${u}sh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 13 -7.8"/></filter>
+  <clipPath id="${u}c"><path d="M8 66C50 46 150 36 250 42c6 6 0 16-14 20-70 14-150 22-224 16-8-1-10-8-4-12z"/></clipPath>
+  <filter id="${u}b" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<path d="M14 74C56 56 150 48 250 54c4 6-2 14-16 18-70 12-150 18-218 12-8-1-8-6-2-10z" fill="#000" opacity=".12" filter="url(#${u}b)"/>
+<path d="M8 66C50 46 150 36 250 42c6 6 0 16-14 20-70 14-150 22-224 16-8-1-10-8-4-12z" fill="url(#${u}g)" opacity="${s.clear ? .45 : 1}" stroke="${s.clear ? "#C9D2CF" : "none"}"/>
+<g clip-path="url(#${u}c)">${s.sh ? `<rect width="260" height="110" filter="url(#${u}sh)" opacity=".7"/>` : ""}</g>
+<path d="M40 56C100 46 180 42 238 46" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+<path d="M70 70C120 68 180 62 226 58" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+</svg>`;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const state = { s: 3, c: 1, q: 1 };
+
+  function render() {
+    const s = SHADES[state.s], c = CAPS[state.c], c2 = CAPS[(state.c + 2) % CAPS.length];
+    $("stage").innerHTML = `<span class="tag">Coming soon</span>${smear(s)}` +
+      tube(s, c).replace("<svg ", '<svg class="hero-tube" ') +
+      tube(s, c2, { label: false }).replace("<svg ", '<svg class="hero-tube second" aria-hidden="true" ');
+    $("title").textContent = "Lip Gloss | " + s.name;
+    $("shadeName").textContent = s.name;
+    $("capName").textContent = c.name;
+    $("qty").textContent = state.q;
+    $("thumbs").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === state.s}" aria-label="${x.name}">${tube(x, c, { label: false })}</button>`).join("");
+    $("swatches").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.s));
+    $("caps").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.c));
+    const body = `Hi Yvonne! I'd like ${state.q} Y.T.Lipz lip gloss${state.q > 1 ? "es" : ""} in ${s.name} with the ${c.name} tube.`;
+    $("orderBtn").href = "sms:4096824848?&body=" + encodeURIComponent(body);
+  }
+
+  $("swatches").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-label="${x.name}" title="${x.name}"><span style="background: radial-gradient(circle at 35% 30%, ${x.light}, ${x.base} 55%, ${x.dark})"></span></button>`).join("");
+  $("caps").innerHTML = CAPS.map((x, i) => `<button type="button" data-c="${i}">${tube(SHADES[0], x, { label: false })}<span>${x.name}</span></button>`).join("");
+  $("shadeList").innerHTML = SHADES.map((x) => `<li><b>${x.name}</b>: ${x.desc.toLowerCase()}</li>`).join("");
+  $("grid").innerHTML = SHADES.map((x, i) => `<button class="card" type="button" data-s="${i}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p></button>`).join("");
+
+  document.addEventListener("click", (e) => {
+    const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]");
+    if (sb) { state.s = +sb.dataset.s; render(); if (sb.classList.contains("card")) $("top").scrollIntoView({ behavior: "smooth" }); }
+    if (cb) { state.c = +cb.dataset.c; render(); }
   });
+  $("minus").onclick = () => { state.q = Math.max(1, state.q - 1); render(); };
+  $("plus").onclick = () => { state.q = Math.min(50, state.q + 1); render(); };
+  $("menuBtn").onclick = () => { const m = $("menu"), open = !m.classList.contains("open"); m.classList.toggle("open", open); $("menuBtn").setAttribute("aria-expanded", open); };
+  $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) { $("menu").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", false); } });
+  render();
+})();
 </script>
 </body>
 </html>
