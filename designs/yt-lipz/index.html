@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Y.T.Lipz | Lip Gloss · Texas City, TX</title>
+<meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas, Texas City, TX. Six shades in clear squeeze tubes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2B0E1E; --plum: #4A1433; --pink: #E3357B; --pink-soft: #FFD6E6; --blush: #FFF4F7; --cream: #FFFAF5;
+    --gold: #C79A2B; --muted: #7A5A6A; --line: #F2D3DF;
+    --holo: linear-gradient(110deg, #F7C6D9, #F8E3A1 25%, #BFE6D6 50%, #C9C4F2 75%, #F7C6D9);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Outfit, system-ui, sans-serif; color: var(--ink); line-height: 1.6; background: var(--cream); }
+  h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; }
+  h2 { font-family: "Oleo Script", cursive; font-weight: 400; font-size: clamp(32px, 4.4vw, 46px); color: var(--plum); }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .preview { background: #1F2937; color: #F9FAFB; font-size: 13px; text-align: center; padding: 7px 12px; }
+  .preview b { color: #FACC15; } .preview a { color: #FACC15; font-weight: 600; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,250,245,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 70px; }
+  .logo { font-family: "Oleo Script", cursive; font-weight: 700; font-size: 32px; color: var(--ink); text-decoration: none; letter-spacing: .5px; }
+  .logo span { color: var(--pink); }
+  nav { display: flex; gap: 22px; font-weight: 500; }
+  nav a { text-decoration: none; color: var(--muted); } nav a:hover { color: var(--pink); }
+  .call { display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: #fff; font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(227,53,123,.3); }
+  .call:hover { filter: brightness(.95); }
+
+  .hero { position: relative; overflow: hidden; padding: 64px 0 72px; background: radial-gradient(900px 500px at 85% 10%, #FFE3EE, transparent 60%), radial-gradient(700px 400px at 0% 100%, #FFF0D6, transparent 60%), var(--blush); }
+  .hgrid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--plum); margin-bottom: 18px; }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px var(--pink-soft); }
+  .hero .brand { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(64px, 11vw, 120px); line-height: .95; margin: 0 0 14px; color: var(--ink); }
+  .hero .brand .dot { color: var(--pink); }
+  .hero h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--plum); max-width: 520px; }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 500px; margin: 0 0 28px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .ghost { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--plum); color: var(--plum); text-decoration: none; font-weight: 600; }
+  .ghost:hover { background: var(--plum); color: #fff; }
+  .tubes { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(74,20,51,.15)); }
+  .holo-bar { height: 8px; background: var(--holo); }
+
+  section { padding: 76px 0; }
+  .eyebrow { color: var(--pink); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin: 0 0 6px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0; }
+
+  .shades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  .shade { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; gap: 18px; align-items: center; transition: transform .2s, box-shadow .2s; }
+  .shade:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(74,20,51,.10); }
+  .sw { flex: none; width: 74px; height: 74px; border-radius: 50%; position: relative; box-shadow: inset 0 -6px 14px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.08); }
+  .sw::after { content: ""; position: absolute; left: 16px; top: 12px; width: 24px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.75); transform: rotate(-25deg); }
+  .sw.shim { background-blend-mode: screen; }
+  .shade h3 { font-size: 20px; margin: 0 0 2px; color: var(--plum); }
+  .shade p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .tube-sec { background: var(--plum); color: #fff; position: relative; overflow: hidden; }
+  .tube-sec::before { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(227,53,123,.35), transparent); }
+  .tgrid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .tube-sec h2 { color: #fff; } .tube-sec .eyebrow { color: #FFB3CF; }
+  .tube-sec p { color: #F1D9E5; font-size: 18px; }
+  .feats { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .feats li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .feats svg { flex: none; color: #FFB3CF; }
+  .big-tube { max-width: 200px; margin: 0 auto; display: block; width: 100%; height: auto; }
+
+  .why ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .why li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .why li b { display: block; font-size: 18px; color: var(--plum); margin-bottom: 2px; }
+  .why li span { color: var(--muted); font-size: 15px; }
+  .why li .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink); margin-bottom: 12px; }
+
+  .about { background: var(--blush); }
+  .agrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: center; }
+  .card-logo { background: #fff; border-radius: 26px; padding: 40px 28px; text-align: center; border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .card-logo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--holo); }
+  .card-logo .lg { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(48px, 7vw, 68px); line-height: 1; }
+  .card-logo small { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+  .about p { font-size: 18px; color: var(--muted); }
+
+  .contact { background: var(--ink); color: #fff; }
+  .contact h2 { color: #fff; } .contact .eyebrow { color: #FFB3CF; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .cline { display: block; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; text-decoration: none; }
+  .cline small { display: block; color: #D9B8C8; } .cline b { font-size: 20px; }
+  form { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; display: grid; gap: 12px; }
+  label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+  input, select, textarea { font: inherit; padding: 12px; border: 1px solid #E8C9D6; border-radius: 12px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); border-color: transparent; }
+  form button { font: inherit; font-weight: 700; background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 14px; cursor: pointer; }
+  form .fine { font-size: 13px; color: var(--muted); margin: 0; }
+  footer { background: #1A0812; color: #D9B8C8; padding: 22px 0; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .foot .logo { font-size: 24px; color: #fff; }
+
+  @media (max-width: 900px) {
+    .hgrid, .tgrid, .agrid, .cgrid { grid-template-columns: 1fr; }
+    .shades { grid-template-columns: 1fr 1fr; }
+    .why ul { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .hero { padding-top: 40px; }
+    .hart { order: -1; max-width: 460px; margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    .shades, .why ul { grid-template-columns: 1fr; }
+    .logo { font-size: 27px; }
+    .call { padding: 10px 14px; font-size: 15px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="preview">Free design preview for <b>Y.T.Lipz</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Y.T.Lipz home">Y<span>.</span>T<span>.</span>Lipz</a>
+    <nav aria-label="Main"><a href="#shades">Shades</a><a href="#tube">The tube</a><a href="#about">About</a><a href="#order">Order</a></nav>
+    <a class="call" href="sms:4096824848">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Text 409-682-4848
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="chip"><i></i> Coming soon · Texas City, TX</span>
+      <p class="brand">Y<span class="dot">.</span>T<span class="dot">.</span>Lipz</p>
+      <h1>Glossy lips in six shades, from clear to gold shimmer.</h1>
+      <p>Squeeze, swipe and shine. Y.T.Lipz lip gloss comes in clear squeeze tubes with a pink cap, so you can see your shade before you put it on.</p>
+      <div class="btns">
+        <a class="call" href="#order">Text to order</a>
+        <a class="ghost" href="#shades">See the shades</a>
+      </div>
+    </div>
+    <div class="hart">
+      <svg class="tubes" viewBox="0 0 560 420" role="img" aria-label="Six Y.T.Lipz lip gloss tubes in clear, orange, pink, hot pink, red and gold">
+        <defs>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#E88BB0"/><stop offset=".4" stop-color="#F7B9D1"/><stop offset="1" stop-color="#D9719C"/></linearGradient>
+          <linearGradient id="g-clear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7F1"/><stop offset="1" stop-color="#DDE7DA"/></linearGradient>
+          <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F08A3C"/><stop offset="1" stop-color="#B04E14"/></linearGradient>
+          <linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C4CF"/><stop offset="1" stop-color="#CF8E9E"/></linearGradient>
+          <linearGradient id="g-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0598F"/><stop offset="1" stop-color="#C02A62"/></linearGradient>
+          <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3242C"/><stop offset="1" stop-color="#6E0E14"/></linearGradient>
+          <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D23C"/><stop offset="1" stop-color="#C79A12"/></linearGradient>
+          <pattern id="sparkle" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#fff" opacity=".7"/><circle cx="10" cy="10" r=".8" fill="#fff" opacity=".55"/></pattern>
+          <g id="tube">
+            <rect x="-18" y="0" width="36" height="44" rx="5" fill="url(#cap)"/>
+            <rect x="-18" y="38" width="36" height="6" fill="#C9648E" opacity=".45"/>
+            <path d="M-17 44 L-27 236 L27 236 L17 44 Z" fill="#fff" fill-opacity=".1" stroke="#E9DDE3" stroke-width="1.5"/>
+            <rect x="-29" y="234" width="58" height="16" rx="2" fill="#F4EEF1" stroke="#E0D3DA" stroke-width="1.5"/>
+            <path d="M-25 242 h50" stroke="#D8C9D1" stroke-width="1" stroke-dasharray="2 2"/>
+          </g>
+        </defs>
+        <ellipse cx="280" cy="392" rx="250" ry="16" fill="#4A1433" opacity=".08"/>
+        <!-- six tubes: gloss fill drawn inside each clear tube -->
+        <g transform="translate(70 120) rotate(-8)">
+          <path d="M-14 90 L-24 232 L24 232 L14 90 Z" fill="url(#g-clear)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(152 104) rotate(-4)">
+          <path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#g-orange)"/><path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(236 92)">
+          <path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#g-pink)"/><path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+          <text x="0" y="160" text-anchor="middle" transform="rotate(-90 0 160)" font-family="Oleo Script" font-size="20" fill="#2B0E1E">Y.T.Lipz</text>
+        </g>
+        <g transform="translate(322 92)">
+          <path d="M-15 64 L-25 232 L25 232 L15 64 Z" fill="url(#g-hot)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+          <text x="0" y="160" text-anchor="middle" transform="rotate(-90 0 160)" font-family="Oleo Script" font-size="20" fill="#fff">Y.T.Lipz</text>
+        </g>
+        <g transform="translate(406 104) rotate(4)">
+          <path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#g-red)"/><path d="M-15 70 L-24 232 L24 232 L15 70 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(488 120) rotate(8)">
+          <path d="M-14 84 L-24 232 L24 232 L14 84 Z" fill="url(#g-gold)"/><path d="M-14 84 L-24 232 L24 232 L14 84 Z" fill="url(#sparkle)"/><use href="#tube"/><path d="M-12 60 L-20 220" stroke="url(#glass)" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g fill="#E3357B"><path d="M520 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M40 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C79A2B"/><path d="M300 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C79A2B"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<div class="holo-bar" aria-hidden="true"></div>
+
+<section id="shades">
+  <div class="wrap">
+    <p class="eyebrow">The collection</p>
+    <h2>Six shades to start</h2>
+    <p class="lead">From an everyday clear shine to a bold red, there's a gloss for every look.</p>
+    <div class="shades">
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFFFFF, #E4EDE2 55%, #C9D6C6)"></div><div><h3>Clear</h3><p>Glassy, see-through shine that goes with everything.</p></div></article>
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFB27A, #E8722C 50%, #9A3F0E)"></div><div><h3>Orange Shimmer</h3><p>Warm orange with a golden shimmer.</p></div></article>
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FBE2E8, #E8AFBD 50%, #B97B8B)"></div><div><h3>Pink Shimmer</h3><p>Soft pink with a fine sparkle.</p></div></article>
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FF8DB6, #E3357B 50%, #A31F55)"></div><div><h3>Hot Pink</h3><p>Bright, glossy, can't-miss pink.</p></div></article>
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #E7535A, #A8141D 50%, #5C0A10)"></div><div><h3>Red Shimmer</h3><p>Deep red with a rich shimmer.</p></div></article>
+      <article class="shade"><div class="sw" style="background: radial-gradient(circle at 35% 30%, #FFF08A, #EDC21E 50%, #A57D07)"></div><div><h3>Gold Shimmer</h3><p>Golden yellow that catches the light.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="tube-sec" id="tube">
+  <div class="wrap tgrid">
+    <div>
+      <p class="eyebrow">The tube</p>
+      <h2>Squeeze. Swipe. Shine.</h2>
+      <p>Every Y.T.Lipz gloss comes in a clear squeeze tube topped with a pink cap. Easy to toss in your purse, and you always know which shade you're grabbing.</p>
+      <ul class="feats">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Clear tube, so you can see the shade</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Squeeze tube: no wand, no mess</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Pretty pink cap</li>
+      </ul>
+    </div>
+    <svg class="big-tube" viewBox="0 0 200 420" role="img" aria-label="A clear Y.T.Lipz squeeze tube with a pink cap, filled with hot pink gloss">
+      <defs>
+        <linearGradient id="bcap" x1="0" x2="1"><stop offset="0" stop-color="#E88BB0"/><stop offset=".4" stop-color="#FBC8DB"/><stop offset="1" stop-color="#D9719C"/></linearGradient>
+        <linearGradient id="bfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2669B"/><stop offset="1" stop-color="#B8235A"/></linearGradient>
+        <linearGradient id="bglass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+      </defs>
+      <rect x="64" y="10" width="72" height="88" rx="10" fill="url(#bcap)"/>
+      <path d="M68 98 L48 370 L152 370 L132 98 Z" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M72 150 L54 366 L146 366 L128 150 Z" fill="url(#bfill)"/>
+      <path d="M72 110 L56 350" stroke="url(#bglass)" stroke-width="10" stroke-linecap="round"/>
+      <text x="100" y="262" text-anchor="middle" transform="rotate(-90 100 262)" font-family="Oleo Script" font-size="36" fill="#fff">Y.T.Lipz</text>
+      <rect x="44" y="366" width="112" height="30" rx="3" fill="#FBF3F7" stroke="#fff" stroke-opacity=".6"/>
+      <path d="M50 381 h100" stroke="#E2C7D4" stroke-width="2" stroke-dasharray="3 3"/>
+    </svg>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <p class="eyebrow">Why Y.T.Lipz</p>
+    <h2>Small brand, big shine</h2>
+    <ul>
+      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="12" cy="16" r="3.5"/></svg></div><b>6 shades</b><span>Clear, orange, pink, hot pink, red and gold.</span></li>
+      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1"/><path d="M8.5 7 7 21h10L15.5 7"/></svg></div><b>Squeeze tubes</b><span>Clear tubes with pink caps.</span></li>
+      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><b>Owner-run</b><span>Started by Yvonne Thomas.</span></li>
+      <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><b>Texas City, TX</b><span>A local lip gloss brand.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap agrid">
+    <div class="card-logo" aria-hidden="true">
+      <div class="lg">Y<span style="color:var(--pink)">.</span>T<span style="color:var(--pink)">.</span>Lipz</div>
+      <small>Lip gloss · Texas City</small>
+    </div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Meet Yvonne</h2>
+      <p>Y.T.Lipz is the lip gloss line from Yvonne Thomas in Texas City, Texas. She's starting with six shades in clear squeeze tubes, and she's getting ready to launch.</p>
+      <p>Want to be one of the first to try it? Send Yvonne a text and ask about your shade.</p>
+      <div class="btns"><a class="call" href="sms:4096824848">Text Yvonne</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="order">
+  <div class="wrap cgrid">
+    <div>
+      <p class="eyebrow">Order</p>
+      <h2>Get your gloss</h2>
+      <p style="color:#E8CCDA;font-size:18px">Pick your shade and send a text. Yvonne will get back to you.</p>
+      <a class="cline" href="sms:4096824848"><small>Text</small><b>409-682-4848</b></a>
+      <a class="cline" href="tel:4096824848"><small>Call</small><b>409-682-4848</b></a>
+      <div class="cline"><small>Based in</small><b>Texas City, TX</b></div>
+    </div>
+    <form id="orderForm">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Shade
+        <select name="shade">
+          <option>Clear</option><option>Orange Shimmer</option><option>Pink Shimmer</option><option selected>Hot Pink</option><option>Red Shimmer</option><option>Gold Shimmer</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label>How many?<input name="qty" type="number" min="1" value="1"></label>
+      <label>Anything else?<textarea name="msg" rows="3"></textarea></label>
+      <button type="submit">Text my order to Yvonne</button>
+      <p class="fine">Opens a text message to 409-682-4848 with your order filled in.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="logo">Y.T.Lipz</span>
+    <span>Text <a href="sms:4096824848">409-682-4848</a> · Texas City, TX · © 2026 Y.T.Lipz</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = "Hi Yvonne, it's " + f.name.value + ". I'd like " + (f.qty.value || 1) + " Y.T.Lipz gloss in " + f.shade.value + "." + (f.msg.value ? " " + f.msg.value : "");
+    location.href = "sms:4096824848?&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
