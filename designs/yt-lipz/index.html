@@ -37,9 +37,9 @@
   .cta-band .btn:hover { background: var(--blush); }
   @media (max-width: 900px) {
     .hero { min-height: 0; align-items: end; }
-    .hero.has-photo { min-height: 640px; }
-    .hero .photo { object-position: 68% 20%; }
-    .hero .veil { background: linear-gradient(0deg, rgba(255,247,249,.96) 0%, rgba(255,247,249,.85) 38%, rgba(255,247,249,0) 62%); }
+    .hero.has-photo { display: block; min-height: 0; background: #FBEFF2; }
+    .hero .photo { position: relative; height: 420px; object-position: 80% 35%; }
+    .hero.has-photo .veil { display: none; }
     .hero .art { position: relative; right: auto; height: 300px; width: fit-content; margin: 24px auto 0; }
     .hero:not(.has-photo) { display: flex; flex-direction: column-reverse; }
     .hero .txt { padding: 34px 0 40px; }
