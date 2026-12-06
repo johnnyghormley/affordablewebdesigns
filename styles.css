@@ -159,3 +159,31 @@ a { color: inherit; }
 .social:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .social + .social { margin-left: -12px; }
 @media (max-width: 1000px) and (min-width: 721px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+
+/* City pages (2026-12-06, built by Website/tools/city_pages.py) and footer city links */
+.crumbs { font-size: 13px; color: #9CA3AF; margin: 0 0 18px; }
+.crumbs a { color: #D1D5DB; }
+.mt { margin-top: 28px; }
+.why h3 { margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+.mini-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.mini-plans > div { background: #fff; color: var(--charcoal); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+.mini-plans .amt { font-size: 40px; }
+.mini-plans small { color: var(--steel); font-size: 14px; }
+.fine a { color: var(--yellow); }
+.faq { display: grid; gap: 12px; max-width: 820px; margin-top: 24px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.faq summary { cursor: pointer; font-weight: 700; font-family: Montserrat, Inter, sans-serif; }
+.faq details p { margin: 10px 0 0; color: #4B5563; }
+.city-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.city-card { background: #fff; border-radius: 12px; padding: 18px 20px; text-decoration: none; border-left: 5px solid var(--charcoal); display: grid; gap: 4px; }
+.city-card span { color: #A16207; font-weight: 600; font-size: 14px; }
+.city-card:hover { border-left-color: var(--yellow-2); }
+.lp-final { text-align: center; }
+.lp-final .lead { margin: 0 auto; }
+.lp-final .cta-row { justify-content: center; }
+.footer-cities { margin-top: 10px; font-size: 13px; color: #6B7280; }
+.footer-cities a { color: #9CA3AF; text-decoration: none; }
+.footer-cities a:hover { color: var(--yellow); }
+@media (max-width: 900px) { .mini-plans, .city-cards { grid-template-columns: 1fr; } }

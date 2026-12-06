@@ -58,7 +58,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script src="tracking.js?v=5" defer></script>
 </head>
 <body>
@@ -311,6 +311,7 @@
     <span>© <span id="yr">2026</span> Affordable Web Designs · Bay Area Houston, TX</span>
     <span><a href="tel:+18325080059">832-508-0059</a> · <a href="mailto:affordablewebdesignsawd@gmail.com">Email</a> · <a href="privacy.html">Privacy</a></span>
   </div>
+  <div class="container footer-cities">Website design in: <a href="pasadena/">Pasadena</a> · <a href="deer-park/">Deer Park</a> · <a href="la-porte/">La Porte</a> · <a href="seabrook/">Seabrook</a> · <a href="south-houston/">South Houston</a> · <a href="dickinson/">Dickinson</a></div>
 </footer>
 
 <script>
@@ -332,9 +333,12 @@
     var paid = /^(paid|cpc|ppc|paid_social|paidsocial|ad|ads)$/.test(um);
     if (!src && (q.get('gclid') || (paid && us === 'google'))) src = 'googlead';
     if (!src && paid && /^(facebook|fb|instagram|ig|meta)$/.test(us)) src = 'fbad';
+    // City pages (pasadena/, deer-park/ ...) link here with ?src=city-<town>: note the town in the request.
+    var cityNote = /^city-[a-z-]+$/.test(src) ? '[City page: ' + src.slice(5) + ']' : '';
     if (m[src]) document.getElementById('source').value = m[src];
     var parts = [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean);
     if (parts.length) adNote = '[Ad: ' + (us || 'unknown') + ' / ' + parts.join(' / ') + ']';
+    if (cityNote) adNote = (adNote ? adNote + ' ' : '') + cityNote;
   })();
   document.getElementById('quote-form').addEventListener('submit', function (e) {
     e.preventDefault();
