@@ -88,3 +88,29 @@ footer .copy { border-top: 1px solid var(--line); margin-top: 32px; padding-top:
 
 /* scents */
 .scent { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--pink); letter-spacing: .02em; }
+
+/* cart (2026-12-06) */
+.cart-link { position: relative; }
+.cart-count { position: absolute; top: 3px; right: 1px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--pink); color: #fff; font-size: 11px; font-weight: 600; line-height: 19px; text-align: center; }
+.cart-count[hidden] { display: none; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: 14px 20px; display: flex; gap: 18px; align-items: center; font-size: 15px; z-index: 50; transition: transform .25s ease; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.toast.show { transform: translate(-50%, 0); }
+.toast a { color: #fff; font-weight: 600; white-space: nowrap; }
+.qty-s { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+.qty-s button { width: 34px; height: 34px; border: 0; background: none; font-size: 17px; cursor: pointer; }
+.qty-s output { width: 30px; text-align: center; font-size: 15px; }
+.cline { display: grid; grid-template-columns: 76px 1fr auto; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.cline .im { background: var(--soft); height: 104px; display: grid; place-items: center; padding: 6px; }
+.cline .im svg { height: 100%; width: auto; }
+.cline h3 { font-weight: 400; font-size: 17px; margin: 0 0 2px; }
+.cline .meta { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.cline .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.cline .price { font-size: 14px; color: var(--muted); text-align: right; }
+.summary { border: 1px solid var(--line); padding: 26px; position: sticky; top: 110px; }
+.summary h2 { font-weight: 400; font-size: 22px; margin: 0 0 14px; }
+.summary dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0 0 18px; font-size: 15px; }
+.summary dd { margin: 0; text-align: right; }
+.summary .fine { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.pay-note { display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+@media (max-width: 560px) { .cline { grid-template-columns: 64px 1fr; } .cline .price { grid-column: 2; text-align: left; } }

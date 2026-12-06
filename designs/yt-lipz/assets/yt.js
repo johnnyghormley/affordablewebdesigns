@@ -115,12 +115,41 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
 
   // "Cherry or Peach" style text for a shade's scents.
   const scentText = (s) => s.scents.join(" or ");
+
+  // Cart (2026-12-06): saved in this browser only (localStorage). Items: { s: shade key, sc: scent, c: cap key, q }.
+  const CART_KEY = "ytlipz-cart";
+  const cart = {
+    get() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } },
+    save(items) { localStorage.setItem(CART_KEY, JSON.stringify(items.filter((x) => x.q > 0))); badge(); },
+    add(it) {
+      const items = cart.get(), m = items.find((x) => x.s === it.s && x.sc === it.sc && x.c === it.c);
+      if (m) m.q = Math.min(50, m.q + it.q); else items.push(it);
+      cart.save(items);
+    },
+    count() { return cart.get().reduce((n, x) => n + x.q, 0); },
+    clear() { cart.save([]); },
+    // Items with their shade and cap objects (drops anything that no longer exists).
+    lines() { return cart.get().map((x) => ({ ...x, shade: SHADES.find((v) => v.key === x.s), cap: CAPS.find((v) => v.key === x.c) })).filter((x) => x.shade && x.cap); }
+  };
+  const lineText = (x) => `${x.q} x ${x.shade.name}, ${x.sc} scent, ${x.cap.name} tube`;
+  function badge() {
+    const n = cart.count();
+    document.querySelectorAll(".cart-count").forEach((b) => { b.textContent = n; b.hidden = !n; });
+  }
+  function toast(html) {
+    let t = document.getElementById("ytToast");
+    if (!t) { t = document.createElement("div"); t.id = "ytToast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.innerHTML = html; t.classList.add("show");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 4200);
+  }
+  window.addEventListener("storage", (e) => { if (e.key === CART_KEY) badge(); });
   const $ = (id) => document.getElementById(id);
   // mobile menu
   document.addEventListener("DOMContentLoaded", () => {
     const b = $("menuBtn"), m = $("menu");
     if (b && m) b.onclick = () => { const open = !m.classList.contains("open"); m.classList.toggle("open", open); b.setAttribute("aria-expanded", open); };
     const y = $("yr"); if (y) y.textContent = new Date().getFullYear();
+    badge();
   });
-  return { SHADES, CAPS, tube, smear, scentText, $ };
+  return { SHADES, CAPS, tube, smear, scentText, cart, lineText, toast, $ };
 })();
