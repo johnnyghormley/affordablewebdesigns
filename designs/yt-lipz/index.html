@@ -17,6 +17,10 @@
   .hero .art svg { height: 100%; width: auto; }
   .hero .art svg + svg { height: 78%; transform: rotate(8deg); transform-origin: bottom center; }
   .hero.has-photo .art { display: none; }
+  .hero.has-photo { min-height: 540px; height: 540px; background: #E9B3B9; }
+  .hero.has-photo .photo { object-position: right 25%; }
+  .hero.has-photo .veil { background: linear-gradient(90deg, rgba(255,240,243,.35), rgba(255,240,243,0) 45%); }
+  .hero.has-photo .txt { max-width: 470px; }
   .hero .txt { position: relative; max-width: 520px; padding: 60px 0; }
   .hero .brand { font-family: "Oleo Script", cursive; font-weight: 700; font-size: clamp(64px, 9vw, 120px); line-height: .95; margin: 0 0 10px; }
   .hero .brand i { font-style: normal; color: var(--pink); }
@@ -37,8 +41,8 @@
   .cta-band .btn:hover { background: var(--blush); }
   @media (max-width: 900px) {
     .hero { min-height: 0; align-items: end; }
-    .hero.has-photo { display: block; min-height: 0; background: #FBEFF2; }
-    .hero .photo { position: relative; height: 420px; object-position: 80% 35%; }
+    .hero.has-photo { display: block; min-height: 0; height: auto; background: #FBEFF2; }
+    .hero .photo, .hero.has-photo .photo { position: relative; height: 420px; object-position: 73% 35%; }
     .hero.has-photo .veil { display: none; }
     .hero .art { position: relative; right: auto; height: 300px; width: fit-content; margin: 24px auto 0; }
     .hero:not(.has-photo) { display: flex; flex-direction: column-reverse; }
