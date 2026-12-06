@@ -62,9 +62,18 @@
 <script src="../assets/yt.js?v=3"></script>
 <script>
 (() => {
-  const { CAPS, tube, cart, $ } = YT;
-  function render() {
+  const { tube, cart, $ } = YT;
+  const API = "/api/yt-lipz-checkout";
+  let cfg = { ready: false, price_cents: null };          // filled from the checkout function (prices live on the server)
+  const money = (c) => "$" + (c / 100).toFixed(2);
+  const priced = () => cfg.ready && cfg.price_cents > 0;
+  function render(msg) {
     const lines = cart.lines(), n = lines.reduce((t, x) => t + x.q, 0);
+    if (new URLSearchParams(location.search).get("paid") === "1") {
+      if (lines.length) cart.clear();
+      $("cartView").innerHTML = `<section class="empty"><h2 style="font-weight:400;font-size:28px;margin:0 0 8px">Thank you for your order!</h2><p>Your payment went through and Stripe is emailing your receipt. Yvonne will get your order ready.</p><a class="btn" href="../shop/">Keep shopping</a></section>`;
+      return;
+    }
     if (!lines.length) {
       $("cartView").innerHTML = `<section class="empty"><p>Your cart is empty.</p><a class="btn" href="../shop/">Shop lip gloss</a></section>`;
       return;
@@ -75,14 +84,14 @@
         <div><h3>Lip Gloss | ${x.shade.name}</h3><p class="meta">Scent: ${x.sc} · Tube: ${x.cap.name}</p>
           <div class="row"><div class="qty-s"><button type="button" data-dec="${i}" aria-label="Fewer">−</button><output>${x.q}</output><button type="button" data-inc="${i}" aria-label="More">+</button></div>
           <button type="button" class="link-btn" data-rm="${i}">Remove</button></div></div>
-        <div class="price">Price coming soon</div></div>`).join("")}
+        <div class="price">${priced() ? money(cfg.price_cents * x.q) : "Price coming soon"}</div></div>`).join("")}
         <p style="margin-top:20px"><a href="../shop/">← Keep shopping</a></p></div>
       <aside class="summary">
         <h2>Order summary</h2>
-        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>Price coming soon</dd><dt>Shipping / pickup</dt><dd>At checkout</dd></dl>
+        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${priced() ? money(cfg.price_cents * n) : "Price coming soon"}</dd><dt>Shipping / pickup</dt><dd>At checkout</dd></dl>
         <button type="button" class="buy" id="checkoutBtn">Check out</button>
-        <p class="pay-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure card checkout</p>
-        <p class="fine" id="coSoon" hidden><b>Checkout opens at launch.</b> Y.T.Lipz is getting ready to open; card checkout turns on as soon as prices are set.</p>
+        <p class="pay-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure card checkout by Stripe</p>
+        <p class="fine" id="coMsg" ${msg ? "" : "hidden"}>${msg || ""}</p>
       </aside></section>`;
   }
   document.addEventListener("click", (e) => {
@@ -93,14 +102,25 @@
     else items.splice(i, 1);
     cart.save(items); render();
   });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#checkoutBtn")) return;
-    // Card checkout (Stripe) is switched on once Y.T.Lipz has prices and its payment account; until then, say so.
-    const n = $("coSoon"); if (n) { n.hidden = false; n.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  // Check out: the server builds a Stripe Checkout page from the cart (with its own prices) and we go there.
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("#checkoutBtn"); if (!btn) return;
+    const soon = "<b>Checkout opens at launch.</b> Y.T.Lipz is getting ready to open; card checkout turns on as soon as prices are set.";
+    if (!priced()) return render(soon);
+    btn.disabled = true; btn.textContent = "Opening secure checkout…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart.get() }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { location.href = j.url; return; }
+      render(j.error === "not_ready" ? soon : "Checkout couldn't open just now. Please try again, or call Yvonne at <a href=\"tel:4096824848\">409-682-4848</a>.");
+    } catch (err) {
+      render("Checkout couldn't open just now. Please check your connection and try again.");
+    }
   });
-  window.addEventListener("storage", render);
+  window.addEventListener("storage", () => render());
+  window.addEventListener("pageshow", () => render());     // coming back from Stripe with the back button
   render();
-  if (location.hash === "#checkout") { const b = $("checkoutBtn"); if (b) b.focus(); }
+  fetch(API).then((r) => r.json()).then((j) => { cfg = j || cfg; render(); }).catch(() => {});
 })();
 </script>
 </body>

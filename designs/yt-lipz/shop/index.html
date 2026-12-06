@@ -101,7 +101,7 @@
 
     <div class="info" id="buy">
       <h1 id="title">Lip Gloss | Hot Pink</h1>
-      <p class="price">Price coming soon</p>
+      <p class="price" id="price">Price coming soon</p>
       <p class="sub">Pick your shade, scent and tube, then add it to your cart.</p>
 
       <p class="opt-label">Shade: <b id="shadeName">Hot Pink</b></p>
@@ -203,6 +203,8 @@
   $("minus").onclick = () => { state.q = Math.max(1, state.q - 1); render(); };
   $("plus").onclick = () => { state.q = Math.min(50, state.q + 1); render(); };
   render();
+  // Price comes from the checkout function (set on the server when Yvonne's prices are in).
+  fetch("/api/yt-lipz-checkout").then((r) => r.json()).then((j) => { if (j && j.ready && j.price_cents > 0) $("price").textContent = "$" + (j.price_cents / 100).toFixed(2); }).catch(() => {});
 })();
 </script>
 </body>
