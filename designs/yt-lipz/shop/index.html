@@ -8,7 +8,7 @@
 <meta name="description" content="Shop Y.T.Lipz lip gloss: six shades in clear 5 mL wand tubes with decorated caps. Texas City, TX.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
   .product { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; padding: 40px 0 72px; }
   .gallery { position: sticky; top: 110px; align-self: start; }
@@ -44,6 +44,10 @@
   .buy.alt:hover { background: var(--soft); }
   .note { font-size: 14px; color: var(--muted); margin: 12px 0 26px; }
   .note b { color: var(--pink); font-weight: 600; }
+  .scents { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .scents button { border: 1px solid var(--line); background: #fff; padding: 10px 16px; font: inherit; font-size: 14px; cursor: pointer; border-radius: 999px; }
+  .scents button[aria-pressed="true"] { border: 2px solid var(--ink); padding: 9px 15px; }
+  .scents button:disabled { cursor: default; color: var(--ink); }
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
   summary { list-style: none; cursor: pointer; padding: 17px 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
@@ -103,6 +107,9 @@
       <p class="opt-label">Shade: <b id="shadeName">Hot Pink</b></p>
       <div class="swatches" id="swatches" role="group" aria-label="Shade"></div>
 
+      <p class="opt-label">Scent: <b id="scentName"></b></p>
+      <div class="scents" id="scents" role="group" aria-label="Scent"></div>
+
       <p class="opt-label">Tube: <b id="capName">Rose Gold Crystal</b></p>
       <div class="caps" id="caps" role="group" aria-label="Tube cap style"></div>
 
@@ -115,7 +122,7 @@
 
       <details open>
         <summary>What you get</summary>
-        <div class="body">One Y.T.Lipz lip gloss in the shade you pick, in a clear 5 mL wand tube with a decorated cap.</div>
+        <div class="body">One Y.T.Lipz lip gloss in the shade and scent you pick, in a clear 5 mL wand tube with a decorated cap.</div>
       </details>
       <details>
         <summary>The shades</summary>
@@ -127,7 +134,7 @@
       </details>
       <details>
         <summary>Ordering</summary>
-        <div class="body">Send Yvonne a text at <a href="sms:4096824848">409-682-4848</a> with your shade, tube and how many you'd like, and she'll get back to you.</div>
+        <div class="body">Send Yvonne a text at <a href="sms:4096824848">409-682-4848</a> with your shade, scent, tube and how many you'd like, and she'll get back to you.</div>
       </details>
     </div>
   </section>
@@ -149,13 +156,13 @@
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=1"></script>
+<script src="../assets/yt.js?v=2"></script>
 <script>
 (() => {
-  const { SHADES, CAPS, tube, smear, $ } = YT;
+  const { SHADES, CAPS, tube, smear, scentText, $ } = YT;
   const q = new URLSearchParams(location.search);
   const si = SHADES.findIndex((s) => s.key === q.get("shade"));
-  const state = { s: si >= 0 ? si : 3, c: 1, q: 1 };
+  const state = { s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0 };
   function render() {
     const s = SHADES[state.s], c = CAPS[state.c], c2 = CAPS[(state.c + 2) % CAPS.length];
     $("stage").innerHTML = `<span class="tag">Coming soon</span>${smear(s)}` +
@@ -164,21 +171,25 @@
     $("title").textContent = "Lip Gloss | " + s.name;
     document.title = "Lip Gloss | " + s.name + " | Y.T.Lipz";
     $("shadeName").textContent = s.name;
+    const sc = s.scents[state.sc] || s.scents[0];
+    $("scentName").textContent = sc;
+    $("scents").innerHTML = s.scents.map((n, i) => `<button type="button" data-sc="${i}" aria-pressed="${n === sc}"${s.scents.length < 2 ? " disabled" : ""}>${n}</button>`).join("");
     $("capName").textContent = c.name;
     $("qty").textContent = state.q;
     $("thumbs").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === state.s}" aria-label="${x.name}">${tube(x, c, { label: false })}</button>`).join("");
     $("swatches").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.s));
     $("caps").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.c));
-    const body = `Hi Yvonne! I'd like ${state.q} Y.T.Lipz lip gloss${state.q > 1 ? "es" : ""} in ${s.name} with the ${c.name} tube.`;
+    const body = `Hi Yvonne! I'd like ${state.q} Y.T.Lipz lip gloss${state.q > 1 ? "es" : ""} in ${s.name} (${sc} scent) with the ${c.name} tube.`;
     $("orderBtn").href = "sms:4096824848?&body=" + encodeURIComponent(body);
-    $("grid").innerHTML = SHADES.map((x, i) => i === state.s ? "" : `<a class="card" href="?shade=${x.key}" data-s="${i}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p></a>`).join("");
+    $("grid").innerHTML = SHADES.map((x, i) => i === state.s ? "" : `<a class="card" href="?shade=${x.key}" data-s="${i}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
   }
   $("swatches").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-label="${x.name}" title="${x.name}"><span style="background: radial-gradient(circle at 35% 30%, ${x.light}, ${x.base} 55%, ${x.dark})"></span></button>`).join("");
   $("caps").innerHTML = CAPS.map((x, i) => `<button type="button" data-c="${i}">${tube(SHADES[0], x, { label: false })}<span>${x.name}</span></button>`).join("");
-  $("shadeList").innerHTML = SHADES.map((x) => `<li><b>${x.name}</b>: ${x.desc.toLowerCase()}</li>`).join("");
+  $("shadeList").innerHTML = SHADES.map((x) => `<li><b>${x.name}</b>: ${x.desc.toLowerCase()}; ${scentText(x).toLowerCase()} scent</li>`).join("");
   document.addEventListener("click", (e) => {
-    const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]");
-    if (sb) { e.preventDefault(); state.s = +sb.dataset.s; history.replaceState(null, "", "?shade=" + SHADES[state.s].key); render(); if (sb.classList.contains("card")) window.scrollTo({ top: 0, behavior: "smooth" }); }
+    const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]"), kb = e.target.closest("[data-sc]");
+    if (kb) { state.sc = +kb.dataset.sc; render(); return; }
+    if (sb) { e.preventDefault(); state.s = +sb.dataset.s; state.sc = 0; history.replaceState(null, "", "?shade=" + SHADES[state.s].key); render(); if (sb.classList.contains("card")) window.scrollTo({ top: 0, behavior: "smooth" }); }
     if (cb) { state.c = +cb.dataset.c; render(); }
   });
   $("minus").onclick = () => { state.q = Math.max(1, state.q - 1); render(); };

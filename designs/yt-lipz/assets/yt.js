@@ -1,13 +1,14 @@
 // Y.T.Lipz free design: shared shade/tube data and drawings (realistic clear 5 mL wand tubes).
 window.YT = (() => {
+  // Scents per shade: from Yvonne via Johnny, 2026-12-06 (first one is the default).
   // Shades: base / dark edge / light highlight colors, shimmer speck color (null = no shimmer), label ink.
   const SHADES = [
-    { key: "clear", name: "Clear", desc: "Glassy, see-through shine", base: "#EEF2EE", dark: "#B9C4BC", light: "#FFFFFF", sh: null, clear: true, ink: "#2B0E1E" },
-    { key: "orange", name: "Orange Shimmer", desc: "Warm orange with a golden shimmer", base: "#E2691F", dark: "#7A2E06", light: "#FFAE6E", sh: "#FFE3A3", ink: "#fff" },
-    { key: "pink", name: "Pink Shimmer", desc: "Soft pink with a fine sparkle", base: "#E6A9B8", dark: "#9B5F70", light: "#FCE4EA", sh: "#FFFFFF", ink: "#2B0E1E" },
-    { key: "hot", name: "Hot Pink", desc: "Bright, glossy pink", base: "#E0307A", dark: "#8A0F42", light: "#FF8FBA", sh: null, ink: "#fff" },
-    { key: "red", name: "Red Shimmer", desc: "Deep red with a rich shimmer", base: "#A3121C", dark: "#3F0408", light: "#E5525A", sh: "#FFB3A8", ink: "#fff" },
-    { key: "gold", name: "Gold Shimmer", desc: "Golden yellow that catches the light", base: "#E9BD17", dark: "#8A6502", light: "#FFF08A", sh: "#FFFFFF", ink: "#2B0E1E" }
+    { key: "clear", scents: ["Tropical", "Cotton Candy"], name: "Clear", desc: "Glassy, see-through shine", base: "#EEF2EE", dark: "#B9C4BC", light: "#FFFFFF", sh: null, clear: true, ink: "#2B0E1E" },
+    { key: "orange", scents: ["Honeysuckle"], name: "Orange Shimmer", desc: "Warm orange with a golden shimmer", base: "#E2691F", dark: "#7A2E06", light: "#FFAE6E", sh: "#FFE3A3", ink: "#fff" },
+    { key: "pink", scents: ["Bubblegum"], name: "Pink Shimmer", desc: "Soft pink with a fine sparkle", base: "#E6A9B8", dark: "#9B5F70", light: "#FCE4EA", sh: "#FFFFFF", ink: "#2B0E1E" },
+    { key: "hot", scents: ["Bubblegum"], name: "Hot Pink", desc: "Bright, glossy pink", base: "#E0307A", dark: "#8A0F42", light: "#FF8FBA", sh: null, ink: "#fff" },
+    { key: "red", scents: ["Cherry", "Peach"], name: "Red Shimmer", desc: "Deep red with a rich shimmer", base: "#A3121C", dark: "#3F0408", light: "#E5525A", sh: "#FFB3A8", ink: "#fff" },
+    { key: "gold", scents: ["Strawberry Lemonade"], name: "Gold Shimmer", desc: "Golden yellow that catches the light", base: "#E9BD17", dark: "#8A6502", light: "#FFF08A", sh: "#FFFFFF", ink: "#2B0E1E" }
   ];
   // Decorated cap styles, like the tubes she bought: metal colors (dark, mid, light) + finish.
   const CAPS = [
@@ -112,6 +113,8 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
   }
 
 
+  // "Cherry or Peach" style text for a shade's scents.
+  const scentText = (s) => s.scents.join(" or ");
   const $ = (id) => document.getElementById(id);
   // mobile menu
   document.addEventListener("DOMContentLoaded", () => {
@@ -119,5 +122,5 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
     if (b && m) b.onclick = () => { const open = !m.classList.contains("open"); m.classList.toggle("open", open); b.setAttribute("aria-expanded", open); };
     const y = $("yr"); if (y) y.textContent = new Date().getFullYear();
   });
-  return { SHADES, CAPS, tube, smear, $ };
+  return { SHADES, CAPS, tube, smear, scentText, $ };
 })();

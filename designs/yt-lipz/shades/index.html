@@ -8,7 +8,7 @@
 <meta name="description" content="All six Y.T.Lipz lip gloss shades: clear, orange shimmer, pink shimmer, hot pink, red shimmer and gold shimmer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
   .shade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; padding: 44px 0; border-top: 1px solid var(--line); }
   .shade:nth-child(even) .pic { order: 2; }
@@ -65,13 +65,14 @@
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=1"></script>
+<script src="../assets/yt.js?v=2"></script>
 <script>
 (() => {
-  const { SHADES, CAPS, tube, smear, $ } = YT;
+  const { SHADES, CAPS, tube, smear, scentText, $ } = YT;
   $("list").innerHTML = SHADES.map((s, i) => `<article class="shade">
     <div class="pic">${smear(s)}${tube(s, CAPS[i % CAPS.length]).replace("<svg ", '<svg class="tb" ')}</div>
     <div><h2><span class="dot" style="background: radial-gradient(circle at 35% 30%, ${s.light}, ${s.base} 55%, ${s.dark})"></span>${s.name}</h2>
+    <p class="scent-line"><b>Scent:</b> ${scentText(s)}${s.scents.length > 1 ? " (your pick)" : ""}</p>
     <p>${s.desc}. Shown in the ${CAPS[i % CAPS.length].name} tube; you can pick any of the six tube styles.</p>
     <a class="btn" href="../shop/?shade=${s.key}">Shop ${s.name}</a></div></article>`).join("");
 })();

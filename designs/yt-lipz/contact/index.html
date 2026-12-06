@@ -8,7 +8,7 @@
 <meta name="description" content="Order Y.T.Lipz lip gloss by text: 409-682-4848. Texas City, TX.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
   .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 40px 0 80px; align-items: start; }
   .way { display: flex; gap: 16px; align-items: center; border: 1px solid var(--line); padding: 20px; text-decoration: none; margin-bottom: 12px; }
@@ -70,6 +70,7 @@
         <label>Shade<select name="shade" id="fShade"></select></label>
         <label>Tube<select name="cap" id="fCap"></select></label>
       </div>
+      <label>Scent<select name="scent" id="fScent"></select></label>
       <label>How many<input name="qty" type="number" min="1" max="50" value="1"></label>
       <label>Anything else? (optional)<textarea name="msg"></textarea></label>
       <button class="buy" type="submit">Open my text to Yvonne</button>
@@ -88,16 +89,18 @@
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=1"></script>
+<script src="../assets/yt.js?v=2"></script>
 <script>
 (() => {
   const { SHADES, CAPS, $ } = YT;
+  const fillScents = () => { const s = SHADES.find((x) => x.name === $("fShade").value) || SHADES[0]; $("fScent").innerHTML = s.scents.map((n) => `<option>${n}</option>`).join(""); $("fScent").disabled = s.scents.length < 2; };
   $("fShade").innerHTML = SHADES.map((s, i) => `<option${i === 3 ? " selected" : ""}>${s.name}</option>`).join("");
   $("fCap").innerHTML = CAPS.map((c) => `<option>${c.name}</option>`).join("");
+  fillScents(); $("fShade").onchange = fillScents;
   $("orderForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(e.target), q = +f.get("qty") || 1;
-    let body = `Hi Yvonne! This is ${f.get("name")}. I'd like ${q} Y.T.Lipz lip gloss${q > 1 ? "es" : ""} in ${f.get("shade")} with the ${f.get("cap")} tube.`;
+    let body = `Hi Yvonne! This is ${f.get("name")}. I'd like ${q} Y.T.Lipz lip gloss${q > 1 ? "es" : ""} in ${f.get("shade")} (${$("fScent").value} scent) with the ${f.get("cap")} tube.`;
     if (f.get("msg")) body += " " + f.get("msg");
     location.href = "sms:4096824848?&body=" + encodeURIComponent(body);
   });

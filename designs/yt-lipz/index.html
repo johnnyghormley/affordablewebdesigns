@@ -8,7 +8,7 @@
 <meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas, Texas City, TX. Six shades in clear 5 mL wand tubes with decorated caps. Launching soon.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
   .hero { position: relative; min-height: min(78vh, 720px); display: grid; align-items: center; overflow: hidden; background: linear-gradient(120deg, #FBEFF2, #F3D3DD 55%, #EAB7C7); }
   .hero .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
@@ -88,7 +88,7 @@
       <div class="txt">
         <p class="brand">Y<i>.</i>T<i>.</i>Lipz</p>
         <h1>Lip gloss with shine you can see from across the room.</h1>
-        <p>Six shades, from crystal clear to gold shimmer, in clear wand tubes with sparkling caps. By Yvonne Thomas, launching soon in Texas City.</p>
+        <p>Six shades, each with its own scent, in clear wand tubes with sparkling caps. By Yvonne Thomas, launching soon in Texas City.</p>
         <div class="ctas"><a class="btn" href="shop/">Shop the gloss</a><a class="btn light" href="shades/">See all shades</a></div>
       </div>
     </div>
@@ -142,12 +142,12 @@
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="assets/yt.js?v=1"></script>
+<script src="assets/yt.js?v=2"></script>
 <script>
 (() => {
-  const { SHADES, CAPS, tube, $ } = YT;
+  const { SHADES, CAPS, tube, scentText, $ } = YT;
   $("heroArt").innerHTML = tube(SHADES[3], CAPS[1]) + tube(SHADES[2], CAPS[5], { label: false });
-  $("shadeCards").innerHTML = SHADES.map((x, i) => `<a class="card" href="shop/?shade=${x.key}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>${x.name}</h3><p>${x.desc}</p></a>`).join("");
+  $("shadeCards").innerHTML = SHADES.map((x, i) => `<a class="card" href="shop/?shade=${x.key}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
   $("caprow").innerHTML = CAPS.map((c, i) => `<figure>${tube(SHADES[[3,1,0,2,4,5][i]], c, { label: false })}<figcaption>${c.name}</figcaption></figure>`).join("");
 })();
 </script>

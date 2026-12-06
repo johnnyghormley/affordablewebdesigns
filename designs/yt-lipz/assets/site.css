@@ -85,3 +85,6 @@ footer .copy { border-top: 1px solid var(--line); margin-top: 32px; padding-top:
   .band { padding: 52px 0; }
   .band.page { padding-left: 18px; padding-right: 18px; }
 }
+
+/* scents */
+.scent { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--pink); letter-spacing: .02em; }
