@@ -7,32 +7,48 @@
 <title>Promising Child Learning Daycare | Licensed Home Daycare in Conroe, TX</title>
 <meta name="description" content="Promising Child Learning Daycare is a licensed child-care home in Conroe, TX (77385) run by Ayesha Rafique. Infants through school age, weekdays 6:30 AM to 6:30 PM, meals and snacks provided.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,30;1,9..144,500,30&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
-  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFF4D2 0%, #FFE6D6 55%, var(--paper) 100%); padding: 70px 0 40px; }
-  .hero .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
-  .hero h1 { font-size: clamp(40px, 5.6vw, 68px); margin: 0 0 18px; color: var(--plum-d); font-weight: 600; }
-  .hero h1 em { font-style: normal; color: var(--tang); }
-  .hero p { font-size: 19px; color: #3A4F57; margin: 0 0 28px; max-width: 540px; }
-  .hero .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 14px; font-weight: 700; color: var(--plum); margin-bottom: 20px; }
-  .hero .badge i { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
-  .hero .art svg { width: 100%; height: auto; display: block; border-radius: 0 0 32px 32px; }
-  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 15px; color: var(--muted); font-weight: 500; }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #F3EFE6 0%, var(--paper) 100%); padding: 84px 0 92px; border-bottom: 1px solid var(--line); }
+  .hero::before { content: ""; position: absolute; right: -180px; top: -200px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(215,165,74,.18), transparent 65%); }
+  .hero .grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 5.4vw, 70px); margin: 0 0 22px; color: var(--plum-d); font-weight: 600; }
+  .hero p { font-size: 19px; color: #42525A; margin: 0 0 32px; max-width: 540px; }
+  .hero .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 22px; }
+  .hero .badge i { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 15px; color: var(--muted); font-weight: 500; }
   .hero .meta span { display: inline-flex; align-items: center; gap: 7px; }
-  .hero .meta svg { width: 18px; height: 18px; color: var(--tang-d); }
-  .where { background: var(--plum); color: #fff; border-radius: 30px; padding: 46px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; align-items: center; }
+  .hero .meta svg { width: 18px; height: 18px; color: var(--tang); }
+  .glance { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 4px rgba(15,39,53,.04), 0 30px 60px -34px rgba(15,39,53,.45); overflow: hidden; }
+  .glance-top { background: var(--plum); color: #fff; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .glance-top h2 { color: #fff; font-size: 24px; margin: 0; }
+  .glance-top span { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--butter); }
+  .glance dl { margin: 0; padding: 6px 28px; }
+  .glance dl div { display: grid; grid-template-columns: 132px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid #EFEDE7; }
+  .glance dl div:last-child { border-bottom: 0; }
+  .glance dt { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .glance dd { margin: 0; font-weight: 500; color: var(--ink); }
+  .glance-foot { background: var(--butter-l); border-top: 1px solid var(--line); padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+  .glance-foot a { font-weight: 700; color: var(--tang-d); text-decoration: none; }
+  .where { background: var(--plum); color: #fff; border-radius: 16px; padding: 54px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 34px; align-items: center; position: relative; overflow: hidden; }
+  .where::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 1px, transparent 1px 14px); }
+  .where > * { position: relative; }
   .where h2 { color: #fff; }
-  .where p { color: #D6E8EC; margin: 0 0 22px; font-size: 18px; }
-  .where .btn { background: var(--butter); color: var(--plum-d); border-color: var(--butter); }
-  .where .btn:hover { background: #fff; border-color: #fff; }
-  .where svg { width: 100%; height: auto; max-width: 300px; justify-self: center; }
+  .where p { color: #CFDEE4; margin: 0 0 26px; font-size: 18px; }
+  .where .btn { background: #fff; color: var(--plum-d); border-color: #fff; }
+  .where .btn:hover { background: var(--butter-l); }
+  .where svg { width: 100%; height: auto; max-width: 220px; justify-self: center; }
   @media (max-width: 960px) {
-    .hero { padding: 44px 0 20px; }
-    .hero .grid { grid-template-columns: 1fr; gap: 24px; }
-    .hero .art { max-width: 460px; margin: 0 auto; width: 100%; }
-    .where { grid-template-columns: 1fr; padding: 34px 26px; }
-    .where svg { max-width: 220px; order: -1; }
+    .hero { padding: 52px 0 60px; }
+    .hero .grid { grid-template-columns: 1fr; gap: 40px; }
+    .where { grid-template-columns: 1fr; padding: 38px 26px; }
+    .where svg { max-width: 140px; order: -1; justify-self: start; }
+  }
+  @media (max-width: 600px) {
+    .glance-top, .glance dl, .glance-foot { padding-left: 20px; padding-right: 20px; }
+    .glance dl div { grid-template-columns: 1fr; gap: 2px; padding: 13px 0; }
+    .hero .badge { font-size: 11.5px; letter-spacing: .08em; }
   }
 </style>
 </head>
@@ -42,7 +58,7 @@
 <header>
   <div class="page head">
     <a class="logo" href="./" aria-label="Promising Child Learning Daycare home">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#114B5F"/><path d="M8 33a16 16 0 0 1 32 0z" fill="#FFD66B"/><path d="M15 33V23l9-7 9 7v10z" fill="#fff"/><path d="M24 31.5c-3.2-2.2-5-3.9-5-5.9 0-1.4 1.1-2.4 2.4-2.4 1.1 0 2 .6 2.6 1.5.6-.9 1.5-1.5 2.6-1.5 1.3 0 2.4 1 2.4 2.4 0 2-1.8 3.7-5 5.9z" fill="#F2742B"/><rect x="6" y="33" width="36" height="3" rx="1.5" fill="#6FAE7E"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#17394B"/><path d="M12.5 34V22.5L24 13.5l11.5 9V34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30.5c-4-2.7-6.2-4.8-6.2-7.2 0-1.7 1.3-3 3-3 1.3 0 2.5.7 3.2 1.8.7-1.1 1.9-1.8 3.2-1.8 1.7 0 3 1.3 3 3 0 2.4-2.2 4.5-6.2 7.2z" fill="#D7A54A"/><path d="M9.5 35h29" stroke="#B9582F" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>Promising Child<small>Learning Daycare</small></span>
     </a>
     <nav class="nav" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="programs/">Programs</a><a href="about/">About</a><a href="contact/">Contact</a></nav>
@@ -59,7 +75,7 @@
     <div class="page grid">
       <div>
         <span class="badge"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></i>Licensed child-care home since 2019</span>
-        <h1>Small group. Big <em>promise.</em></h1>
+        <h1>Small group.<br>Big <em>promise.</em></h1>
         <p>A warm, licensed home daycare in Conroe for infants, toddlers, pre-K and school-age kids. Open weekdays 6:30 AM to 6:30 PM, with meals and snacks provided.</p>
         <div class="ctas">
           <a class="btn orange" href="tel:+18329185965"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (832) 918-5965</a>
@@ -70,27 +86,18 @@
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon to Fri, 6:30 AM to 6:30 PM</span>
         </div>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 520 440">
-          <circle cx="260" cy="300" r="210" fill="#FFD66B" opacity=".28"/>
-          <circle cx="260" cy="300" r="150" fill="#FFD66B" opacity=".45"/>
-          <circle cx="260" cy="300" r="96" fill="#FFC23D"/>
-          <g stroke="#F2742B" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M260 70v32M122 128l22 22M398 128l-22 22M64 260h32M456 260h-32"/></g>
-          <path d="M0 330c90-30 170-36 260-22s180 8 260-18v150H0z" fill="#6FAE7E"/>
-          <path d="M0 370c110-24 200-20 290-6s160 6 230-12v88H0z" fill="#4E8F5E"/>
-          <path d="M160 330V226l100-78 100 78v104z" fill="#fff"/>
-          <path d="M146 236l114-92 114 92" fill="none" stroke="#114B5F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="236" y="268" width="48" height="62" rx="24" fill="#114B5F"/>
-          <path d="M260 238c-15-10-23-18-23-27 0-6.5 5-11 11-11 5 0 9 2.6 12 7 3-4.4 7-7 12-7 6 0 11 4.5 11 11 0 9-8 17-23 27z" fill="#F2742B"/>
-          <rect x="184" y="262" width="34" height="34" rx="6" fill="#E2EFF1"/><rect x="302" y="262" width="34" height="34" rx="6" fill="#E2EFF1"/>
-          <g font-family="Fredoka, sans-serif" font-weight="700" font-size="30" text-anchor="middle">
-            <rect x="52" y="318" width="50" height="50" rx="9" fill="#F2742B" transform="rotate(-8 77 343)"/><text x="77" y="355" fill="#fff" transform="rotate(-8 77 343)">A</text>
-            <rect x="96" y="356" width="50" height="50" rx="9" fill="#114B5F"/><text x="121" y="392" fill="#FFD66B">B</text>
-            <rect x="412" y="340" width="50" height="50" rx="9" fill="#FFD66B" transform="rotate(7 437 365)"/><text x="437" y="376" fill="#114B5F" transform="rotate(7 437 365)">C</text>
-          </g>
-          <g fill="#114B5F"><path d="M88 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M440 52l4.5 10.5 10.5 4.5-10.5 4.5-4.5 10.5-4.5-10.5-10.5-4.5 10.5-4.5z" fill="#F2742B"/><circle cx="470" cy="180" r="6" fill="#6FAE7E"/><circle cx="40" cy="190" r="5"/></g>
-        </svg>
-      </div>
+      <aside class="glance" aria-label="Promising Child at a glance">
+        <div class="glance-top"><h2>At a glance</h2><span>Conroe, TX</span></div>
+        <dl>
+          <div><dt>Licensed</dt><dd>Texas HHSC licensed child-care home since April 2019</dd></div>
+          <div><dt>Ages</dt><dd>Infants, toddlers, pre-K and school age</dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday, 6:30 AM to 6:30 PM</dd></div>
+          <div><dt>Group size</dt><dd>No more than 12 children</dd></div>
+          <div><dt>Meals</dt><dd>Meals and snacks provided</dd></div>
+          <div><dt>Payment</dt><dd>Child care subsidies accepted</dd></div>
+        </dl>
+        <div class="glance-foot">Ask about current openings<a href="contact/">Contact Ayesha →</a></div>
+      </aside>
     </div>
   </section>
 
@@ -142,7 +149,7 @@
           <p>We're a home daycare in south Conroe, Montgomery County, close to The Woodlands. For the privacy of the children in our care, we share the address when you call.</p>
           <a class="btn" href="contact/">Contact &amp; hours</a>
         </div>
-        <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="#FFD66B" opacity=".2"/><circle cx="120" cy="120" r="74" fill="#FFD66B" opacity=".3"/><path d="M120 200s52-46 52-90a52 52 0 0 0-104 0c0 44 52 90 52 90z" fill="#F2742B"/><path d="M100 124v-20l20-16 20 16v20z" fill="#fff"/><path d="M120 120c-6-4-9-7-9-10.5 0-2.6 2-4.5 4.4-4.5 2 0 3.6 1 4.6 2.7 1-1.7 2.6-2.7 4.6-2.7 2.4 0 4.4 1.9 4.4 4.5 0 3.5-3 6.5-9 10.5z" fill="#F2742B"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/><circle cx="60" cy="60" r="40" fill="rgba(215,165,74,.14)"/><path d="M60 92s24-21 24-42a24 24 0 0 0-48 0c0 21 24 42 24 42z" fill="none" stroke="#D7A54A" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="50" r="8" fill="none" stroke="#fff" stroke-width="3.5"/></svg>
       </div>
     </div>
   </section>
@@ -166,6 +173,6 @@
     <p class="copy">© <span id="yr">2026</span> Promising Child Learning Daycare</p>
   </div>
 </footer>
-<script src="assets/site.js?v=1"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>
