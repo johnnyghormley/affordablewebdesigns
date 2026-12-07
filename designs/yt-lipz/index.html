@@ -17,7 +17,7 @@
   .hero .art svg { height: 100%; width: auto; }
   .hero .art svg + svg { height: 78%; transform: rotate(8deg); transform-origin: bottom center; }
   .hero.has-photo .art { display: none; }
-  .hero.has-photo { min-height: 540px; height: 540px; background: #E9B3B9; }
+  .hero.has-photo { min-height: 540px; height: clamp(540px, 39.2vw, 1000px); background: #E9B3B9; }
   .hero.has-photo .photo { object-position: right 25%; }
   .hero.has-photo .veil { background: linear-gradient(90deg, rgba(255,240,243,.35), rgba(255,240,243,0) 45%); }
   .hero.has-photo .txt { max-width: 470px; }
