@@ -8,7 +8,7 @@
 <meta name="description" content="All six Y.T.Lipz lip gloss shades: clear, orange shimmer, pink shimmer, hot pink, red shimmer and gold shimmer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
   .shade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; padding: 44px 0; border-top: 1px solid var(--line); }
   .shade:nth-child(even) .pic { order: 2; }
@@ -23,7 +23,7 @@
 </head>
 <body>
 <div class="preview">Free design preview for <b>Y.T.Lipz</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
-<div class="announce">Y.T.Lipz lip gloss · launching soon in Texas City, TX</div>
+<div class="announce">Y.T.Lipz lip gloss · launching mid-February 2027</div>
 
 <header>
   <div class="page head">
@@ -35,10 +35,6 @@
     </div>
     <a class="logo" href="../">Y<i>.</i>T<i>.</i>Lipz</a>
     <div class="head-right">
-      <a class="call" href="sms:4096824848" aria-label="Text Yvonne at 409-682-4848">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Text 409-682-4848</span>
-      </a>
       <a class="icon-btn cart-link" href="../cart/" aria-label="Cart">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span>
       </a>
@@ -50,7 +46,7 @@
 <main class="page">
   <section class="page-title">
     <h1>All shades</h1>
-    <p>Six Y.T.Lipz glosses to start, each one in a clear wand tube with a decorated cap.</p>
+    <p>Six Y.T.Lipz glosses to start, each with its own scent. Every shade comes in 3 mL and 5 mL wand tubes, 8 mL squeeze tubes and roll-ons, from $7.99.</p>
   </section>
   <section id="list" style="padding:30px 0 60px"></section>
 </main>
@@ -58,22 +54,22 @@
 <footer>
   <div class="page">
     <div class="fgrid">
-      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Texas City, TX</p></div>
+      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Launching mid-February 2027</p></div>
       <div><h4>Shop</h4><a href="../shop/">Lip gloss</a><a href="../shades/">All shades</a><a href="../about/">About</a></div>
-      <div><h4>Contact</h4><a href="sms:4096824848">Text 409-682-4848</a><a href="tel:4096824848">Call 409-682-4848</a><a href="../contact/">Contact</a></div>
+      <div><h4>Contact</h4><a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a><a href="../contact/">Contact</a></div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=3"></script>
+<script src="../assets/yt.js?v=4"></script>
 <script>
 (() => {
-  const { SHADES, CAPS, tube, smear, scentText, $ } = YT;
+  const { SHADES, CAPS, FROM, money, tube, smear, scentText, $ } = YT;
   $("list").innerHTML = SHADES.map((s, i) => `<article class="shade">
     <div class="pic">${smear(s)}${tube(s, CAPS[i % CAPS.length]).replace("<svg ", '<svg class="tb" ')}</div>
     <div><h2><span class="dot" style="background: radial-gradient(circle at 35% 30%, ${s.light}, ${s.base} 55%, ${s.dark})"></span>${s.name}</h2>
     <p class="scent-line"><b>Scent:</b> ${scentText(s)}${s.scents.length > 1 ? " (your pick)" : ""}</p>
-    <p>${s.desc}. Shown in the ${CAPS[i % CAPS.length].name} tube; you can pick any of the six tube styles.</p>
+    <p>${s.desc}. Shown in the 5 mL wand tube with the ${CAPS[i % CAPS.length].name} cap. From ${money(FROM)}, with or without charms.</p>
     <a class="btn" href="../shop/?shade=${s.key}">Shop ${s.name}</a></div></article>`).join("");
 })();
 </script>

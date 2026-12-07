@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Lip Gloss | Y.T.Lipz</title>
-<meta name="description" content="Shop Y.T.Lipz lip gloss: six shades in clear 5 mL wand tubes with decorated caps. Texas City, TX.">
+<meta name="description" content="Shop Y.T.Lipz lip gloss: six shades with their own scents in 3 mL and 5 mL wand tubes, 8 mL squeeze tubes and roll-ons, with or without charms. From $7.99.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
   .product { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; padding: 40px 0 72px; }
   .gallery { position: sticky; top: 110px; align-self: start; }
@@ -68,7 +68,7 @@
 </head>
 <body>
 <div class="preview">Free design preview for <b>Y.T.Lipz</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
-<div class="announce">Y.T.Lipz lip gloss · launching soon in Texas City, TX</div>
+<div class="announce">Y.T.Lipz lip gloss · launching mid-February 2027</div>
 
 <header>
   <div class="page head">
@@ -80,10 +80,6 @@
     </div>
     <a class="logo" href="../">Y<i>.</i>T<i>.</i>Lipz</a>
     <div class="head-right">
-      <a class="call" href="sms:4096824848" aria-label="Text Yvonne at 409-682-4848">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Text 409-682-4848</span>
-      </a>
       <a class="icon-btn cart-link" href="../cart/" aria-label="Cart">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span>
       </a>
@@ -101,8 +97,8 @@
 
     <div class="info" id="buy">
       <h1 id="title">Lip Gloss | Hot Pink</h1>
-      <p class="price" id="price">Price coming soon</p>
-      <p class="sub">Pick your shade, scent and tube, then add it to your cart.</p>
+      <p class="price" id="price"></p>
+      <p class="sub">Pick your shade, scent, size and charms, then add it to your cart.</p>
 
       <p class="opt-label">Shade: <b id="shadeName">Hot Pink</b></p>
       <div class="swatches" id="swatches" role="group" aria-label="Shade"></div>
@@ -110,23 +106,46 @@
       <p class="opt-label">Scent: <b id="scentName"></b></p>
       <div class="scents" id="scents" role="group" aria-label="Scent"></div>
 
-      <p class="opt-label">Tube: <b id="capName">Rose Gold Crystal</b></p>
-      <div class="caps" id="caps" role="group" aria-label="Tube cap style"></div>
+      <p class="opt-label">Size: <b id="sizeName"></b></p>
+      <div class="pills" id="sizes" role="group" aria-label="Size"></div>
+
+      <p class="opt-label">Charms: <b id="chName"></b></p>
+      <div class="pills" id="charmsPick" role="group" aria-label="Charms"></div>
+
+      <div id="capBox">
+        <p class="opt-label">Cap: <b id="capName">Rose Gold Crystal</b></p>
+        <div class="caps" id="caps" role="group" aria-label="Wand tube cap style"></div>
+      </div>
 
       <p class="opt-label">Quantity</p>
       <div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="More">+</button></div>
 
       <button type="button" class="buy" id="addBtn">Add to cart</button>
       <button type="button" class="buy alt" id="buyNow">Buy it now</button>
-      <p class="note"><b>Coming soon.</b> Y.T.Lipz is getting ready to launch in Texas City. Add your glosses to the cart and pay at secure card checkout. Questions? Call <a href="tel:4096824848">409-682-4848</a>.</p>
+      <p class="note"><b>Launching mid-February 2027.</b> Add your glosses to the cart and pay at secure card checkout. Questions? Email <a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a>.</p>
 
       <details open>
         <summary>What you get</summary>
-        <div class="body">One Y.T.Lipz lip gloss in the shade and scent you pick, in a clear 5 mL wand tube with a decorated cap.</div>
+        <div class="body" id="whatYouGet"></div>
       </details>
       <details>
         <summary>The shades</summary>
         <div class="body"><ul id="shadeList"></ul></div>
+      </details>
+      <details>
+        <summary>Sizes &amp; prices</summary>
+        <div class="body"><ul id="priceList"></ul></div>
+      </details>
+      <details>
+        <summary>What's inside</summary>
+        <div class="body"><ul>
+          <li>Non-sticky, high-shine formula</li>
+          <li>Infused with vitamin E, a natural antioxidant</li>
+          <li>Sunflower seed oil to help keep lips soft and moisturized</li>
+          <li>No mineral oil, no coconut oil</li>
+          <li>Small-batch formulated in the USA, cruelty free</li>
+          <li>Charms are non-toxic clay pieces for decoration (not edible)</li>
+        </ul></div>
       </details>
       <details>
         <summary>How to apply</summary>
@@ -134,7 +153,7 @@
       </details>
       <details>
         <summary>Ordering</summary>
-        <div class="body">Add your glosses to the cart and check out with a card on the secure checkout page. Questions? Call Yvonne at <a href="tel:4096824848">409-682-4848</a>.</div>
+        <div class="body">Add your glosses to the cart and check out with a card on the secure checkout page. Questions? Email Yvonne at <a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a>.</div>
       </details>
     </div>
   </section>
@@ -149,62 +168,72 @@
 <footer>
   <div class="page">
     <div class="fgrid">
-      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Texas City, TX</p></div>
+      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Launching mid-February 2027</p></div>
       <div><h4>Shop</h4><a href="../shop/">Lip gloss</a><a href="../shades/">All shades</a><a href="../about/">About</a></div>
-      <div><h4>Contact</h4><a href="sms:4096824848">Text 409-682-4848</a><a href="tel:4096824848">Call 409-682-4848</a><a href="../contact/">Contact</a></div>
+      <div><h4>Contact</h4><a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a><a href="../contact/">Contact</a></div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=3"></script>
+<script src="../assets/yt.js?v=4"></script>
 <script>
 (() => {
-  const { SHADES, CAPS, tube, smear, scentText, cart, toast, $ } = YT;
+  const { SHADES, CAPS, SIZES, size, price, money, art, smear, scentText, cart, toast, $ } = YT;
   const q = new URLSearchParams(location.search);
   const si = SHADES.findIndex((s) => s.key === q.get("shade"));
-  const state = { s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0 };
+  const state = { s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0, z: size(q.get("size")) ? q.get("size") : "5ml", ch: q.get("charms") === "1" ? 1 : 0 };
+  const url = () => history.replaceState(null, "", `?shade=${SHADES[state.s].key}&size=${state.z}${state.ch ? "&charms=1" : ""}`);
   function render() {
-    const s = SHADES[state.s], c = CAPS[state.c], c2 = CAPS[(state.c + 2) % CAPS.length];
-    $("stage").innerHTML = `<span class="tag">Coming soon</span>${smear(s)}` +
-      tube(s, c).replace("<svg ", '<svg class="hero-tube" ') +
-      tube(s, c2, { label: false }).replace("<svg ", '<svg class="hero-tube second" aria-hidden="true" ');
+    const s = SHADES[state.s], c = CAPS[state.c], c2 = CAPS[(state.c + 2) % CAPS.length], z = size(state.z), wand = z.kind === "wand";
+    const o = { charms: !!state.ch };
+    $("stage").innerHTML = `<span class="tag">Launching Feb 2027</span>${smear(s)}` +
+      art(s, z.key, c, o).replace("<svg ", '<svg class="hero-tube" ') +
+      art(s, z.key, c2, { ...o, label: false }).replace("<svg ", '<svg class="hero-tube second" aria-hidden="true" ');
     $("title").textContent = "Lip Gloss | " + s.name;
     document.title = "Lip Gloss | " + s.name + " | Y.T.Lipz";
+    $("price").textContent = money(price(z.key, state.ch));
     $("shadeName").textContent = s.name;
     const sc = s.scents[state.sc] || s.scents[0];
     $("scentName").textContent = sc;
     $("scents").innerHTML = s.scents.map((n, i) => `<button type="button" data-sc="${i}" aria-pressed="${n === sc}"${s.scents.length < 2 ? " disabled" : ""}>${n}</button>`).join("");
+    $("sizeName").textContent = z.name;
+    $("sizes").innerHTML = SIZES.map((x) => `<button type="button" data-z="${x.key}" aria-pressed="${x.key === z.key}">${x.name}<small>${money(x.p[state.ch])}</small></button>`).join("");
+    $("chName").textContent = state.ch ? "With charms" : "No charms";
+    $("charmsPick").innerHTML = [0, 1].map((v) => `<button type="button" data-ch="${v}" aria-pressed="${v === state.ch}">${v ? "With charms" : "No charms"}<small>${money(z.p[v])}</small></button>`).join("");
+    $("capBox").hidden = !wand;
     $("capName").textContent = c.name;
     $("qty").textContent = state.q;
-    $("thumbs").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === state.s}" aria-label="${x.name}">${tube(x, c, { label: false })}</button>`).join("");
+    $("whatYouGet").textContent = `One Y.T.Lipz lip gloss in the shade and scent you pick, in a ${z.name.toLowerCase().replace("roll-on", "roll-on bottle")}${wand ? " with the cap you pick" : ""}${state.ch ? ", with clay charms inside" : ""}.`;
+    $("thumbs").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === state.s}" aria-label="${x.name}">${art(x, z.key, c, { ...o, label: false })}</button>`).join("");
     $("swatches").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.s));
     $("caps").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.c));
-    $("grid").innerHTML = SHADES.map((x, i) => i === state.s ? "" : `<a class="card" href="?shade=${x.key}" data-s="${i}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
+    $("grid").innerHTML = SHADES.map((x, i) => i === state.s ? "" : `<a class="card" href="?shade=${x.key}&size=${z.key}" data-s="${i}"><div class="im">${art(x, z.key, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
   }
   $("swatches").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-label="${x.name}" title="${x.name}"><span style="background: radial-gradient(circle at 35% 30%, ${x.light}, ${x.base} 55%, ${x.dark})"></span></button>`).join("");
-  $("caps").innerHTML = CAPS.map((x, i) => `<button type="button" data-c="${i}">${tube(SHADES[0], x, { label: false })}<span>${x.name}</span></button>`).join("");
+  $("caps").innerHTML = CAPS.map((x, i) => `<button type="button" data-c="${i}">${YT.tube(SHADES[0], x, { label: false })}<span>${x.name}</span></button>`).join("");
   $("shadeList").innerHTML = SHADES.map((x) => `<li><b>${x.name}</b>: ${x.desc.toLowerCase()}; ${scentText(x).toLowerCase()} scent</li>`).join("");
+  $("priceList").innerHTML = SIZES.map((x) => `<li><b>${x.name}</b>: ${money(x.p[0])}, or ${money(x.p[1])} with charms</li>`).join("");
   document.addEventListener("click", (e) => {
-    const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]"), kb = e.target.closest("[data-sc]");
+    const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]"), kb = e.target.closest("[data-sc]"), zb = e.target.closest("[data-z]"), hb = e.target.closest("[data-ch]");
     if (kb) { state.sc = +kb.dataset.sc; render(); return; }
-    if (sb) { e.preventDefault(); state.s = +sb.dataset.s; state.sc = 0; history.replaceState(null, "", "?shade=" + SHADES[state.s].key); render(); if (sb.classList.contains("card")) window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (zb) { state.z = zb.dataset.z; url(); render(); return; }
+    if (hb) { state.ch = +hb.dataset.ch; url(); render(); return; }
+    if (sb) { e.preventDefault(); state.s = +sb.dataset.s; state.sc = 0; url(); render(); if (sb.classList.contains("card")) window.scrollTo({ top: 0, behavior: "smooth" }); }
     if (cb) { state.c = +cb.dataset.c; render(); }
   });
+  const item = () => {
+    const s = SHADES[state.s], z = size(state.z);
+    return { s: s.key, sc: s.scents[state.sc] || s.scents[0], z: z.key, ch: state.ch, c: z.kind === "wand" ? CAPS[state.c].key : "", q: state.q };
+  };
   $("addBtn").onclick = () => {
-    const s = SHADES[state.s], c = CAPS[state.c], sc = s.scents[state.sc] || s.scents[0];
-    cart.add({ s: s.key, sc, c: c.key, q: state.q });
-    toast(`<span>Added ${state.q} ${s.name} (${sc}) to your cart</span><a href="../cart/">View cart</a>`);
+    const it = item(), s = SHADES[state.s];
+    cart.add(it);
+    toast(`<span>Added ${it.q} ${s.name} (${size(it.z).short}${it.ch ? ", charms" : ""}) to your cart</span><a href="../cart/">View cart</a>`);
   };
-  $("buyNow").onclick = () => {
-    const s = SHADES[state.s], c = CAPS[state.c], sc = s.scents[state.sc] || s.scents[0];
-    cart.add({ s: s.key, sc, c: c.key, q: state.q });
-    location.href = "../cart/#checkout";
-  };
+  $("buyNow").onclick = () => { cart.add(item()); location.href = "../cart/#checkout"; };
   $("minus").onclick = () => { state.q = Math.max(1, state.q - 1); render(); };
   $("plus").onclick = () => { state.q = Math.min(50, state.q + 1); render(); };
   render();
-  // Price comes from the checkout function (set on the server when Yvonne's prices are in).
-  fetch("/api/yt-lipz-checkout").then((r) => r.json()).then((j) => { if (j && j.ready && j.price_cents > 0) $("price").textContent = "$" + (j.price_cents / 100).toFixed(2); }).catch(() => {});
 })();
 </script>
 </body>

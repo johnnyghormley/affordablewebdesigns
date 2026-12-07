@@ -114,3 +114,17 @@ footer .copy { border-top: 1px solid var(--line); margin-top: 32px; padding-top:
 .summary .fine { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
 .pay-note { display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 @media (max-width: 560px) { .cline { grid-template-columns: 64px 1fr; } .cline .price { grid-column: 2; text-align: left; } }
+
+/* Sizes & prices and What's inside (2026-12-06) */
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+.card .pr { display: block; margin-top: 6px; font-size: 15px; color: var(--ink); }
+.card .pr small { color: var(--muted); font-size: 13px; }
+.inside { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+.inside li { border-left: 3px solid var(--pink); padding: 4px 0 4px 14px; font-size: 16px; color: #333; }
+.inside li b { display: block; font-weight: 500; color: var(--ink); }
+.fine-src { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pills button { border: 1px solid var(--line); background: #fff; padding: 10px 14px; font: inherit; font-size: 14px; cursor: pointer; display: grid; text-align: left; gap: 2px; min-width: 120px; }
+.pills button small { color: var(--muted); font-size: 13px; }
+.pills button[aria-pressed="true"] { border: 2px solid var(--ink); padding: 9px 13px; }
+@media (max-width: 900px) { .grid.four { grid-template-columns: repeat(2, 1fr); } .inside { grid-template-columns: 1fr; } }

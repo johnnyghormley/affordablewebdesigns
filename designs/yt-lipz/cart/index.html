@@ -8,7 +8,7 @@
 <meta name="description" content="Your Y.T.Lipz cart.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
   .cart-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; padding: 10px 0 80px; align-items: start; }
   .empty { padding: 30px 0 80px; }
@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="preview">Free design preview for <b>Y.T.Lipz</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
-<div class="announce">Y.T.Lipz lip gloss · launching soon in Texas City, TX</div>
+<div class="announce">Y.T.Lipz lip gloss · launching mid-February 2027</div>
 
 <header>
   <div class="page head">
@@ -30,10 +30,6 @@
     </div>
     <a class="logo" href="../">Y<i>.</i>T<i>.</i>Lipz</a>
     <div class="head-right">
-      <a class="call" href="sms:4096824848" aria-label="Text Yvonne at 409-682-4848">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Text 409-682-4848</span>
-      </a>
       <a class="icon-btn cart-link" href="../cart/" aria-label="Cart">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span>
       </a>
@@ -52,23 +48,23 @@
 <footer>
   <div class="page">
     <div class="fgrid">
-      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Texas City, TX</p></div>
+      <div><a class="logo" href="../" style="font-size:30px">Y<i>.</i>T<i>.</i>Lipz</a><p style="color:#444;margin:8px 0 0">Lip gloss by Yvonne Thomas<br>Launching mid-February 2027</p></div>
       <div><h4>Shop</h4><a href="../shop/">Lip gloss</a><a href="../shades/">All shades</a><a href="../about/">About</a></div>
-      <div><h4>Contact</h4><a href="sms:4096824848">Text 409-682-4848</a><a href="tel:4096824848">Call 409-682-4848</a><a href="../contact/">Order by text</a></div>
+      <div><h4>Contact</h4><a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a><a href="../contact/">Contact</a></div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="../assets/yt.js?v=3"></script>
+<script src="../assets/yt.js?v=4"></script>
 <script>
 (() => {
-  const { tube, cart, $ } = YT;
+  const { art, cart, lineText, money, $ } = YT;
   const API = "/api/yt-lipz-checkout";
-  let cfg = { ready: false, price_cents: null };          // filled from the checkout function (prices live on the server)
-  const money = (c) => "$" + (c / 100).toFixed(2);
-  const priced = () => cfg.ready && cfg.price_cents > 0;
+  let cfg = { ready: false };          // from the checkout function: is card checkout turned on yet?
+  // Prices shown here come from yt.js; the checkout function charges from its own copy of the same table.
+  const priced = () => cfg.ready;
   function render(msg) {
-    const lines = cart.lines(), n = lines.reduce((t, x) => t + x.q, 0);
+    const lines = cart.lines(), n = lines.reduce((t, x) => t + x.q, 0), sub = lines.reduce((t, x) => t + x.each * x.q, 0);
     if (new URLSearchParams(location.search).get("paid") === "1") {
       if (lines.length) cart.clear();
       $("cartView").innerHTML = `<section class="empty"><h2 style="font-weight:400;font-size:28px;margin:0 0 8px">Thank you for your order!</h2><p>Your payment went through and Stripe is emailing your receipt. Yvonne will get your order ready.</p><a class="btn" href="../shop/">Keep shopping</a></section>`;
@@ -80,15 +76,15 @@
     }
     $("cartView").innerHTML = `<section class="cart-wrap">
       <div>${lines.map((x, i) => `<div class="cline">
-        <div class="im">${tube(x.shade, x.cap, { label: false })}</div>
-        <div><h3>Lip Gloss | ${x.shade.name}</h3><p class="meta">Scent: ${x.sc} · Tube: ${x.cap.name}</p>
+        <div class="im">${art(x.shade, x.z, x.cap, { label: false, charms: !!x.ch })}</div>
+        <div><h3>Lip Gloss | ${x.shade.name}</h3><p class="meta">${lineText(x)}</p>
           <div class="row"><div class="qty-s"><button type="button" data-dec="${i}" aria-label="Fewer">−</button><output>${x.q}</output><button type="button" data-inc="${i}" aria-label="More">+</button></div>
           <button type="button" class="link-btn" data-rm="${i}">Remove</button></div></div>
-        <div class="price">${priced() ? money(cfg.price_cents * x.q) : "Price coming soon"}</div></div>`).join("")}
+        <div class="price">${money(x.each * x.q)}</div></div>`).join("")}
         <p style="margin-top:20px"><a href="../shop/">← Keep shopping</a></p></div>
       <aside class="summary">
         <h2>Order summary</h2>
-        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${priced() ? money(cfg.price_cents * n) : "Price coming soon"}</dd><dt>Shipping / pickup</dt><dd>At checkout</dd></dl>
+        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${money(sub)}</dd><dt>Shipping / pickup</dt><dd>At checkout</dd></dl>
         <button type="button" class="buy" id="checkoutBtn">Check out</button>
         <p class="pay-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure card checkout by Stripe</p>
         <p class="fine" id="coMsg" ${msg ? "" : "hidden"}>${msg || ""}</p>
@@ -105,14 +101,14 @@
   // Check out: the server builds a Stripe Checkout page from the cart (with its own prices) and we go there.
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("#checkoutBtn"); if (!btn) return;
-    const soon = "<b>Checkout opens at launch.</b> Y.T.Lipz is getting ready to open; card checkout turns on as soon as prices are set.";
+    const soon = "<b>Checkout opens at launch.</b> Y.T.Lipz launches mid-February 2027; card checkout turns on then.";
     if (!priced()) return render(soon);
     btn.disabled = true; btn.textContent = "Opening secure checkout…";
     try {
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart.get() }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { location.href = j.url; return; }
-      render(j.error === "not_ready" ? soon : "Checkout couldn't open just now. Please try again, or call Yvonne at <a href=\"tel:4096824848\">409-682-4848</a>.");
+      render(j.error === "not_ready" ? soon : "Checkout couldn't open just now. Please try again, or email Yvonne at <a href=\"mailto:Y.T.Lipzzz@gmail.com\">Y.T.Lipzzz@gmail.com</a>.");
     } catch (err) {
       render("Checkout couldn't open just now. Please check your connection and try again.");
     }

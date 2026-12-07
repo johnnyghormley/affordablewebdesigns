@@ -1,16 +1,22 @@
 // Y.T.Lipz card checkout (Stripe Checkout), added 2026-12-06 for the Y.T.Lipz design preview.
 //
-// GET  /api/yt-lipz-checkout        -> { ready, price_cents, shipping }  (the cart page shows prices from this)
-// POST /api/yt-lipz-checkout        body { items: [{ s, sc, c, q }] }  -> { url } of a Stripe Checkout page
+// GET  /api/yt-lipz-checkout        -> { ready, prices, shipping }  (ready = card checkout is turned on)
+// POST /api/yt-lipz-checkout        body { items: [{ s, sc, z, ch, c, q }] }  -> { url } of a Stripe Checkout page
 //
 // The money goes to Yvonne's own Stripe account. Her key is read from the Vercel environment variable
 // YTLIPZ_STRIPE_KEY (best: a RESTRICTED key with only "Checkout Sessions: Write"). It is never sent to the browser.
 // Prices live HERE, on the server, so nobody can change them in their browser.
 
-// ---- Set these when Yvonne gives her prices (in cents: $12.00 = 1200). null = checkout stays closed. ----
-const PRICE_CENTS = null;            // price of one lip gloss, any shade/scent/tube
+// ---- Yvonne's prices (from Johnny's CRM note, 2026-12-06), in cents: [no charms, with charms]. ----
+// Keep in step with SIZES in designs/yt-lipz/assets/yt.js (that copy only shows prices; this one charges).
+const SIZES = {
+  "3ml": { name: "3 mL wand tube", wand: true, p: [899, 1199] },
+  "5ml": { name: "5 mL wand tube", wand: true, p: [1199, 1499] },
+  "8ml": { name: "8 mL squeeze tube", wand: false, p: [799, 1099] },
+  "roll": { name: "Roll-on", wand: false, p: [899, 1199] },
+};
 const SHIPPING = [                   // what customers can pick at checkout; empty = Stripe asks for nothing
-  // { label: "Pickup in Texas City", cents: 0 },
+  // { label: "Local pickup", cents: 0 },
   // { label: "Shipping (USPS)", cents: 500, address: true },
 ];
 // ---------------------------------------------------------------------------------------------------------
@@ -21,7 +27,7 @@ const CAPS = { silvercrystal: "Silver Crystal", rosecrystal: "Rose Gold Crystal"
 const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site"];
 
 const key = () => (process.env.YTLIPZ_STRIPE_KEY || "").trim();
-const ready = () => !!key() && Number.isInteger(PRICE_CENTS) && PRICE_CENTS > 0;
+const ready = () => !!key();
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -39,7 +45,7 @@ async function readJson(req) {
 
 module.exports = async (req, res) => {
   if (req.method === "GET") {
-    return send(res, 200, { ready: ready(), price_cents: ready() ? PRICE_CENTS : null, shipping: ready() ? SHIPPING.map((s) => ({ label: s.label, cents: s.cents })) : [] });
+    return send(res, 200, { ready: ready(), prices: Object.fromEntries(Object.entries(SIZES).map(([k, v]) => [k, v.p])), shipping: ready() ? SHIPPING.map((s) => ({ label: s.label, cents: s.cents })) : [] });
   }
   if (req.method !== "POST") return send(res, 405, { error: "method" });
   const origin = req.headers.origin || "";
@@ -59,14 +65,16 @@ module.exports = async (req, res) => {
   const summary = [];
   for (const [i, it] of items.entries()) {
     const q = Math.floor(Number(it && it.q));
-    if (!SHADES[it.s] || !CAPS[it.c] || !(SCENTS[it.s] || []).includes(it.sc) || !(q >= 1 && q <= 50)) return send(res, 400, { error: "item" });
+    const z = it && SIZES[it.z], ch = it && it.ch ? 1 : 0;
+    if (!z || !SHADES[it.s] || (z.wand && !CAPS[it.c]) || !(SCENTS[it.s] || []).includes(it.sc) || !(q >= 1 && q <= 50)) return send(res, 400, { error: "item" });
+    const detail = [z.name, ch ? "with charms" : "", `${it.sc} scent`, z.wand ? `${CAPS[it.c]} cap` : ""].filter(Boolean).join(" · ");
     const p = `line_items[${i}]`;
     form.set(`${p}[quantity]`, String(q));
     form.set(`${p}[price_data][currency]`, "usd");
-    form.set(`${p}[price_data][unit_amount]`, String(PRICE_CENTS));
+    form.set(`${p}[price_data][unit_amount]`, String(z.p[ch]));
     form.set(`${p}[price_data][product_data][name]`, `Y.T.Lipz Lip Gloss | ${SHADES[it.s]}`);
-    form.set(`${p}[price_data][product_data][description]`, `${it.sc} scent · ${CAPS[it.c]} tube`);
-    summary.push(`${q} x ${SHADES[it.s]} / ${it.sc} / ${CAPS[it.c]}`);
+    form.set(`${p}[price_data][product_data][description]`, detail);
+    summary.push(`${q} x ${SHADES[it.s]} / ${detail}`);
   }
   // Stripe metadata values max 500 chars; split the order across keys so Yvonne sees every item in the dashboard.
   let part = 0, buf = "";

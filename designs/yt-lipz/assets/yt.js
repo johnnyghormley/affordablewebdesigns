@@ -19,7 +19,98 @@ window.YT = (() => {
     { key: "roseglitter", name: "Rose Glitter", m: ["#6F3C35", "#C88577", "#F3C9BE"], finish: "glitter" },
     { key: "pinkcrystal", name: "Pink Crystal", m: ["#7E2A4C", "#D7779F", "#FFD1E3"], finish: "crystal" }
   ];
+  // Sizes and prices: from Yvonne via Johnny (CRM note, 2026-12-06). p = [no charms, with charms] in cents.
+  // The checkout function (api/yt-lipz-checkout.js) has the same table; the server's copy is the one that charges.
+  const SIZES = [
+    { key: "3ml", name: "3 mL wand tube", short: "3 mL", kind: "wand", p: [899, 1199] },
+    { key: "5ml", name: "5 mL wand tube", short: "5 mL", kind: "wand", p: [1199, 1499] },
+    { key: "8ml", name: "8 mL squeeze tube", short: "8 mL", kind: "squeeze", p: [799, 1099] },
+    { key: "roll", name: "Roll-on", short: "Roll-on", kind: "roll", p: [899, 1199] }
+  ];
+  const size = (k) => SIZES.find((z) => z.key === k);
+  const price = (k, ch) => { const z = size(k); return z ? z.p[ch ? 1 : 0] : 0; };
+  const money = (c) => "$" + (c / 100).toFixed(2);
+  const FROM = Math.min(...SIZES.map((z) => z.p[0]));
   let uidN = 0;
+
+  // Little clay charms floating in the gloss (Made by Valencia charms are non-toxic clay pieces).
+  function charms(x, y, w, h) {
+    const cols = ["#FF7BAC", "#FFD45C", "#7FD3F7", "#B59CFF", "#FFFFFF", "#8EE3B0"];
+    const heart = (cx, cy, r, f) => `<path d="M${cx} ${cy + r}c-${r * 1.6}-${r * 1.1}-${r * 1.6}-${r * 2.3}-${r * .55}-${r * 2.3}c${r * .35} 0 ${r * .55} .2 ${r * .55} .5c0-.3 .2-.5 ${r * .55}-.5c${r * 1.05} 0 ${r * 1.05} ${r * 1.2}-${r * .55} ${r * 2.3}z" fill="${f}"/>`;
+    const star = (cx, cy, r, f) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1); } return `<path d="${d}z" fill="${f}"/>`; };
+    const spots = [[.3, .12, "h"], [.7, .25, "s"], [.35, .42, "c"], [.68, .55, "h"], [.3, .7, "s"], [.66, .84, "c"], [.45, .93, "h"]];
+    return `<g stroke="#000" stroke-opacity=".12" stroke-width=".6">${spots.map(([fx, fy, t], i) => {
+      const cx = x + fx * w, cy = y + fy * h, r = Math.min(w, h) * .13, f = cols[i % cols.length];
+      return t === "h" ? heart(cx, cy - r, r * .9, f) : t === "s" ? star(cx, cy, r * 1.05, f) : `<circle cx="${cx}" cy="${cy}" r="${r * .8}" fill="${f}"/><circle cx="${cx - r * .25}" cy="${cy - r * .25}" r="${r * .22}" fill="#fff" opacity=".7" stroke="none"/>`;
+    }).join("")}</g>`;
+  }
+
+  // Draw the right container for a size: wand tube (with cap style), squeeze tube or roll-on.
+  function art(s, z, c, opts = {}) {
+    const k = (size(z) || SIZES[1]).kind;
+    return k === "squeeze" ? squeeze(s, opts) : k === "roll" ? rollon(s, opts) : tube(s, c || CAPS[1], opts);
+  }
+
+  // A clear squeeze tube standing on its cap (her pink-capped squeeze tubes).
+  function squeeze(s, opts = {}) {
+    const u = "q" + (++uidN), label = opts.label !== false;
+    return `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} Y.T.Lipz lip gloss in a clear squeeze tube">
+<defs>
+  <linearGradient id="${u}fill" x1="0" x2="1"><stop offset="0" stop-color="${s.dark}"/><stop offset=".25" stop-color="${s.base}"/><stop offset=".4" stop-color="${s.light}"/><stop offset=".6" stop-color="${s.base}"/><stop offset="1" stop-color="${s.dark}"/></linearGradient>
+  <linearGradient id="${u}cap" x1="0" x2="1"><stop offset="0" stop-color="#B63D74"/><stop offset=".3" stop-color="#F59AC2"/><stop offset=".45" stop-color="#FFD3E6"/><stop offset=".7" stop-color="#E86BA3"/><stop offset="1" stop-color="#A3305F"/></linearGradient>
+  <linearGradient id="${u}hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="${u}sh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 13 -7.6"/></filter>
+  <clipPath id="${u}body"><path d="M26 58h88l-14 370H40z"/></clipPath>
+  <filter id="${u}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="70" cy="528" rx="38" ry="6" fill="#000" opacity=".28" filter="url(#${u}blur)"/>
+<g clip-path="url(#${u}body)">
+  <rect x="20" y="58" width="100" height="380" fill="#EEF3F5" opacity=".55"/>
+  <path d="M28 120q42 14 84 0V430H28z" fill="url(#${u}fill)" opacity="${s.clear ? .5 : 1}"/>
+  ${s.sh ? `<path d="M28 120q42 14 84 0V430H28z" filter="url(#${u}sh)" opacity=".55"/>` : ""}
+  ${opts.charms ? charms(36, 150, 68, 250) : ""}
+  <rect x="34" y="62" width="6" height="360" fill="url(#${u}hl)" opacity=".9"/>
+  <rect x="98" y="70" width="3" height="340" fill="url(#${u}hl)" opacity=".5"/>
+</g>
+<path d="M26 58h88l-14 370H40z" fill="none" stroke="#A9B2BA" stroke-opacity=".7"/>
+<rect x="22" y="40" width="96" height="22" rx="3" fill="#E9EEF1" stroke="#B8C1C8" stroke-opacity=".8"/>
+<path d="M28 46v10M36 46v10M44 46v10M52 46v10M60 46v10M68 46v10M76 46v10M84 46v10M92 46v10M100 46v10M108 46v10" stroke="#B8C1C8" stroke-width="1.4"/>
+${label ? `<text transform="translate(76 282) rotate(-90)" text-anchor="middle" font-family="Oleo Script, cursive" font-weight="700" font-size="28" fill="${s.ink}" opacity=".92">Y.T.Lipz</text>` : ""}
+<rect x="38" y="426" width="64" height="12" fill="#D9DFE3"/>
+<path d="M34 438h72v78q0 8-8 8H42q-8 0-8-8z" fill="url(#${u}cap)"/>
+<path d="M42 444v74M98 444v74" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+</svg>`;
+  }
+
+  // A clear glass roll-on bottle with a metal ball and a rose gold cap.
+  function rollon(s, opts = {}) {
+    const u = "r" + (++uidN), label = opts.label !== false;
+    return `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} Y.T.Lipz roll-on lip gloss">
+<defs>
+  <linearGradient id="${u}fill" x1="0" x2="1"><stop offset="0" stop-color="${s.dark}"/><stop offset=".25" stop-color="${s.base}"/><stop offset=".4" stop-color="${s.light}"/><stop offset=".6" stop-color="${s.base}"/><stop offset="1" stop-color="${s.dark}"/></linearGradient>
+  <linearGradient id="${u}cap" x1="0" x2="1"><stop offset="0" stop-color="#7C4A3E"/><stop offset=".25" stop-color="#D39B88"/><stop offset=".42" stop-color="#FCE6DC"/><stop offset=".6" stop-color="#D39B88"/><stop offset="1" stop-color="#7C4A3E"/></linearGradient>
+  <linearGradient id="${u}hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="${u}ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#C9CED3"/><stop offset="1" stop-color="#6E757C"/></radialGradient>
+  <filter id="${u}sh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="6"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 13 -7.6"/></filter>
+  <clipPath id="${u}cav"><path d="M44 262h52v226q0 14-14 14H58q-14 0-14-14z"/></clipPath>
+  <filter id="${u}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="70" cy="524" rx="40" ry="6" fill="#000" opacity=".28" filter="url(#${u}blur)"/>
+<path d="M36 252h68v246q0 22-22 22H58q-22 0-22-22z" fill="#EEF3F5" fill-opacity=".5" stroke="#A9B2BA" stroke-opacity=".7"/>
+<g clip-path="url(#${u}cav)">
+  <rect x="44" y="270" width="52" height="240" fill="url(#${u}fill)" opacity="${s.clear ? .5 : 1}"/>
+  ${s.sh ? `<rect x="44" y="270" width="52" height="240" filter="url(#${u}sh)" opacity=".55"/>` : ""}
+  ${opts.charms ? charms(48, 300, 44, 190) : ""}
+</g>
+<rect x="40" y="262" width="5" height="236" rx="2.5" fill="url(#${u}hl)" opacity=".95"/>
+<rect x="92" y="268" width="3" height="226" rx="1.5" fill="url(#${u}hl)" opacity=".55"/>
+${label ? `<text transform="translate(74 392) rotate(-90)" text-anchor="middle" font-family="Oleo Script, cursive" font-weight="700" font-size="24" fill="${s.ink}" opacity=".92">Y.T.Lipz</text>` : ""}
+<rect x="44" y="236" width="52" height="18" fill="#E6EBEE" stroke="#B8C1C8" stroke-opacity=".8"/>
+<circle cx="70" cy="232" r="13" fill="url(#${u}ball)"/>
+<path d="M40 74q0-10 10-10h40q10 0 10 10v148H40z" fill="url(#${u}cap)" transform="translate(0 -24)"/>
+<path d="M52 44v150" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+</svg>`;
+  }
 
   // A realistic clear 5 mL wand tube: thick clear plastic bottle, gloss inside, wand, decorated cap.
   function tube(s, c, opts = {}) {
@@ -63,6 +154,7 @@ window.YT = (() => {
   <rect x="47" y="224" width="46" height="270" fill="url(#${u}fill)" opacity="${s.clear ? .55 : 1}"/>
   ${s.sh ? `<rect x="47" y="224" width="46" height="270" filter="url(#${u}sh)" opacity=".6"/>` : ""}
   ${s.clear ? `<rect x="66" y="222" width="8" height="200" fill="#DCE2E6" opacity=".9"/><rect x="63" y="420" width="14" height="60" rx="7" fill="#E9ECEE"/>` : `<rect x="66" y="222" width="8" height="200" fill="#000" opacity=".07"/>`}
+  ${opts.charms ? charms(50, 250, 40, 225) : ""}
   <rect x="47" y="230" width="46" height="7" fill="#fff" opacity=".3"/>
 </g>
 <!-- glass reflections -->
@@ -116,22 +208,30 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
   // "Cherry or Peach" style text for a shade's scents.
   const scentText = (s) => s.scents.join(" or ");
 
-  // Cart (2026-12-06): saved in this browser only (localStorage). Items: { s: shade key, sc: scent, c: cap key, q }.
+  // Cart (2026-12-06): saved in this browser only (localStorage).
+  // Items: { s: shade key, sc: scent, z: size key, ch: 0/1 charms, c: cap key ("" for squeeze tubes and roll-ons), q }.
   const CART_KEY = "ytlipz-cart";
   const cart = {
-    get() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } },
+    // Only items that still make sense (old carts from before sizes existed are dropped, so list positions stay right).
+    get() {
+      let v; try { v = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { v = []; }
+      return v.filter((x) => x && SHADES.some((s) => s.key === x.s) && size(x.z) && (size(x.z).kind !== "wand" || CAPS.some((c) => c.key === x.c)));
+    },
     save(items) { localStorage.setItem(CART_KEY, JSON.stringify(items.filter((x) => x.q > 0))); badge(); },
     add(it) {
-      const items = cart.get(), m = items.find((x) => x.s === it.s && x.sc === it.sc && x.c === it.c);
+      const items = cart.get(), m = items.find((x) => x.s === it.s && x.sc === it.sc && x.c === it.c && x.z === it.z && x.ch === it.ch);
       if (m) m.q = Math.min(50, m.q + it.q); else items.push(it);
       cart.save(items);
     },
     count() { return cart.get().reduce((n, x) => n + x.q, 0); },
     clear() { cart.save([]); },
-    // Items with their shade and cap objects (drops anything that no longer exists).
-    lines() { return cart.get().map((x) => ({ ...x, shade: SHADES.find((v) => v.key === x.s), cap: CAPS.find((v) => v.key === x.c) })).filter((x) => x.shade && x.cap); }
+    // Items with their shade, size and cap objects and price (drops anything that no longer exists, e.g. old carts without a size).
+    lines() {
+      return cart.get().map((x) => ({ ...x, shade: SHADES.find((v) => v.key === x.s), size: size(x.z), cap: CAPS.find((v) => v.key === x.c) || null, each: price(x.z, x.ch) }))
+        .filter((x) => x.shade && x.size && (x.size.kind !== "wand" || x.cap));
+    }
   };
-  const lineText = (x) => `${x.q} x ${x.shade.name}, ${x.sc} scent, ${x.cap.name} tube`;
+  const lineText = (x) => `${x.size.name}${x.ch ? " with charms" : ""} · ${x.sc} scent${x.cap ? " · " + x.cap.name + " cap" : ""}`;
   function badge() {
     const n = cart.count();
     document.querySelectorAll(".cart-count").forEach((b) => { b.textContent = n; b.hidden = !n; });
@@ -151,5 +251,5 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
     const y = $("yr"); if (y) y.textContent = new Date().getFullYear();
     badge();
   });
-  return { SHADES, CAPS, tube, smear, scentText, cart, lineText, toast, $ };
+  return { SHADES, CAPS, SIZES, size, price, money, FROM, tube, squeeze, rollon, art, smear, scentText, cart, lineText, toast, $ };
 })();
