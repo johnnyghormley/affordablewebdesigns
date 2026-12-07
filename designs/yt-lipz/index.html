@@ -42,7 +42,7 @@
   @media (max-width: 900px) {
     .hero { min-height: 0; align-items: end; }
     .hero.has-photo { display: block; min-height: 0; height: auto; background: #FBEFF2; }
-    .hero .photo, .hero.has-photo .photo { position: relative; height: 420px; object-position: 73% 35%; }
+    .hero .photo, .hero.has-photo .photo { position: relative; display: block; height: auto; aspect-ratio: 1310 / 900; object-position: center; }
     .hero.has-photo .veil { display: none; }
     .hero .art { position: relative; right: auto; height: 300px; width: fit-content; margin: 24px auto 0; }
     .hero:not(.has-photo) { display: flex; flex-direction: column-reverse; }
@@ -81,7 +81,7 @@
 
 <main>
   <section class="hero" id="hero">
-    <img class="photo" id="heroPhoto" src="img/model.jpg?v=2" alt="A woman applying hot pink Y.T.Lipz lip gloss with a rose gold rhinestone wand" onerror="this.remove()" onload="document.getElementById('hero').classList.add('has-photo')">
+    <picture><source media="(max-width: 900px)" srcset="img/model-phone.jpg?v=1"><img class="photo" id="heroPhoto" src="img/model.jpg?v=2" alt="A woman applying hot pink Y.T.Lipz lip gloss with a rose gold rhinestone wand" onerror="this.remove()" onload="document.getElementById('hero').classList.add('has-photo')"></picture>
     <div class="veil" aria-hidden="true"></div>
     <div class="art" id="heroArt" aria-hidden="true"></div>
     <div class="page" style="width:100%">
