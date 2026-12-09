@@ -16,8 +16,7 @@ const SIZES = {
   "roll": { name: "Roll-on", wand: false, p: [899, 1199] },
 };
 const SHIPPING = [                   // what customers can pick at checkout; empty = Stripe asks for nothing
-  // { label: "Local pickup", cents: 0 },
-  // { label: "Shipping (USPS)", cents: 500, address: true },
+  { label: "Shipping", cents: 1300, address: true },   // flat $13.00 per order (Johnny, 2026-12-09)
 ];
 // ---------------------------------------------------------------------------------------------------------
 

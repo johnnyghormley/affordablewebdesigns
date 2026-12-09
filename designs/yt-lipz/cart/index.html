@@ -63,6 +63,7 @@
   let cfg = { ready: false };          // from the checkout function: is card checkout turned on yet?
   // Prices shown here come from yt.js; the checkout function charges from its own copy of the same table.
   const priced = () => cfg.ready;
+  const SHIP = 1300;                   // flat shipping per order (keep in step with SHIPPING in api/yt-lipz-checkout.js)
   function render(msg) {
     const lines = cart.lines(), n = lines.reduce((t, x) => t + x.q, 0), sub = lines.reduce((t, x) => t + x.each * x.q, 0);
     if (new URLSearchParams(location.search).get("paid") === "1") {
@@ -84,7 +85,7 @@
         <p style="margin-top:20px"><a href="../shop/">← Keep shopping</a></p></div>
       <aside class="summary">
         <h2>Order summary</h2>
-        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${money(sub)}</dd><dt>Shipping / pickup</dt><dd>At checkout</dd></dl>
+        <dl><dt>Lip glosses</dt><dd>${n}</dd><dt>Subtotal</dt><dd>${money(sub)}</dd><dt>Shipping</dt><dd>${money(SHIP)}</dd><dt><b>Total</b></dt><dd><b>${money(sub + SHIP)}</b></dd></dl>
         <button type="button" class="buy" id="checkoutBtn">Check out</button>
         <p class="pay-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure card checkout by Stripe</p>
         <p class="fine" id="coMsg" ${msg ? "" : "hidden"}>${msg || ""}</p>

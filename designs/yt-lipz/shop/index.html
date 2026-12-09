@@ -17,8 +17,17 @@
   .stage .hero-tube { position: absolute; right: 18%; bottom: 7%; height: 84%; }
   .stage .hero-tube.second { right: 5%; bottom: 7%; height: 66%; transform: rotate(9deg); transform-origin: bottom center; opacity: .96; }
   .stage .tag { position: absolute; left: 16px; top: 16px; background: #fff; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border: 1px solid var(--line); }
+  .stage .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.88); box-shadow: 0 2px 8px rgba(0,0,0,.15); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; color: var(--ink); z-index: 2; }
+  .stage .arrow:hover { background: #fff; }
+  .stage .arrow.prev { left: 12px; } .stage .arrow.next { right: 12px; }
+  .stage .dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+  .stage .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,.25); }
+  .stage .dots span.on { background: var(--ink); }
   .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
-  .thumbs button { aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--soft); cursor: pointer; padding: 6px; display: grid; place-items: center; }
+  .thumbs button { aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--soft); cursor: pointer; padding: 6px; display: grid; place-items: center; overflow: hidden; }
+  .thumbs button.ph { padding: 0; }
+  .thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumbs button[aria-pressed="true"] { border: 2px solid var(--ink); }
   .thumbs svg { height: 100%; width: auto; }
 
@@ -122,7 +131,7 @@
 
       <button type="button" class="buy" id="addBtn">Add to cart</button>
       <button type="button" class="buy alt" id="buyNow">Buy it now</button>
-      <p class="note"><b>Launching mid-February 2027.</b> Add your glosses to the cart and pay at secure card checkout. Questions? Email <a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a>.</p>
+      <p class="note"><b>Launching mid-February 2027.</b> Add your glosses to the cart and pay at secure card checkout. Shipping is a flat $13.00 per order. Questions? Email <a href="mailto:Y.T.Lipzzz@gmail.com">Y.T.Lipzzz@gmail.com</a>.</p>
 
       <details open>
         <summary>What you get</summary>
@@ -181,14 +190,20 @@
   const { SHADES, CAPS, SIZES, size, price, money, art, smear, scentText, cart, toast, $ } = YT;
   const q = new URLSearchParams(location.search);
   const si = SHADES.findIndex((s) => s.key === q.get("shade"));
-  const state = { s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0, z: size(q.get("size")) ? q.get("size") : "5ml", ch: q.get("charms") === "1" ? 1 : 0 };
+  // Slides per shade: 0 = tube drawing, 1-2 = AI-generated model photos wearing that shade (img/models/<shade>-black|white.jpg).
+  const MODELS = [["black", "a Black model"], ["white", "a white model"]];
+  const SLIDES = 1 + MODELS.length;
+  const photo = (s, i, cls) => `<img${cls ? ` class="${cls}"` : ""} src="../img/models/${s.key}-${MODELS[i][0]}.jpg" alt="${cls ? `${s.name} Y.T.Lipz lip gloss on ${MODELS[i][1]}` : ""}" loading="lazy" width="900" height="900">`;
+  const state = { v: 0, s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0, z: size(q.get("size")) ? q.get("size") : "5ml", ch: q.get("charms") === "1" ? 1 : 0 };
   const url = () => history.replaceState(null, "", `?shade=${SHADES[state.s].key}&size=${state.z}${state.ch ? "&charms=1" : ""}`);
   function render() {
     const s = SHADES[state.s], c = CAPS[state.c], c2 = CAPS[(state.c + 2) % CAPS.length], z = size(state.z), wand = z.kind === "wand";
     const o = { charms: !!state.ch };
-    $("stage").innerHTML = `<span class="tag">Launching Feb 2027</span>${smear(s)}` +
-      art(s, z.key, c, o).replace("<svg ", '<svg class="hero-tube" ') +
-      art(s, z.key, c2, { ...o, label: false }).replace("<svg ", '<svg class="hero-tube second" aria-hidden="true" ');
+    const nav = `<button type="button" class="arrow prev" data-v="${(state.v + SLIDES - 1) % SLIDES}" aria-label="Previous photo">‹</button><button type="button" class="arrow next" data-v="${(state.v + 1) % SLIDES}" aria-label="Next photo">›</button><div class="dots" aria-hidden="true">${Array.from({ length: SLIDES }, (_, i) => `<span${i === state.v ? ' class="on"' : ""}></span>`).join("")}</div>`;
+    $("stage").innerHTML = (state.v ? photo(s, state.v - 1, "photo") :
+      `${smear(s)}` + art(s, z.key, c, o).replace("<svg ", '<svg class="hero-tube" ') +
+      art(s, z.key, c2, { ...o, label: false }).replace("<svg ", '<svg class="hero-tube second" aria-hidden="true" ')) +
+      `<span class="tag">Launching Feb 2027</span>` + nav;
     $("title").textContent = "Lip Gloss | " + s.name;
     document.title = "Lip Gloss | " + s.name + " | Y.T.Lipz";
     $("price").textContent = money(price(z.key, state.ch));
@@ -204,7 +219,8 @@
     $("capName").textContent = c.name;
     $("qty").textContent = state.q;
     $("whatYouGet").textContent = `One Y.T.Lipz lip gloss in the shade and scent you pick, in a ${z.name.toLowerCase().replace("roll-on", "roll-on bottle")}${wand ? " with the cap you pick" : ""}${state.ch ? ", with clay charms inside" : ""}.`;
-    $("thumbs").innerHTML = SHADES.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === state.s}" aria-label="${x.name}">${art(x, z.key, c, { ...o, label: false })}</button>`).join("");
+    $("thumbs").innerHTML = `<button type="button" data-v="0" aria-pressed="${state.v === 0}" aria-label="${s.name} tube">${art(s, z.key, c, { ...o, label: false })}</button>` +
+      MODELS.map((m, i) => `<button type="button" class="ph" data-v="${i + 1}" aria-pressed="${state.v === i + 1}" aria-label="${s.name} on ${m[1]}">${photo(s, i)}</button>`).join("");
     $("swatches").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.s));
     $("caps").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === state.c));
     $("grid").innerHTML = SHADES.map((x, i) => i === state.s ? "" : `<a class="card" href="?shade=${x.key}&size=${z.key}" data-s="${i}"><div class="im">${art(x, z.key, CAPS[i % CAPS.length])}</div><h3>Lip Gloss | ${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
@@ -214,6 +230,8 @@
   $("shadeList").innerHTML = SHADES.map((x) => `<li><b>${x.name}</b>: ${x.desc.toLowerCase()}; ${scentText(x).toLowerCase()} scent</li>`).join("");
   $("priceList").innerHTML = SIZES.map((x) => `<li><b>${x.name}</b>: ${money(x.p[0])}, or ${money(x.p[1])} with charms</li>`).join("");
   document.addEventListener("click", (e) => {
+    const vb = e.target.closest("[data-v]");
+    if (vb) { state.v = +vb.dataset.v; render(); return; }
     const sb = e.target.closest("[data-s]"), cb = e.target.closest("[data-c]"), kb = e.target.closest("[data-sc]"), zb = e.target.closest("[data-z]"), hb = e.target.closest("[data-ch]");
     if (kb) { state.sc = +kb.dataset.sc; render(); return; }
     if (zb) { state.z = zb.dataset.z; url(); render(); return; }
