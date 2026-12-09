@@ -14,7 +14,7 @@
     e.preventDefault();
     const v = (n) => (form.elements[n] && form.elements[n].value || "").trim();
     const lines = [
-      "Hi Ayesha, I'm interested in care at Promising Child Learning Daycare.",
+      "Hi Promising Child, I'm interested in care at Promising Child Learning Daycare.",
       v("name") && "Name: " + v("name"),
       v("phone") && "My phone: " + v("phone"),
       v("age") && "Child's age: " + v("age"),
