@@ -1,4 +1,4 @@
-// Promising Child Learning Daycare: free design, shared script (phone menu, footer year, contact form -> text message).
+// Promising Child Learning Daycare: free design, shared script (phone menu, footer year, contact form -> WhatsApp message).
 (() => {
   const btn = document.getElementById("menuBtn"), menu = document.getElementById("menu");
   if (btn && menu) btn.addEventListener("click", () => {
@@ -8,7 +8,7 @@
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
-  // The request form opens a text message to the daycare's own phone. Nothing is sent anywhere else.
+  // The request form opens a WhatsApp message to the daycare's own number. Nothing is sent anywhere else.
   const form = document.getElementById("askForm");
   if (form) form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -22,7 +22,7 @@
       v("start") && "Start date: " + v("start"),
       v("msg") && v("msg")
     ].filter(Boolean).join("\n");
-    const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
-    window.location.href = "sms:+18329185965" + sep + "body=" + encodeURIComponent(lines);
+    // Opens WhatsApp (the app on a phone, WhatsApp Web on a computer) with the message ready to send to the daycare's WhatsApp.
+    window.location.href = "https://wa.me/18329185965?text=" + encodeURIComponent(lines);
   });
 })();
