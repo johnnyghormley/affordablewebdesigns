@@ -54,6 +54,10 @@
   function awdLogVisit(event) {
     try {
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver) return;
+      // Skip search engines and other robots that run page code (Googlebot, Bingbot, page checkers, headless browsers)
+      // so the CRM counts real people only (2026-12-10). "Cubot" is a phone brand, not a robot.
+      var ua = navigator.userAgent || '';
+      if ((/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse|pagespeed|headlesschrome|phantomjs|facebookexternalhit|bingpreview|ahrefs|semrush/i.test(ua) && !/cubot/i.test(ua)) || !ua) return;
       var vid = '';
       try { vid = localStorage.getItem('awd_vid') || ''; if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('awd_vid', vid); } } catch (e) {}
       var q = new URLSearchParams(location.search), us = q.get('utm_source'), um = q.get('utm_medium') || '';
