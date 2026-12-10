@@ -47,14 +47,16 @@
         <div class="card"><div class="ico" style="--c:#DDF6E9;--c2:#169A5E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Where</h3><p style="margin:0">Home daycare in Conroe / The Woodlands, TX 77385. For the children's privacy, the address is shared when you call.</p></div></div>
         <div class="card"><div class="ico" style="--c:#E7ECFF;--c2:#2B4FD8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><h3>Hours</h3><p style="margin:0">Monday to Friday<br><b>6:30 AM to 6:30 PM</b></p><p style="margin:6px 0 0">Pre-K: 7:00 AM (or 6:30 AM) to 1:00 PM</p><p style="margin:6px 0 0;color:var(--muted)">Saturday &amp; Sunday: closed</p></div></div>
       </div>
-      <form class="card" id="askForm">
+      <form class="card" id="askForm" style="position:relative">
         <h2>Ask about an opening</h2>
-        <p class="note" style="margin:0 0 20px">Fill this in and tap send: it opens a text message to Promising Child with your details, ready to go.</p>
+        <p class="note" id="askNote" style="margin:0 0 20px">Fill this in and tap send: it opens a text message to Promising Child with your details, ready to go.</p>
         <div class="row"><div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div><div class="f"><label for="phone">Your phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div></div>
         <div class="row"><div class="f"><label for="age">Child's age</label><select id="age" name="age"><option value="">Choose one</option><option>Infant</option><option>Toddler</option><option>Pre-K</option><option>School age</option></select></div><div class="f"><label for="care">Looking for</label><select id="care" name="care"><option value="">Choose one</option><option>Full-time care</option><option>Part-time care</option><option>Before school care</option><option>After school care</option></select></div></div>
         <div class="f"><label for="start">When would you like to start?</label><input id="start" name="start" placeholder="e.g. January"></div>
         <div class="f"><label for="msg">Anything else?</label><textarea id="msg" name="msg" rows="4"></textarea></div>
-        <button class="btn orange" type="submit" style="width:100%;justify-content:center">Send as a text</button>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn orange" id="askBtn" type="submit" style="width:100%;justify-content:center">Send as a text</button>
+        <p class="note" id="askStatus" role="status" aria-live="polite" style="font-weight:700"></p>
         <p class="note">Prefer to talk? Call <a href="tel:+18329185965">(832) 918-5965</a>.</p>
       </form>
     </div>
@@ -72,6 +74,6 @@
     <p class="copy">© <span id="yr">2026</span> Promising Child Learning Daycare</p>
   </div>
 </footer>
-<script src="../assets/site.js?v=2"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>
