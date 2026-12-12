@@ -220,3 +220,26 @@ a { color: inherit; }
   .at-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .at-set { padding-right: 22px; }
 }
+
+/* Four-page layout (2026-12-12): How it works / Pricing / Samples / Contact are their own pages */
+.links a[aria-current="page"] { opacity: 1; color: var(--yellow); font-weight: 600; }
+h1.h2 { font-size: clamp(26px, 3.6vw, 38px); }
+.btn-dark { background: var(--charcoal); color: #fff; border: 2px solid var(--charcoal); }
+.btn-dark:hover { background: var(--charcoal-2); }
+.cta-band { background: #FEF9C3; }
+.cta-inner { text-align: center; }
+.cta-inner .sub { margin-left: auto; margin-right: auto; }
+.cta-inner .cta-row { justify-content: center; }
+.cta-band-dark .trust.explore { justify-content: center; margin-top: 28px; }
+.trust.explore a { color: #D1D5DB; text-decoration: underline; text-underline-offset: 3px; }
+.trust.explore a:hover { color: var(--yellow); }
+@media (max-width: 900px) {
+  .nav-inner { flex-wrap: wrap; height: auto; min-height: 68px; row-gap: 0; padding-top: 10px; padding-bottom: 0; }
+  .links { display: flex; order: 10; flex-basis: 100%; margin: 8px 0 0; padding: 0; justify-content: space-between; gap: 6px; border-top: 1px solid rgba(255,255,255,.12); }
+  .links a { flex: 1; text-align: center; padding: 11px 4px; font-size: 14px; }
+}
+.trust.explore li::before { content: none; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+body > footer { margin-top: auto; }
+@media (max-width: 900px) { .links a { white-space: nowrap; font-size: 13.5px; } }
