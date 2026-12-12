@@ -65,4 +65,30 @@
       }
     });
   }
+
+  // Franchise inquiry form (About page): only opens a text message to Promising Child with what was typed. Nothing is sent anywhere else.
+  const fran = document.getElementById("franForm");
+  if (fran) {
+    const fs = document.getElementById("franStatus");
+    const g = (n) => (fran.elements[n] && fran.elements[n].value || "").trim();
+    fran.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let bad = 0;
+      ["name", "phone"].forEach((n) => { const el = fran.elements[n]; const miss = !g(n); el.classList.toggle("bad", miss); el.setAttribute("aria-invalid", miss ? "true" : "false"); if (miss) bad++; });
+      const em = fran.elements.email, emBad = !!g("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g("email"));
+      em.classList.toggle("bad", emBad); em.setAttribute("aria-invalid", emBad ? "true" : "false"); if (emBad) bad++;
+      if (bad) { fs.style.color = "#C4541A"; fs.textContent = "Please add your name and phone, and check your email if you entered one."; const first = fran.querySelector(".bad"); if (first) first.focus(); return; }
+      fs.style.color = "#169A5E"; fs.textContent = "Opening a text message to Promising Child...";
+      const lines = [
+        "Hi Promising Child, I'm interested in opening a Promising Child location.",
+        "Name: " + g("name"),
+        "Phone: " + g("phone"),
+        g("email") && "Email: " + g("email"),
+        g("city") && "City / where I'd open: " + g("city"),
+        g("about") && "About me: " + g("about")
+      ].filter(Boolean).join("\n");
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+      window.location.href = "sms:+18329185965" + sep + "body=" + encodeURIComponent(lines);
+    });
+  }
 })();

@@ -17,7 +17,20 @@
   .director figcaption { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px 22px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); text-align: center; white-space: nowrap; }
   .director figcaption b { display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #2B4FD8; }
   .director figcaption span { font-size: 13px; color: #555; }
-  @media (max-width: 960px) { .director { order: -1; max-width: 340px; margin-bottom: 18px; } }
+  .side { display: grid; gap: 38px; justify-self: center; width: 100%; max-width: 460px; align-content: start; }
+  .side .director { max-width: none; }
+  .fran { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 26px 24px 24px; box-shadow: 0 14px 34px -22px rgba(43,79,216,.45); position: relative; margin-top: 8px; }
+  .fran h3 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--plum-d); margin: 0 0 6px; }
+  .fran .fnote { font-size: 15.5px; color: var(--muted); margin: 0 0 18px; }
+  .fran label { display: block; font-weight: 700; font-size: 14.5px; margin: 0 0 5px; }
+  .fran .f { margin-bottom: 14px; }
+  .fran input, .fran textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); }
+  .fran input:focus, .fran textarea:focus { outline: 3px solid rgba(43,79,216,.25); outline-offset: 1px; border-color: var(--plum); background: #fff; }
+  .fran input.bad, .fran textarea.bad { border-color: #C4541A; background: #FFF4EE; }
+  .fran .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fran .small { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 960px) { .side { order: -1; max-width: 460px; } .side .director { max-width: 340px; margin: 0 auto 18px; } }
+  @media (max-width: 480px) { .fran .row2 { grid-template-columns: 1fr; gap: 0; } .fran { padding: 22px 18px; } }
 </style>
 </head>
 <body>
@@ -60,10 +73,23 @@
         <p class="lead">A home daycare is a different kind of care: a small group of no more than 12 children, in a real home, with familiar faces every day. Little ones are known by name, older kids have a familiar place to land before and after school, and parents get long weekday hours that fit a working schedule.</p>
         <div class="ctas"><a class="btn orange" href="tel:+18329185965"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Contact Promising</a><a class="btn ghost" href="../programs/">See our programs</a></div>
       </div>
+      <div class="side">
       <figure class="director">
         <img src="../assets/img/ayesha-rafique-director.jpg" width="800" height="1068" alt="Ayesha Rafique, director of Promising Child Learning Daycare" loading="eager" decoding="async">
         <figcaption><b>Ayesha Rafique</b><span>Owner &amp; director</span></figcaption>
       </figure>
+      <form class="fran" id="franForm" novalidate aria-labelledby="franH">
+        <h3 id="franH">Want to franchise with Promising Child?</h3>
+        <p class="fnote">Interested in opening a Promising Child location? Tell us a little about you and we'll reach out.</p>
+        <div class="f"><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
+        <div class="row2"><div class="f"><label for="fp">Phone</label><input id="fp" name="phone" type="tel" autocomplete="tel" required></div><div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email"></div></div>
+        <div class="f"><label for="fc">City / where you'd open</label><input id="fc" name="city" autocomplete="address-level2"></div>
+        <div class="f"><label for="ft">Tell us about yourself</label><textarea id="ft" name="about" rows="3"></textarea></div>
+        <button class="btn orange" id="franBtn" type="submit" style="width:100%;justify-content:center">Ask about franchising</button>
+        <p class="small" id="franStatus" role="status" aria-live="polite" style="font-weight:700"></p>
+        <p class="small">Tapping the button opens a text message to Promising Child with what you typed, ready to send.</p>
+      </form>
+      </div>
     </div>
   </section>
 
@@ -126,6 +152,6 @@
     <p class="copy">© <span id="yr">2026</span> Promising Child Learning Daycare</p>
   </div>
 </footer>
-<script src="../assets/site.js?v=4"></script>
+<script src="../assets/site.js?v=5"></script>
 </body>
 </html>
