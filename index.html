@@ -58,13 +58,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<script>
-// Old links like awd-houston.site/#pricing now open the matching page (keeps ad tags in the query).
-(function () {
-  var m = { '#how': 'how-it-works/', '#pricing': 'pricing/', '#samples': 'samples/', '#contact': 'contact/' }[location.hash];
-  if (m) location.replace(m + location.search);
-})();
-</script>
 <link rel="stylesheet" href="styles.css?v=10">
 <script src="tracking.js?v=5" defer></script>
 </head>
@@ -72,15 +65,15 @@
 
 <header class="nav">
   <div class="container nav-inner">
-    <a href="./" class="brand" aria-label="Affordable Web Designs home">
+    <a href="#top" class="brand" aria-label="Affordable Web Designs home">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="12" fill="#FACC15"/><path d="M16 49 L32 15 L48 49" fill="none" stroke="#1F2937" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 37 H41" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/></svg>
       <span class="brand-text">Affordable Web Designs</span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="how-it-works/">How it works</a>
-      <a href="pricing/">Pricing</a>
-      <a href="samples/">Samples</a>
-      <a href="contact/">Contact</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#samples">Samples</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a href="tel:+18325080059" class="btn btn-yellow btn-sm">Call 832-508-0059</a>
     <a href="https://www.facebook.com/1293384220531957" class="social" target="_blank" rel="noopener" aria-label="Affordable Web Designs on Facebook" title="Follow us on Facebook">
@@ -122,7 +115,7 @@
         <h1>A real website for your business. <span class="hl">Designed free.</span> You only pay if you love it.</h1>
         <p class="lead">Any kind of local business: shops, salons, restaurants, contractors, cleaners and more. Why spend $1,000 to $3,000 on a website? We build your design first, at no cost, and we'll set up your Google Business Profile and design your business cards for free too. If you like the site, it's $199 to go live (no setup fee) and $29 a month after that, with a real local person to call when you need help.</p>
         <div class="cta-row">
-          <a href="contact/" class="btn btn-yellow js-keep">Get my free design</a>
+          <a href="#contact" class="btn btn-yellow">Get my free design</a>
           <a href="tel:+18325080059" class="btn btn-ghost">Call or text Johnny</a>
         </div>
         <ul class="trust">
@@ -158,6 +151,127 @@
     </div>
   </section>
 
+  <section id="how" class="section">
+    <div class="container">
+      <p class="eyebrow dark">How it works</p>
+      <h2>Three steps. Zero risk.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>We talk</h3>
+          <p>A quick call about your business: your services, your area, what makes you different.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>You get a free design + extras</h3>
+          <p>We build your homepage, set up your Google Business Profile and design your business cards. No cost, no obligation, no credit card.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Love it? Go live.</h3>
+          <p>Say the word and your site is online, with hosting and support handled for you. Don't love it? You owe nothing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section section-dark">
+    <div class="container">
+      <p class="eyebrow">Pricing</p>
+      <h2>Simple prices. No surprises.</h2>
+      <p class="sub">Most web designers charge $1,000 to $3,000 or more for a small business site. We keep it affordable.</p>
+      <div class="plans">
+        <div class="plan">
+          <p class="plan-tag">Don't have a website yet?</p>
+          <h3>New Website</h3>
+          <div class="price"><span class="amt">$199</span><span class="per">no setup fee</span></div>
+          <div class="monthly">then <b>$29/month</b></div>
+          <ul>
+            <li>Free design first. Pay only if you love it</li>
+            <li>Free Google Business Profile setup</li>
+            <li>Free business card design (print-ready file)</li>
+            <li>We set up your web address (domain), registered in your name</li>
+            <li>Hosting, security and updates</li>
+            <li>Mobile-friendly, with a tap-to-call button</li>
+            <li>Changes by phone or text</li>
+            <li>Direct line to Johnny for help</li>
+          </ul>
+          <a href="#contact" class="btn btn-yellow btn-block">Get my free design</a>
+        </div>
+        <div class="plan plan-featured">
+          <p class="plan-tag">Already have a website?</p>
+          <h3>Website Upgrade</h3>
+          <div class="price"><span class="amt">$199</span><span class="per">one time</span></div>
+          <div class="monthly">then <b>$29/month</b></div>
+          <ul>
+            <li>Free redesign first. Compare side by side</li>
+            <li>Free Google Business Profile setup</li>
+            <li>Free business card design (print-ready file)</li>
+            <li>Keep your same web address</li>
+            <li>Hosting, security and updates</li>
+            <li>Mobile-friendly, with a tap-to-call button</li>
+            <li>Changes by phone or text</li>
+            <li>Direct line to Johnny for help</li>
+          </ul>
+          <a href="#contact" class="btn btn-yellow btn-block">Get my free redesign</a>
+        </div>
+        <div class="plan">
+          <p class="plan-tag">Want to run it yourself?</p>
+          <h3>Website Only</h3>
+          <div class="price"><span class="amt">$199</span><span class="per">one time</span></div>
+          <div class="monthly"><b>No monthly fee</b></div>
+          <ul>
+            <li>Free design first. Pay only if you love it</li>
+            <li>Free Google Business Profile setup</li>
+            <li>Free business card design (print-ready file)</li>
+            <li>Mobile-friendly, with a tap-to-call button</li>
+            <li>We hand the finished site over to you</li>
+            <li>You take care of hosting, your web address and future changes</li>
+          </ul>
+          <a href="#contact" class="btn btn-yellow btn-block">Get my free design</a>
+        </div>
+      </div>
+      <p class="fine">No long-term contracts. Client app for managing your site coming soon.</p>
+    </div>
+  </section>
+
+  <section id="samples" class="section">
+    <div class="container">
+      <p class="eyebrow dark">Sample designs</p>
+      <h2>Built for how your customers search</h2>
+      <p class="sub dark">Clean, fast, and made to bring in customers, whatever your business. These are sample designs for example businesses.</p>
+      <div class="samples">
+        <div class="sample">
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="mock mock-plumb">
+            <div class="m-head">Your Plumbing Co. <span>Call now</span></div>
+            <div class="m-hero"><b>Leaks, clogs &amp; water heaters</b><small>Same-day service in Pasadena</small></div>
+            <div class="m-cards"><span>Drains</span><span>Repipes</span><span>Water heaters</span></div>
+          </div>
+          <p class="cap">Plumbing</p>
+        </div>
+        <div class="sample">
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="mock mock-hvac">
+            <div class="m-head">Your Hair Studio <span>Book now</span></div>
+            <div class="m-hero"><b>Cuts, color &amp; styling</b><small>Walk-ins welcome · La Porte</small></div>
+            <div class="m-cards"><span>Haircuts</span><span>Color</span><span>Bridal</span></div>
+          </div>
+          <p class="cap">Salon</p>
+        </div>
+        <div class="sample">
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="mock mock-insul">
+            <div class="m-head">Your Taqueria <span>Order online</span></div>
+            <div class="m-hero"><b>Tacos made fresh daily</b><small>Dine in or take out · Seabrook</small></div>
+            <div class="m-cards"><span>Menu</span><span>Catering</span><span>Hours</span></div>
+          </div>
+          <p class="cap">Restaurant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-soft">
     <div class="container why">
       <div>
@@ -176,20 +290,38 @@
     </div>
   </section>
 
-  <section class="section section-dark cta-band-dark">
-    <div class="container cta-inner">
-      <p class="eyebrow">Get started</p>
-      <h2>Get your free design</h2>
-      <p class="sub">Call, text, or send your info and we'll get started on your design.</p>
-      <div class="cta-row">
-        <a href="contact/" class="btn btn-yellow js-keep">Get my free design</a>
-        <a href="tel:+18325080059" class="btn btn-ghost">Call or text Johnny</a>
+  <section id="contact" class="section section-dark">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Get started</p>
+        <h2>Get your free design</h2>
+        <p class="sub">Call, text, or send your info and we'll get started on your design.</p>
+        <div class="contact-lines">
+          <a href="tel:+18325080059" class="cline"><span>Call or text</span><b>832-508-0059</b></a>
+          <a href="mailto:affordablewebdesignsawd@gmail.com" class="cline"><span>Email</span><b>affordablewebdesignsawd@gmail.com</b></a>
+        </div>
       </div>
-      <ul class="trust explore">
-        <li><a href="how-it-works/">How it works</a></li>
-        <li><a href="pricing/">Pricing</a></li>
-        <li><a href="samples/">Sample designs</a></li>
-      </ul>
+      <form class="form" id="quote-form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Business name<input name="business" required autocomplete="organization"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Type of business<input name="trade" maxlength="60" placeholder="e.g. salon, restaurant, plumbing"></label>
+        <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+        <label>Current website (if any)<input name="website" placeholder="none"></label>
+        <label>How did you hear about us?
+          <select name="source" id="source">
+            <option value="">Choose one (optional)</option>
+            <option>Google search</option><option>Google ad</option><option>Google Maps</option><option>Facebook</option>
+            <option>Facebook/Instagram ad</option><option>LinkedIn</option>
+            <option>Nextdoor</option><option>Friend or referral</option><option>Johnny called, texted or emailed me</option>
+            <option>Met Johnny in person</option><option>Other</option>
+          </select>
+        </label>
+        <label>Anything we should know? (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company_url" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="btn btn-yellow btn-block">Send my request</button>
+        <p class="form-note" id="form-note">We'll call you back to talk about your free design.<br><b>Estimated callback: 1 business day.</b></p>
+      </form>
     </div>
   </section>
 
@@ -205,15 +337,60 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // Carry ad tags (utm_*, gclid, src) to the Contact page so the form knows which ad sent the visitor.
+  // Requests go straight into the AWD CRM ("Inquired" tab). The public key below can only ADD an
+  // inquiry; database rules block it from reading or changing anything. If saving fails, fall back to email.
+  var CRM_URL = 'https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/inquiries';
+  var CRM_KEY = 'sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo';
+  // Links can preselect "How did you hear about us?": ?src=google|googlead|maps|facebook|fbad|linkedin|nextdoor|referral|call|person
+  // Ad links fill it in automatically from their UTM tags (utm_medium=paid or cpc), and the campaign/ad names
+  // are added to the request's notes so the CRM shows which ad brought it in.
+  var adNote = '';
   (function () {
-    var q = location.search;
-    if (!q) return;
-    document.querySelectorAll('a.js-keep').forEach(function (a) {
-      var parts = a.getAttribute('href').split('#');
-      a.setAttribute('href', parts[0] + q + (parts[1] ? '#' + parts[1] : ''));
-    });
+    var m = { google: 'Google search', googlead: 'Google ad', maps: 'Google Maps', facebook: 'Facebook', fbad: 'Facebook/Instagram ad',
+              linkedin: 'LinkedIn', nextdoor: 'Nextdoor', referral: 'Friend or referral', call: 'Johnny called, texted or emailed me',
+              person: 'Met Johnny in person' };
+    var q = new URLSearchParams(location.search), get = function (k) { return (q.get(k) || '').toLowerCase(); };
+    var src = get('src'), us = get('utm_source'), um = get('utm_medium');
+    var paid = /^(paid|cpc|ppc|paid_social|paidsocial|ad|ads)$/.test(um);
+    if (!src && (q.get('gclid') || (paid && us === 'google'))) src = 'googlead';
+    if (!src && paid && /^(facebook|fb|instagram|ig|meta)$/.test(us)) src = 'fbad';
+    // City pages (pasadena/, deer-park/ ...) link here with ?src=city-<town>: note the town in the request.
+    var cityNote = /^city-[a-z-]+$/.test(src) ? '[City page: ' + src.slice(5) + ']' : '';
+    if (m[src]) document.getElementById('source').value = m[src];
+    var parts = [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean);
+    if (parts.length) adNote = '[Ad: ' + (us || 'unknown') + ' / ' + parts.join(' / ') + ']';
+    if (cityNote) adNote = (adNote ? adNote + ' ' : '') + cityNote;
   })();
+  document.getElementById('quote-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this, f = new FormData(form), btn = form.querySelector('button'), note = document.getElementById('form-note');
+    if (f.get('company_url')) return; // bot filled the hidden field
+    var v = function (k) { return (f.get(k) || '').toString().trim(); };
+    var row = { name: v('name'), business: v('business'), phone: v('phone'), trade: v('trade'),
+                email: v('email') || null, website: v('website') || null, message: v('message') || null,
+                source: v('source') || null };
+    if (adNote) row.message = ((row.message ? row.message + '\n\n' : '') + adNote).slice(0, 2000);
+    var emailFallback = function () {
+      var body = 'Name: ' + row.name + '\nBusiness: ' + row.business + '\nPhone: ' + row.phone + '\nType of business: ' + row.trade +
+                 '\nEmail: ' + (row.email || '') + '\nCurrent website: ' + (row.website || 'none') + '\nHeard about us: ' + (row.source || '') + '\n\n' + (row.message || '');
+      window.location.href = 'mailto:affordablewebdesignsawd@gmail.com?subject=' +
+        encodeURIComponent('Free design request: ' + row.business) + '&body=' + encodeURIComponent(body);
+    };
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(CRM_URL, { method: 'POST', headers: { 'apikey': CRM_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(row) })
+      .then(function (r) {
+        if (!r.ok) throw new Error('save failed');
+        if (window.awdTrackLead) window.awdTrackLead();
+        form.innerHTML = '<div class="form-done"><h3>Thanks, ' + row.name.split(' ')[0].replace(/[<>&"]/g, '') + '!</h3>' +
+          '<p>We got your request and will call you within 1 business day to talk about your free design.</p>' +
+          '<p>Need us sooner? Call or text <a href="tel:+18325080059">832-508-0059</a>.</p></div>';
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send my request';
+        note.textContent = "Couldn't send it online, so we opened your email app instead.";
+        emailFallback();
+      });
+  });
 </script>
 <script>
 (() => { const t = document.querySelector(".at-track"); if (!t) return;
