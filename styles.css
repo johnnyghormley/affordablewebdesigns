@@ -243,3 +243,23 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 body > footer { margin-top: auto; }
 @media (max-width: 900px) { .links a { white-space: nowrap; font-size: 13.5px; } }
+
+/* Samples page: real paying clients (2026-12-12) */
+.clients-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-items: start; }
+.client { background: #fff; color: var(--charcoal); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.client-shot { display: block; text-decoration: none; color: inherit; }
+.client-shot .browser { align-items: center; }
+.client-shot .url { margin-left: 10px; font-size: 13px; color: #6B7280; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
+.client-shot img { display: block; width: 100%; height: auto; transition: opacity .2s; }
+.client-shot:hover img, .client-shot:focus-visible img { opacity: .92; }
+.client-body { padding: 22px 24px 26px; }
+.client-body h3 { margin: 0 0 4px; font-size: 22px; }
+.client-link { display: inline-block; font-weight: 600; color: #92400E; text-underline-offset: 3px; margin-bottom: 18px; }
+.client-link:hover { color: var(--charcoal); }
+.client-review { margin: 0; background: #FEF9C3; border-left: 4px solid var(--yellow); border-radius: 10px; padding: 16px 18px; }
+.cr-top { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 8px; }
+.cr-stars { color: var(--yellow-2); letter-spacing: 1px; font-size: 16px; }
+.cr-top a { color: #4B5563; text-underline-offset: 2px; }
+.client-review blockquote { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; color: #374151; }
+.client-review figcaption { font-weight: 700; font-size: 14px; }
+@media (max-width: 900px) { .clients-grid { grid-template-columns: 1fr; } }
