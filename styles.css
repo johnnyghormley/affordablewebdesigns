@@ -187,3 +187,36 @@ a { color: inherit; }
 .footer-cities a { color: #9CA3AF; text-decoration: none; }
 .footer-cities a:hover { color: var(--yellow); }
 @media (max-width: 900px) { .mini-plans, .city-cards { grid-template-columns: 1fr; } }
+
+/* Google review ticker (top of Home, 2026-12-12): moves left to right, pauses on hover/focus, still for reduced motion */
+.aticker { display: flex; align-items: stretch; background: linear-gradient(90deg, #FFFBEA 0%, #FEF3C7 50%, #FFFBEA 100%); border-bottom: 1px solid #F5E3A1; font-size: 15px; line-height: 1.4; color: var(--charcoal); min-height: 46px; }
+.at-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; background: var(--charcoal); color: #fff; font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; position: relative; z-index: 2; }
+.at-badge:hover, .at-badge:focus-visible { background: var(--charcoal-2); }
+.at-badge:focus-visible, .at-view:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.at-g { color: var(--yellow); font-size: 16px; }
+.at-dot { opacity: .7; }
+.at-view { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+.at-track { display: flex; width: max-content; animation: at-move var(--at-dur, 60s) linear infinite; will-change: transform; }
+.at-set { display: flex; list-style: none; margin: 0; padding: 0; }
+.at-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 11px 0 11px 22px; }
+.at-stars { color: var(--yellow-2); letter-spacing: 1px; font-size: 15px; }
+.at-item q { font-style: italic; color: #374151; }
+.at-name { font-weight: 700; color: var(--charcoal); }
+.at-sep { width: 12px; height: 12px; color: var(--yellow-2); margin-left: 16px; flex: none; }
+.aticker:hover .at-track, .aticker:focus-within .at-track { animation-play-state: paused; }
+@keyframes at-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 640px) {
+  .aticker { font-size: 14px; min-height: 42px; }
+  .at-badge { padding: 0 10px; font-size: 12.5px; gap: 3px; }
+  .at-badge .at-g { display: none; }
+  .at-view { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); }
+  .at-item { padding: 10px 0 10px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-track { animation: none; transform: none; }
+  .at-copy { display: none; }
+  .at-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .at-set { padding-right: 22px; }
+}
