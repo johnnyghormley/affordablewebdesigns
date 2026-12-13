@@ -193,7 +193,7 @@
   // Slides per shade: 0 = tube drawing, 1-2 = AI-generated model photos wearing that shade (img/models/<shade>-black|white.jpg).
   const MODELS = [["black", "a Black model"], ["white", "a white model"]];
   const SLIDES = 1 + MODELS.length;
-  const photo = (s, i, cls) => `<img${cls ? ` class="${cls}"` : ""} src="../img/models/${s.key}-${MODELS[i][0]}.jpg?v=3" alt="${cls ? `${s.name} Y.T.Lipz lip gloss on ${MODELS[i][1]}` : ""}" loading="lazy" width="900" height="900">`;
+  const photo = (s, i, cls) => `<img${cls ? ` class="${cls}"` : ""} src="../img/models/${s.key}-${MODELS[i][0]}.jpg?v=4" alt="${cls ? `${s.name} Y.T.Lipz lip gloss on ${MODELS[i][1]}` : ""}" loading="lazy" width="900" height="900">`;
   const state = { v: 0, s: si >= 0 ? si : 3, c: 1, q: 1, sc: 0, z: size(q.get("size")) ? q.get("size") : "5ml", ch: q.get("charms") === "1" ? 1 : 0 };
   const url = () => history.replaceState(null, "", `?shade=${SHADES[state.s].key}&size=${state.z}${state.ch ? "&charms=1" : ""}`);
   function render() {
