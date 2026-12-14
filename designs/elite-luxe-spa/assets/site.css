@@ -78,3 +78,71 @@ footer a{display:block;color:var(--ink);padding:3px 0;font-size:15px}
 }
 @media (max-width:480px){.btn.sm{letter-spacing:.08em;font-size:11.5px}.fgrid{grid-template-columns:1fr}.lg-txt{font-size:20px}.btn.sm{padding:9px 13px}.svc-h{flex-direction:column;gap:2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- treatment illustrations (added 2026-12-14) ---- */
+.demo{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid rgba(212,176,106,.22);background:#110c1b}
+.demo svg{display:block;width:100%;height:auto}
+.demo figcaption{padding:10px 12px 12px;font-size:.86rem;line-height:1.45;color:var(--ink);opacity:.9}
+.demo .tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:99px;border:1px solid rgba(212,176,106,.5);color:var(--gold);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;vertical-align:1px}
+.demos{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.demos li{margin:0}
+.demo-note{margin-top:14px;font-size:.85rem;opacity:.7}
+.il *{transform-box:fill-box}
+.il .syr-botox,.il .syr-lip{opacity:0}
+.il .syr-botox{animation:il-botox 8s ease-in-out infinite}
+.il .dot{opacity:0;transform-origin:center;animation:il-dot 8s ease-in-out infinite}
+.il .d2{animation-delay:1.6s}.il .d3{animation-delay:3.2s}
+.il .wr{animation:il-wr 8s ease-in-out infinite}
+.il .syr-lip{animation:il-lipsyr 7s ease-in-out infinite}
+.il .lips{transform-origin:center;animation:il-lips 7s ease-in-out infinite}
+.il .lipb{fill:#d9a692;animation:il-blush 7s ease-in-out infinite}
+.il .pen{animation:il-pen 7s ease-in-out infinite}
+.il .wand{animation:il-wand 6s ease-in-out infinite}
+.il .bub{opacity:0;animation:il-bub 3s ease-in infinite}.il .b2{animation-delay:.7s}.il .b3{animation-delay:1.4s}.il .b4{animation-delay:2.1s}
+.il .spk{opacity:0;transform-origin:center;animation:il-spk 4s ease-in-out infinite}.il .s2{animation-delay:1.3s}.il .s3{animation-delay:2.6s}
+.il .ring{opacity:0;transform-origin:center;animation:il-ring 3s ease-out infinite}.il .r2{animation-delay:1s}.il .r3{animation-delay:2s}
+.il .spat{animation:il-spat 6s ease-in-out infinite}
+.il .glow{stroke-dasharray:22 78;stroke-dashoffset:100;animation:il-glow 4s linear infinite}.il .g2{animation-delay:.6s}
+.il .dev{animation:il-dev 5s ease-in-out infinite}
+.il .pulse{transform-origin:center;animation:il-pulse 1.6s ease-out infinite}
+.il .suck{transform-origin:center;animation:il-suck 3.4s ease-in-out infinite}
+.il .lift{transform-origin:center;animation:il-lift 3.4s ease-in-out infinite}
+.il .inw{animation:il-inw 3.4s ease-in-out infinite}
+.il .hand{animation:il-hand 5s ease-in-out infinite}
+.il .chev{opacity:0;animation:il-chev 3s ease-in-out infinite}.il .c2{animation-delay:1s}.il .c3{animation-delay:2s}
+.il .node{transform-origin:center;animation:il-node 3s ease-in-out infinite}
+.il .strip{transform-origin:100% 0;animation:il-strip 6s ease-in-out infinite}
+.il .sheen{animation:il-sheen 3.6s ease-in-out infinite}
+.il .lsh{stroke-dasharray:1;stroke-dashoffset:1;animation:il-lash 7s ease-in-out infinite}
+.il .tw{animation:il-tw 7s ease-in-out infinite}
+.il .bub1{opacity:0;animation:il-b1 6s ease-in-out infinite}.il .bub2{opacity:0;animation:il-b2 6s ease-in-out infinite}
+.il .tick{stroke-dasharray:1;stroke-dashoffset:1;animation:il-tick 6s ease-in-out infinite}
+@keyframes il-botox{0%,6%{transform:translate(236px,14px);opacity:0}12%{transform:translate(236px,14px);opacity:1}24%,30%{transform:translate(140px,66px);opacity:1}40%,46%{transform:translate(160px,62px);opacity:1}56%,62%{transform:translate(180px,66px);opacity:1}78%{transform:translate(236px,14px);opacity:1}86%,100%{transform:translate(236px,14px);opacity:0}}
+@keyframes il-dot{0%,22%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1.7)}36%{opacity:.75;transform:scale(1)}78%{opacity:.75}90%,100%{opacity:0}}
+@keyframes il-wr{0%,56%{opacity:1}78%,94%{opacity:0}100%{opacity:1}}
+@keyframes il-lipsyr{0%,6%{transform:translate(252px,30px);opacity:0}12%{transform:translate(252px,30px);opacity:1}26%,34%{transform:translate(188px,118px);opacity:1}50%{transform:translate(252px,30px);opacity:1}58%,100%{transform:translate(252px,30px);opacity:0}}
+@keyframes il-lips{0%,32%{transform:scale(1)}50%,82%{transform:scale(1.13)}96%,100%{transform:scale(1)}}
+@keyframes il-blush{0%,8%{fill:#d9a692}60%,90%{fill:#c04b6a}100%{fill:#d9a692}}
+@keyframes il-pen{0%{transform:translate(118px,128px);opacity:0}6%{transform:translate(118px,128px);opacity:1}18%{transform:translate(140px,116px)}30%{transform:translate(160px,121px)}42%{transform:translate(180px,116px)}52%{transform:translate(204px,128px)}64%{transform:translate(188px,142px)}76%{transform:translate(160px,147px)}88%{transform:translate(130px,142px)}94%{transform:translate(118px,128px);opacity:1}100%{transform:translate(118px,128px);opacity:0}}
+@keyframes il-wand{0%,100%{transform:translate(172px,108px)}14%{transform:translate(185px,101px)}28%{transform:translate(198px,108px)}42%{transform:translate(199px,121px)}57%{transform:translate(188px,129px)}71%{transform:translate(175px,126px)}85%{transform:translate(169px,116px)}}
+@keyframes il-bub{0%{opacity:0;transform:translateY(0)}20%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes il-spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(40deg)}70%{opacity:0;transform:scale(.6) rotate(80deg)}}
+@keyframes il-ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes il-spat{0%,100%{transform:translate(180px,110px)}50%{transform:translate(172px,102px)}}
+@keyframes il-glow{0%{stroke-dashoffset:100;opacity:.15}30%{opacity:1}100%{stroke-dashoffset:0;opacity:.2}}
+@keyframes il-dev{0%,100%{transform:translate(190px,108px)}35%{transform:translate(201px,130px)}65%{transform:translate(210px,160px)}}
+@keyframes il-pulse{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes il-suck{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+@keyframes il-lift{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:.9}}
+@keyframes il-inw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes il-hand{0%{transform:translate(70px,128px) rotate(-12deg);opacity:0}10%{opacity:1}80%{transform:translate(230px,92px) rotate(-12deg);opacity:1}100%{transform:translate(236px,90px) rotate(-12deg);opacity:0}}
+@keyframes il-chev{0%{opacity:0;transform:translateX(0)}30%{opacity:1}100%{opacity:0;transform:translateX(150px)}}
+@keyframes il-node{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.6);opacity:1}}
+@keyframes il-strip{0%,10%{opacity:0;transform:translateY(-10px)}22%,50%{opacity:1;transform:none}72%{opacity:1;transform:translate(14px,-58px) rotate(18deg)}82%,100%{opacity:0;transform:translate(14px,-70px) rotate(18deg)}}
+@keyframes il-sheen{0%{transform:translateX(0)}70%,100%{transform:translateX(380px)}}
+@keyframes il-lash{0%{stroke-dashoffset:1}14%,78%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:1}}
+@keyframes il-tw{0%{transform:translate(78px,104px);opacity:0}6%{opacity:1}40%{transform:translate(160px,70px)}75%{transform:translate(244px,104px);opacity:1}88%,100%{transform:translate(250px,104px);opacity:0}}
+@keyframes il-b1{0%,4%{opacity:0;transform:translateY(6px)}12%,34%{opacity:1;transform:none}44%,100%{opacity:0}}
+@keyframes il-b2{0%,38%{opacity:0;transform:translateY(6px)}46%,70%{opacity:1;transform:none}80%,100%{opacity:0}}
+@keyframes il-tick{0%,10%{stroke-dashoffset:1}22%,86%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:reduce){.il *{animation:none!important}.il .dot,.il .bub,.il .ring,.il .chev{opacity:.6}.il .syr-botox,.il .syr-lip,.il .strip,.il .bub1,.il .bub2{opacity:1}.il .lsh,.il .tick{stroke-dashoffset:0}.il .glow{stroke-dashoffset:0}.il .dev{transform:translate(201px,130px)}.il .pen,.il .wand,.il .spat,.il .hand,.il .tw{opacity:0}}
