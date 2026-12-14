@@ -17,7 +17,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function uid() { return "x" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
   function today() { return new Date().toISOString().slice(0, 10); }
-  function fmt(d) { if (!d) return "—"; var x = new Date(d); return isNaN(x) ? d : x.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+  function fmt(d) { if (!d) return "—"; var x = /^\d{4}-\d\d-\d\d$/.test(d) ? ELB.parseYmd(d) : new Date(d); return isNaN(x) ? d : x.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
   function fmtT(d) { var x = new Date(d); return x.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
 
   /* ---------- Store ---------- */
@@ -65,6 +65,7 @@
   }
   function start() {
     S = Store.load();
+    syncBookings();
     $("#login").hidden = true; $("#app").hidden = false;
     $("#whoTxt").textContent = me.name + (can() ? " · can approve" : " · view / request");
     resetIdle(); go(view);
@@ -89,11 +90,12 @@
   /* ---------- Views ---------- */
   function go(v) {
     view = v;
+    syncBookings();
     [].forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-v") === v ? "true" : "false"); });
     var pend = S.approvals.filter(function (a) { return a.status === "pending"; }).length;
     $("#pendCount").textContent = pend;
     var el = $("#view");
-    el.innerHTML = ({ overview: vOverview, approvals: vApprovals, patients: vPatients, activity: vActivity, settings: vSettings })[v]();
+    el.innerHTML = ({ overview: vOverview, calendar: vCalendar, approvals: vApprovals, patients: vPatients, activity: vActivity, settings: vSettings })[v]();
     wire(el);
   }
 
@@ -104,7 +106,8 @@
     h += '<div class="stats"><div class="stat"><b>' + pend.length + "</b><span>Waiting for approval</span></div>" +
       '<div class="stat"><b>' + ok + "</b><span>Approved</span></div>" +
       '<div class="stat"><b>' + S.patients.length + "</b><span>Patients &amp; leads</span></div>" +
-      '<div class="stat"><b>' + S.patients.filter(function (p) { return p.gfe === "pending"; }).length + "</b><span>GFE pending</span></div></div>";
+      '<div class="stat"><b>' + S.patients.filter(function (p) { return p.gfe === "pending"; }).length + "</b><span>GFE pending</span></div>" + '<div class="stat"><b>' + upcoming().length + "</b><span>Upcoming appointments</span></div></div>";
+    h += upcomingHtml();
     h += '<div class="two"><div><h2>Needs a decision</h2>';
     h += pend.length ? '<ul class="log">' + pend.slice(0, 6).map(function (a) { return "<li><b>" + esc(a.med) + "</b> for " + esc(pname(a.patientId)) + '<time>Requested ' + fmtT(a.requestedAt) + "</time></li>"; }).join("") + "</ul><p><button class='btn sm' data-go='approvals'>Open approvals</button></p>" : "<p class='empty'>Nothing waiting. 🎉</p>";
     h += "</div><div><h2>Recent activity</h2><ul class='log'>" + S.log.slice(0, 6).map(function (l) { return "<li>" + esc(l.msg) + "<time>" + esc(l.who) + " · " + fmtT(l.t) + "</time></li>"; }).join("") + "</ul></div></div>";
@@ -158,6 +161,8 @@
     var h = "<h1>Settings</h1><div class='two'><div class='card'><h2>Medication list</h2><p class='sm-text'>The treatments staff can request approvals for." + (can() ? "" : " Only a provider can edit this list.") + "</p><ul class='log'>";
     S.meds.forEach(function (m, i) { h += "<li>" + esc(m) + (can() ? " <button class='btn ghost sm' data-delmed='" + i + "'>Remove</button>" : "") + "</li>"; });
     h += "</ul>" + (can() ? "<form id='medForm' class='row'><input class='grow' id='newMed' placeholder='Add a medication or treatment' required><button class='btn sm' type='submit'>Add</button></form>" : "") + "</div>";
+    var Bs = ELB.load();
+    h += "<div class='card'><h2>Online booking</h2><p class='sm-text'>How many appointments can share the same time. Keep at 1 so two people can never book the same day and time." + (can() ? "" : " Only a provider can change this.") + "</p><form id='capForm' class='row'><select id='cap' " + (can() ? "" : "disabled") + ">" + [1, 2, 3].map(function (n) { return "<option" + (Bs.cap === n ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select><button class='btn sm' type='submit'" + (can() ? "" : " disabled") + ">Save</button></form><p class='sm-text'>Hours (from the current site): Mon–Fri 10–7, Sat 9:30–5, Sun 11:30–4.</p><button class='btn ghost sm' id='resetBk'>Reset sample bookings</button></div>";
     h += "<div class='card'><h2>Preview data</h2><p class='sm-text'>This preview keeps its sample data in this browser only.</p><button class='btn ghost sm' id='resetData'>Reset sample data</button></div></div>";
     return h;
   }
@@ -209,10 +214,118 @@
     var r = $("#reqFor"); if (r) r.addEventListener("click", function () { $("#dlg").close(); newApproval(id); });
   }
 
+  /* ---------- Bookings & calendar ---------- */
+  var wkStart = null;
+  function medFor(name) { return /botox/i.test(name) ? "Botox" : /lip filler \(1/i.test(name) ? "Lip filler (HA)" : /liquid bbl/i.test(name) ? "Liquid BBL filler (HA)" : ""; }
+  // Online bookings become CRM leads, and treatments that need provider approval are queued automatically.
+  function syncBookings() {
+    var B = ELB.load(), bc = false, sc = false;
+    B.appts.forEach(function (a) {
+      if (a.patientId || a.sample) return;
+      var p = S.patients.filter(function (x) { return (a.email && x.email && x.email.toLowerCase() === a.email.toLowerCase()) || (a.phone && x.phone === a.phone); })[0];
+      if (!p) { p = { id: uid(), name: a.name, phone: a.phone, email: a.email, status: "Lead", gfe: "none", gfeDate: "", notes: "Booked online: " + a.svcNames.join(", "), created: a.created }; S.patients.unshift(p); }
+      a.patientId = p.id; bc = true; sc = true;
+      S.log.unshift({ t: a.created, who: "Online booking", msg: "New booking: " + a.name + " · " + a.svcNames.join(", ") + " · " + fmt(a.date) + " " + ELB.label(ELB.mm(a.time)) });
+      a.svcNames.forEach(function (n) { var med = medFor(n); if (med && !S.approvals.some(function (x) { return x.patientId === p.id && x.med === med && x.status === "pending"; })) S.approvals.push({ id: uid(), patientId: p.id, med: med, detail: n + " (booked online)", requestedBy: "Online booking", requestedAt: a.created, status: "pending", decidedBy: "", decidedAt: "", expires: "", note: "" }); });
+    });
+    if (bc) ELB.save(B); if (sc) Store.save(S);
+  }
+  function upcoming() {
+    var now = new Date(), B = ELB.load();
+    return B.appts.filter(function (a) { return a.status === "booked" && new Date(a.date + "T" + a.time) >= new Date(now.getTime() - 3600000); }).sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  }
+  function upcomingHtml() {
+    var u = upcoming().slice(0, 6), h = "<h2>Upcoming appointments</h2>";
+    if (!u.length) return h + "<p class='empty'>No upcoming appointments.</p>";
+    h += '<ul class="log">' + u.map(function (a) { return "<li><b>" + esc(a.name) + "</b> · " + esc(a.svcNames.join(", ")) + "<time>" + fmt(a.date) + " · " + ELB.label(ELB.mm(a.time)) + (a.deposit ? " · $" + a.deposit + " deposit" : "") + (a.source === "online" ? " · booked online" : "") + "</time></li>"; }).join("") + "</ul><p><button class='btn sm' data-go='calendar'>Open calendar</button></p>";
+    return h;
+  }
+  var ROW0 = 570, ROWS = 19; // 9:30 AM, 30-minute rows to 7 PM
+  function vCalendar() {
+    var B = ELB.load();
+    if (!wkStart) { var t = new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() - t.getDay()); wkStart = t; }
+    var days = [], i;
+    for (i = 0; i < 7; i++) { var d = new Date(wkStart); d.setDate(d.getDate() + i); days.push(d); }
+    var tz = ELB.ymd(new Date());
+    var title = days[0].toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " – " + days[6].toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    var h = "<h1>Calendar</h1><p class='muted'>Booked and blocked times. Clients can only book open times, so two people can't book the same day and time. Click an open cell to add an appointment or block time off.</p>";
+    h += "<div class='row'><button class='btn ghost sm' data-wk='-1'>‹ Prev</button><button class='btn ghost sm' data-wk='0'>This week</button><button class='btn ghost sm' data-wk='1'>Next ›</button><b class='grow wk-t'>" + title + "</b><span class='legend'><i class='lg ap'></i>Booked <i class='lg bl'></i>Blocked <i class='lg cl'></i>Closed</span></div>";
+    h += "<div class='cal-wrap'><div class='cal' style='grid-template-columns:54px repeat(7,minmax(96px,1fr));grid-template-rows:auto repeat(" + ROWS + ",30px)'>";
+    h += "<div class='ch corner' style='grid-column:1;grid-row:1'></div>";
+    days.forEach(function (d, c) { h += "<div class='ch" + (ELB.ymd(d) === tz ? " today" : "") + "' style='grid-column:" + (c + 2) + ";grid-row:1'>" + d.toLocaleDateString(undefined, { weekday: "short" }) + "<b>" + d.getDate() + "</b></div>"; });
+    for (var r = 0; r < ROWS; r++) {
+      var m = ROW0 + r * 30;
+      h += "<div class='ct' style='grid-column:1;grid-row:" + (r + 2) + "'>" + (m % 60 === 0 ? ELB.label(m) : "") + "</div>";
+      days.forEach(function (d, c) {
+        var ds = ELB.ymd(d), hr = ELB.HOURS[d.getDay()], open = hr && m >= hr[0] && m < hr[1];
+        h += open ? "<button class='cc' data-slot='" + ds + "|" + m + "' style='grid-column:" + (c + 2) + ";grid-row:" + (r + 2) + "' aria-label='Open " + ds + " " + ELB.label(m) + "'></button>" : "<div class='cc closed' style='grid-column:" + (c + 2) + ";grid-row:" + (r + 2) + "'></div>";
+      });
+    }
+    days.forEach(function (d, c) {
+      var ds = ELB.ymd(d);
+      B.appts.forEach(function (a) {
+        if (a.date !== ds || a.status === "cancelled") return;
+        var s0 = ELB.mm(a.time), row = Math.max(0, Math.floor((s0 - ROW0) / 30)) + 2, span = Math.max(2, Math.ceil(a.dur / 30));
+        h += "<button class='ap st-" + esc(a.status) + (a.sample ? " sample" : "") + "' data-appt='" + a.id + "' style='grid-column:" + (c + 2) + ";grid-row:" + row + " / span " + span + "'><b>" + ELB.label(s0) + "</b> " + esc(a.name.replace(" (fictional)", "")) + "<span>" + esc(a.svcNames.join(", ")) + "</span></button>";
+      });
+      B.blocks.forEach(function (b) {
+        if (b.date !== ds) return;
+        var s0 = ELB.mm(b.start), row = Math.max(0, Math.floor((s0 - ROW0) / 30)) + 2, span = Math.max(1, Math.ceil((ELB.mm(b.end) - s0) / 30));
+        h += "<button class='ap blk' data-appt='blk:" + b.id + "' style='grid-column:" + (c + 2) + ";grid-row:" + row + " / span " + span + "'><b>Blocked</b><span>" + esc(b.note || "Time off") + "</span></button>";
+      });
+    });
+    h += "</div></div>";
+    h += "<h2>Waitlist</h2>" + (B.waitlist.length ? "<ul class='log'>" + B.waitlist.map(function (w) { return "<li><b>" + esc(w.name) + "</b> · " + esc(w.phone) + (w.email ? " · " + esc(w.email) : "") + "<time>" + esc((w.svc || []).join(", ")) + (w.when ? " · " + esc(w.when) : "") + " · <button class='btn ghost sm' data-dwl='" + w.id + "'>Remove</button></time></li>"; }).join("") + "</ul>" : "<p class='empty'>Nobody on the waitlist.</p>");
+    return h;
+  }
+  function calNav(k) { if (k === "0") wkStart = null; else { var d = new Date(wkStart); d.setDate(d.getDate() + 7 * +k); wkStart = d; } go("calendar"); }
+
+  function slotDialog(v) {
+    var p = v.split("|"), ds = p[0], m = +p[1], B = ELB.load();
+    var opts = ELB.SERVICES.map(function (s) { return "<option value='" + s.id + "'>" + esc(s.name) + " (" + s.dur + " min)</option>"; }).join("");
+    var endOpts = ""; for (var e = m + 30; e <= 1140; e += 30) endOpts += "<option value='" + e + "'>" + ELB.label(e) + "</option>";
+    dlg("<h3>" + fmt(ds) + " · " + ELB.label(m) + "</h3><label>What would you like to add?<select name='kind'><option value='appt'>Appointment</option><option value='block'>Block time off</option></select></label>" +
+      "<label>Client name<input name='name'></label><label>Phone<input name='phone' type='tel'></label><label>Service<select name='svc'>" + opts + "</select></label>" +
+      "<label>Block until<select name='end'>" + endOpts + "</select></label><label>Note<input name='note' placeholder='e.g. Lunch, training'></label>" +
+      "<p class='sm-text'>For an appointment, fill in name, phone and service. For time off, pick \"Block time off\" and an end time.</p><div class='dlg-actions'><button class='btn ghost sm' type='button' data-close>Cancel</button><button class='btn sm' value='ok'>Save</button></div>", function (fd) {
+      var Bn = ELB.load();
+      if (fd.get("kind") === "block") {
+        var end = +fd.get("end"); if (end <= m) { toast("Pick a later end time."); return false; }
+        Bn.blocks.push({ id: ELB.uid(), date: ds, start: ELB.hhmm(m), end: ELB.hhmm(end), note: (fd.get("note") || "").trim() }); ELB.save(Bn); addLog("Blocked " + fmt(ds) + " " + ELB.label(m) + "–" + ELB.label(end)); toast("Time blocked."); go("calendar"); return;
+      }
+      var nm = (fd.get("name") || "").trim(); if (!nm) { toast("Add the client's name."); return false; }
+      var sv = ELB.byId(fd.get("svc"));
+      var res = ELB.addAppt({ svcIds: [sv.id], svcNames: [sv.name], date: ds, time: ELB.hhmm(m), dur: sv.dur, name: nm, phone: (fd.get("phone") || "").trim(), email: "", visit: "studio", address: "", promo: "", sms: false, deposit: sv.deposit || 0, source: "staff" });
+      if (!res.ok) { toast("That time is not open (" + sv.dur + " min needed)."); return false; }
+      addLog("Added appointment: " + nm + " · " + sv.name + " · " + fmt(ds) + " " + ELB.label(m)); toast("Appointment added."); go("calendar");
+    });
+  }
+  function apptDialog(id) {
+    var B = ELB.load();
+    if (id.indexOf("blk:") === 0) {
+      var bid = id.slice(4), b = B.blocks.filter(function (x) { return x.id === bid; })[0]; if (!b) return;
+      dlg("<h3>Blocked time</h3><p>" + fmt(b.date) + " · " + ELB.label(ELB.mm(b.start)) + " – " + ELB.label(ELB.mm(b.end)) + "<br><span class='sm-text'>" + esc(b.note || "Time off") + "</span></p><div class='dlg-actions'><button class='btn ghost sm' type='button' data-close>Close</button><button class='btn sm' value='rm'>Remove block</button></div>", function (fd, val) {
+        if (val !== "rm") return false; var Bn = ELB.load(); Bn.blocks = Bn.blocks.filter(function (x) { return x.id !== bid; }); ELB.save(Bn); addLog("Removed a time block on " + fmt(b.date)); toast("Block removed."); go("calendar");
+      }); return;
+    }
+    var a = B.appts.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+    dlg("<h3>" + esc(a.name) + "</h3><p><b>" + esc(a.svcNames.join(", ")) + "</b><br>" + fmt(a.date) + " · " + ELB.label(ELB.mm(a.time)) + " – " + ELB.label(ELB.mm(a.time) + a.dur) + "</p>" +
+      "<p class='sm-text'>" + esc(a.phone) + (a.email ? " · " + esc(a.email) : "") + "<br>" + (a.visit === "house" ? "House call: " + esc(a.address) : "In studio") + (a.deposit ? "<br>Deposit: $" + a.deposit : "") + (a.promo ? "<br>Promo: " + esc(a.promo) : "") + (a.source === "online" ? "<br>Booked online " + fmtT(a.created) : "") + "</p><p>Status: " + badge(a.status === "booked" ? "pending" : a.status === "completed" ? "complete" : "denied") + " " + esc(a.status) + "</p>" +
+      "<div class='dlg-actions'><button class='btn ghost sm' type='button' data-close>Close</button>" + (a.patientId ? "<button class='btn ghost sm' value='client'>Open client</button>" : "") + "<button class='btn ghost sm' value='noshow'>No-show</button><button class='btn ghost sm' value='cancelappt'>Cancel appointment</button><button class='btn sm' value='done'>Mark completed</button></div>", function (fd, val) {
+      var Bn = ELB.load(), x = Bn.appts.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+      if (val === "client") { setTimeout(function () { openPatient(a.patientId); }, 50); return; }
+      if (val === "cancelappt") { x.status = "cancelled"; addLog("Cancelled " + x.name + "'s appointment (" + fmt(x.date) + " " + ELB.label(ELB.mm(x.time)) + "); the time is open again"); toast("Cancelled. That time is open again."); }
+      else if (val === "noshow") { x.status = "noshow"; addLog("Marked " + x.name + " as a no-show"); toast("Marked no-show."); }
+      else if (val === "done") { x.status = "completed"; addLog("Completed: " + x.name + " · " + x.svcNames.join(", ")); toast("Marked completed."); }
+      else return false;
+      ELB.save(Bn); go("calendar");
+    });
+  }
+
   /* ---------- Wiring ---------- */
   function wire(el) {
     el.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-go],[data-f],[data-new],[data-dec],[data-open],[data-pat],[data-delmed]"); if (!t) return;
+      var t = e.target.closest("[data-go],[data-f],[data-new],[data-dec],[data-open],[data-pat],[data-delmed],[data-wk],[data-slot],[data-appt],[data-dwl]"); if (!t) return;
       if (t.dataset.go) go(t.dataset.go);
       else if (t.dataset.f) { filter = t.dataset.f; go("approvals"); }
       else if (t.dataset.new === "approval") newApproval();
@@ -220,11 +333,17 @@
       else if (t.dataset.dec) decide(t.dataset.id, t.dataset.dec);
       else if (t.dataset.open) openPatient(t.dataset.open);
       else if (t.dataset.pat) { e.preventDefault(); openPatient(t.dataset.pat); }
+      else if (t.dataset.wk) { calNav(t.dataset.wk); }
+      else if (t.dataset.slot) { slotDialog(t.dataset.slot); }
+      else if (t.dataset.appt) { apptDialog(t.dataset.appt); }
+      else if (t.dataset.dwl) { var Bw = ELB.load(); Bw.waitlist = Bw.waitlist.filter(function (w) { return w.id !== t.dataset.dwl; }); ELB.save(Bw); go("calendar"); }
       else if (t.dataset.delmed !== undefined && can()) { var m = S.meds.splice(+t.dataset.delmed, 1)[0]; addLog("Removed " + m + " from the medication list"); go("settings"); }
     });
     var qi = $("#q"); if (qi) qi.addEventListener("input", function () { q = qi.value; var pos = q.length; var el2 = $("#view"); el2.innerHTML = vPatients(); wire(el2); var n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
     var mf = $("#medForm"); if (mf) mf.addEventListener("submit", function (e) { e.preventDefault(); var v = $("#newMed").value.trim(); if (v && S.meds.indexOf(v) < 0) { S.meds.push(v); addLog("Added " + v + " to the medication list"); } go("settings"); });
     var rs = $("#resetData"); if (rs) rs.addEventListener("click", function () { Store.reset(); S = Store.load(); toast("Sample data reset."); go("overview"); });
+    var cf = $("#capForm"); if (cf) cf.addEventListener("submit", function (e) { e.preventDefault(); if (!can()) return; var Bc = ELB.load(); Bc.cap = +$("#cap").value; ELB.save(Bc); addLog("Set online booking capacity to " + Bc.cap); toast("Saved."); });
+    var rb = $("#resetBk"); if (rb) rb.addEventListener("click", function () { ELB.reset(); addLog("Reset sample bookings"); toast("Sample bookings reset."); go("settings"); });
     var cv = $("#csv"); if (cv) cv.addEventListener("click", function () {
       var rows = [["Name", "Phone", "Email", "Status", "GFE", "Approved treatments"]].concat(S.patients.map(function (p) { return [p.name, p.phone, p.email, p.status, p.gfe, S.approvals.filter(function (a) { return a.patientId === p.id && a.status === "approved"; }).map(function (a) { return a.med; }).join("; ")]; }));
       var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");

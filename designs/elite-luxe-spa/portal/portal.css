@@ -54,3 +54,20 @@ dialog h3{margin-top:0}
  table.stack thead{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
  table.stack tr{border-bottom:1px solid var(--line);padding:8px 0}table.stack td{border:0;padding:5px 14px}
  table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}}
+
+/* calendar */
+.wk-t{font-family:"Cormorant Garamond",serif;font-size:1.25rem}
+.legend{font-size:.78rem;opacity:.75;display:flex;gap:10px;align-items:center}.legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:2px}
+.lg.ap{background:#5b3f99}.lg.bl{background:repeating-linear-gradient(45deg,#6a5530,#6a5530 3px,#3a2f18 3px,#3a2f18 6px)}.lg.cl{background:#1a1424;border:1px solid #2c2338}
+.cal-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0 22px;max-height:640px}
+.cal{display:grid;min-width:780px;background:#0e0916}
+.ch{position:sticky;top:0;z-index:3;background:#171122;border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:8px 4px;text-align:center;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+.ch b{font-size:1.15rem;font-family:"Cormorant Garamond",serif;letter-spacing:0}.ch.today b{color:var(--gold)}.ch.corner{border-left:0}
+.ct{font-size:.68rem;opacity:.55;text-align:right;padding:0 6px;transform:translateY(-7px)}
+.cc{border:0;border-top:1px solid rgba(255,255,255,.05);border-left:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.cc:hover{background:rgba(212,176,106,.12)}.cc.closed{background:#140e1d;cursor:default}
+.ap{z-index:2;margin:1px 2px;border:0;border-radius:8px;background:#5b3f99;color:#fff;text-align:left;padding:4px 7px;font:inherit;font-size:.74rem;line-height:1.25;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;border-left:3px solid #d4b06a}
+.ap span{opacity:.85;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap.sample{background:#3f3170;border-left-color:#9b7be0}.ap.st-completed{background:#2f5a46;border-left-color:#7fd1a5}.ap.st-noshow{background:#6a2f3a;border-left-color:#ff9aa8}
+.ap.blk{background:repeating-linear-gradient(45deg,#6a5530,#6a5530 6px,#3a2f18 6px,#3a2f18 12px);border-left-color:#d4b06a}
+@media (max-width:700px){.cal-wrap{max-height:70vh}}
