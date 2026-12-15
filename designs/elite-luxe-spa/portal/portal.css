@@ -55,6 +55,38 @@ dialog h3{margin-top:0}
  table.stack tr{border-bottom:1px solid var(--line);padding:8px 0}table.stack td{border:0;padding:5px 14px}
  table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}}
 
+/* patient file */
+.crumb{margin:0 0 6px;font-size:14px}.crumb a{color:var(--gold);text-decoration:none}
+.pf-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.pf-head h1{margin:0}.pf-head .muted{margin:4px 0 0}
+.pf-quick{display:flex;gap:8px;flex-wrap:wrap}.pf-quick .btn{text-decoration:none}
+.pf{display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:18px;align-items:start}
+.pf-left,.pf-mid,.pf-right{display:grid;gap:18px;min-width:0}
+.pf .card{padding:20px}
+.sec-h{font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 12px}
+.props{margin:0}.prop{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px}
+.prop:last-child{border-bottom:0}.prop dt{color:var(--muted);flex:0 0 auto}.prop dd{margin:0;text-align:right;word-break:break-word}
+.pf-edit summary{list-style:none}.pf-edit form{margin-top:14px}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pf-grid .wide{grid-column:1/-1}
+.timeline{padding:0!important;overflow:hidden}
+.tl-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:6px 10px 0;flex-wrap:wrap}
+.tl-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink);font:inherit;font-size:13px;padding:9px 12px;cursor:pointer}
+.tl-tabs button span{color:var(--muted);font-size:12px;margin-left:3px}
+.tl-tabs button.on{color:var(--gold);border-color:var(--gold)}
+.tl-month{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:14px 18px 4px}
+.tl-item{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.tl-ico{flex:0 0 30px;height:30px;border-radius:50%;background:#1d142b;display:grid;place-items:center;font-size:15px}
+.tl-body{min-width:0;flex:1}.tl-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tl-top .sm-text{margin-left:auto}
+.tl-note{margin-top:4px;font-size:14.5px;line-height:1.5;word-break:break-word}
+.pf-none{padding:18px;margin:0}.card .pf-none{padding:6px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;display:grid;gap:4px;margin:6px 0 10px;background:#0f0a17;transition:border-color .15s,background .15s}
+.drop b{color:var(--gold);font-weight:500}.drop span{color:var(--muted);font-size:13px}
+.drop:hover,.drop:focus-visible,.drop.over{border-color:var(--gold);background:#1a1226}
+.docs{list-style:none;padding:0;margin:8px 0 0}.docs li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.docs li:last-child{border-bottom:0}.doc-n{display:grid;gap:2px;word-break:break-word}.doc-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:1100px){.pf{grid-template-columns:260px minmax(0,1fr)}.pf-right{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.pf{grid-template-columns:1fr}.pf-right{grid-template-columns:1fr}.pf-grid{grid-template-columns:1fr}}
+
 /* calendar */
 .wk-t{font-family:"Cormorant Garamond",serif;font-size:1.25rem}
 .legend{font-size:.78rem;opacity:.75;display:flex;gap:10px;align-items:center}.legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:2px}

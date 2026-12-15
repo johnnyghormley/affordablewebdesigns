@@ -23,12 +23,61 @@
   /* ---------- Store ---------- */
   var Store = {
     load: function () {
-      try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.patients) return j; } catch (e) {}
+      try {
+        var j = JSON.parse(localStorage.getItem(KEY));
+        if (j && j.patients) {
+          // Older saved copies (before the patient file) have no activity or documents yet.
+          if (!j.acts) { j.acts = sampleActs(j.patients); }
+          if (!j.docs) j.docs = [];
+          return j;
+        }
+      } catch (e) {}
       var s = seed(); this.save(s); return s;
     },
     save: function (s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} },
-    reset: function () { localStorage.removeItem(KEY); }
+    reset: function () { localStorage.removeItem(KEY); Docs.clear(); }
   };
+
+  /* ---------- Document files (kept in this browser's IndexedDB, not localStorage, so files can be large) ---------- */
+  var Docs = {
+    db: function () {
+      return new Promise(function (res, rej) {
+        if (!window.indexedDB) { rej(new Error("no idb")); return; }
+        var r = indexedDB.open("elp-preview-docs", 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore("blobs"); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      });
+    },
+    tx: function (mode, fn) {
+      return this.db().then(function (db) {
+        return new Promise(function (res, rej) {
+          var t = db.transaction("blobs", mode), st = t.objectStore("blobs"), out = fn(st);
+          t.oncomplete = function () { res(out && out.result); };
+          t.onerror = function () { rej(t.error); };
+        });
+      });
+    },
+    put: function (id, blob) { return this.tx("readwrite", function (st) { return st.put(blob, id); }); },
+    get: function (id) { return this.tx("readonly", function (st) { return st.get(id); }); },
+    del: function (id) { return this.tx("readwrite", function (st) { return st.delete(id); }); },
+    clear: function () { return this.tx("readwrite", function (st) { return st.clear(); }).catch(function () {}); }
+  };
+  var DOC_MAX = 15 * 1024 * 1024; // 15 MB per file in the preview
+  var DOC_CATS = ["Consent form", "Intake form", "Good Faith Exam", "Photo", "ID / insurance", "Other"];
+  var CALL_OUTCOMES = ["", "Spoke with patient", "Left voicemail", "No answer", "Wrong number", "Texted"];
+  function fmtSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+  function sampleActs(pats) {
+    var d = new Date(); function ago(n) { var x = new Date(d); x.setDate(x.getDate() - n); return x.toISOString(); }
+    var out = [], by = function (i) { return pats[i] ? pats[i].id : null; };
+    if (by(0)) out.push({ id: uid(), pid: by(0), kind: "Note", outcome: "", note: "Good Faith Exam completed. Cleared for Botox (forehead and glabella).", who: "Provider (demo)", t: ago(18) });
+    if (by(1)) out.push({ id: uid(), pid: by(1), kind: "Call", outcome: "Left voicemail", note: "Reminded her the Good Faith Exam is needed before lip filler.", who: "Front desk (demo)", t: ago(6) });
+    if (by(2)) {
+      out.push({ id: uid(), pid: by(2), kind: "Call", outcome: "Spoke with patient", note: "Asked about Liquid BBL pricing and downtime. Wants a consultation first.", who: "Front desk (demo)", t: ago(2) });
+      out.push({ id: uid(), pid: by(2), kind: "Note", outcome: "", note: "Prefers weekday afternoons. Mentioned a wedding in the spring.", who: "Front desk (demo)", t: ago(2) });
+    }
+    return out;
+  }
   function seed() {
     var d = new Date(); function ago(n) { var x = new Date(d); x.setDate(x.getDate() - n); return x.toISOString(); }
     var p1 = { id: uid(), name: "Sample Patient A (fictional)", phone: "555-0101", email: "sample.a@example.com", status: "Active", gfe: "complete", gfeDate: ago(20).slice(0, 10), notes: "Sample record for the preview.", created: ago(25) };
@@ -44,10 +93,14 @@
       { t: ago(18), who: "Provider (demo)", msg: "Approved Botox for Sample Patient A (fictional)" },
       { t: ago(1), who: "Front desk (demo)", msg: "Requested Lip filler (HA) for Sample Patient B (fictional)" }
     ];
-    return { patients: [p1, p2, p3], approvals: ap, log: lg, meds: DEFAULT_MEDS.slice() };
+    var pats = [p1, p2, p3];
+    var docs = [{ id: "sample-doc-c", pid: p3.id, name: "Sample consent form (fictional).txt", size: 0, type: "text/plain", cat: "Consent form", who: "Front desk (demo)", t: ago(2), sample: true }];
+    var acts = sampleActs(pats);
+    acts.push({ id: uid(), pid: p3.id, kind: "Document", outcome: "Consent form", note: "Sample consent form (fictional).txt", who: "Front desk (demo)", t: ago(2) });
+    return { patients: pats, approvals: ap, log: lg, meds: DEFAULT_MEDS.slice(), acts: acts, docs: docs };
   }
 
-  var S = null, me = null, view = "overview", idleT = null, filter = "pending", q = "";
+  var S = null, me = null, view = "overview", idleT = null, filter = "pending", q = "", curPat = null, tlTab = "all";
 
   function addLog(msg) { S.log.unshift({ t: new Date().toISOString(), who: me.name, msg: msg }); S.log = S.log.slice(0, 300); Store.save(S); }
   function pname(id) { var p = S.patients.filter(function (x) { return x.id === id; })[0]; return p ? p.name : "(removed patient)"; }
@@ -66,6 +119,7 @@
   function start() {
     S = Store.load();
     syncBookings();
+    ensureSampleDocs();
     $("#login").hidden = true; $("#app").hidden = false;
     $("#whoTxt").textContent = me.name + (can() ? " · can approve" : " · view / request");
     resetIdle(); go(view);
@@ -91,12 +145,25 @@
   function go(v) {
     view = v;
     syncBookings();
-    [].forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-v") === v ? "true" : "false"); });
+    var tabKey = v === "patient" ? "patients" : v;
+    [].forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-v") === tabKey ? "true" : "false"); });
     var pend = S.approvals.filter(function (a) { return a.status === "pending"; }).length;
     $("#pendCount").textContent = pend;
     var el = $("#view");
-    el.innerHTML = ({ overview: vOverview, calendar: vCalendar, approvals: vApprovals, patients: vPatients, activity: vActivity, settings: vSettings })[v]();
+    el.innerHTML = ({ overview: vOverview, calendar: vCalendar, approvals: vApprovals, patients: vPatients, patient: vPatientFile, activity: vActivity, settings: vSettings })[v]();
     wire(el);
+  }
+  // The sample consent form has no file yet the first time: create a small text file so Open/Download work.
+  function ensureSampleDocs() {
+    (S.docs || []).forEach(function (d) {
+      if (!d.sample) return;
+      Docs.get(d.id).then(function (b) {
+        if (b) return;
+        var blob = new Blob(["Sample consent form (fictional).\nThis is a preview file, not a real document.\n"], { type: "text/plain" });
+        d.size = blob.size; Store.save(S);
+        return Docs.put(d.id, blob);
+      }).catch(function () {});
+    });
   }
 
   function vOverview() {
@@ -204,14 +271,105 @@
       addLog((val === "approve" ? "Approved " : "Denied ") + a.med + " for " + pname(a.patientId)); toast(val === "approve" ? "Approved." : "Denied."); go(view);
     });
   }
-  function openPatient(id) {
-    var p = S.patients.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-    var aps = S.approvals.filter(function (a) { return a.patientId === id; }).sort(function (a, b) { return b.requestedAt.localeCompare(a.requestedAt); });
-    var h = "<h3>" + esc(p.name) + "</h3><p class='sm-text'>" + esc(p.phone) + " · " + esc(p.email) + " · " + esc(p.status) + "</p><label>Notes<textarea name='notes' rows='3'>" + esc(p.notes) + "</textarea></label><label>Good Faith Exam (GFE)<select name='gfe'>" + ["none", "pending", "complete"].map(function (g) { return "<option value='" + g + "'" + (p.gfe === g ? " selected" : "") + ">" + g + "</option>"; }).join("") + "</select></label><h4>Treatment approvals</h4>";
+  /* ---------- Patient file (full page, modeled on the AWD CRM lead page: no meetings, call-backs or payment links) ---------- */
+  function openPatient(id) { curPat = id; tlTab = "all"; go("patient"); window.scrollTo(0, 0); }
+  function patById(id) { return S.patients.filter(function (x) { return x.id === id; })[0]; }
+  function addAct(pid, kind, outcome, note) { S.acts.unshift({ id: uid(), pid: pid, kind: kind, outcome: outcome || "", note: note || "", who: me.name, t: new Date().toISOString() }); Store.save(S); }
+  var TL_TABS = [["all", "All"], ["Note", "Notes"], ["Call", "Calls"], ["Document", "Documents"]];
+  var TL_ICON = { Note: "📝", Call: "📞", Document: "📎" };
+  function prop(k, v) { return "<div class='prop'><dt>" + k + "</dt><dd>" + (v || "<span class='sm-text'>—</span>") + "</dd></div>"; }
+  function vPatientFile() {
+    var p = patById(curPat);
+    if (!p) return "<p class='empty'>That patient was not found.</p><p><button class='btn sm' data-go='patients'>Back to patients</button></p>";
+    var aps = S.approvals.filter(function (a) { return a.patientId === p.id; }).sort(function (a, b) { return b.requestedAt.localeCompare(a.requestedAt); });
+    var acts = S.acts.filter(function (a) { return a.pid === p.id; });
+    var docs = S.docs.filter(function (d) { return d.pid === p.id; }).sort(function (a, b) { return b.t.localeCompare(a.t); });
+    var tel = (p.phone || "").replace(/[^\d+]/g, "");
+    var h = "<p class='crumb'><a href='#' data-go='patients'>‹ All patients</a></p>";
+    h += "<div class='pf-head'><div><h1>" + esc(p.name) + "</h1><p class='muted'>" + esc(p.status) + " · GFE " + badge(p.gfe) + "</p></div><div class='pf-quick'>" +
+      (tel ? "<a class='btn sm' href='tel:" + esc(tel) + "'>📞 Call</a><a class='btn ghost sm' href='sms:" + esc(tel) + "'>💬 Text</a>" : "") +
+      (p.email ? "<a class='btn ghost sm' href='mailto:" + esc(p.email) + "'>✉️ Email</a>" : "") + "</div></div>";
+    h += "<div class='pf'>";
+
+    // Left: about + edit
+    h += "<aside class='pf-left'><section class='card'><h3 class='sec-h'>About this patient</h3><dl class='props'>" +
+      prop("Phone", esc(p.phone)) + prop("Email", esc(p.email)) + prop("Status", esc(p.status)) +
+      prop("Good Faith Exam", badge(p.gfe) + (p.gfeDate ? " <span class='sm-text'>" + fmt(p.gfeDate) + "</span>" : "")) +
+      prop("Summary", esc(p.notes)) + prop("Added", p.created ? fmt(p.created) : "") + "</dl></section>";
+    h += "<details class='card pf-edit'><summary><b>✏️ Edit details</b></summary><form id='pfEdit'>" +
+      "<label>Name<input name='name' required value='" + esc(p.name) + "'></label>" +
+      "<label>Phone<input name='phone' type='tel' value='" + esc(p.phone) + "'></label>" +
+      "<label>Email<input name='email' type='email' value='" + esc(p.email) + "'></label>" +
+      "<label>Status<select name='status'>" + ["Lead", "Active", "Inactive"].map(function (s) { return "<option" + (p.status === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
+      "<label>Good Faith Exam (GFE)<select name='gfe'>" + ["none", "pending", "complete"].map(function (g) { return "<option value='" + g + "'" + (p.gfe === g ? " selected" : "") + ">" + g + "</option>"; }).join("") + "</select></label>" +
+      "<label>Summary note<textarea name='notes' rows='3'>" + esc(p.notes) + "</textarea></label>" +
+      "<button class='btn sm' type='submit'>Save changes</button></form></details></aside>";
+
+    // Middle: log activity + timeline
+    h += "<div class='pf-mid'><form class='card' id='pfLog'><h3 class='sec-h'>Log activity</h3><div class='pf-grid'>" +
+      "<label>Type<select name='kind' id='pfKind'><option>Call</option><option>Note</option></select></label>" +
+      "<label id='pfOutWrap'>Outcome<select name='outcome'>" + CALL_OUTCOMES.map(function (o) { return "<option value='" + esc(o) + "'>" + (esc(o) || "—") + "</option>"; }).join("") + "</select></label>" +
+      "<label class='wide'>Notes<textarea name='note' rows='3' placeholder='What happened? What is next?' required></textarea></label></div>" +
+      "<button class='btn sm' type='submit'>Save</button></form>";
+    h += "<section class='card timeline'><div class='tl-tabs' role='tablist'>" + TL_TABS.map(function (t) {
+      var n = acts.filter(function (a) { return t[0] === "all" || a.kind === t[0]; }).length;
+      return "<button type='button' role='tab' data-tl='" + t[0] + "' class='" + (tlTab === t[0] ? "on" : "") + "'>" + t[1] + " <span>" + n + "</span></button>";
+    }).join("") + "</div>";
+    var items = acts.filter(function (a) { return tlTab === "all" || a.kind === tlTab; }).sort(function (a, b) { return b.t.localeCompare(a.t); }), month = "";
+    h += items.length ? items.map(function (a) {
+      var m = new Date(a.t).toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = m !== month ? "<div class='tl-month'>" + (month = m) + "</div>" : "";
+      return head + "<div class='tl-item'><div class='tl-ico'>" + (TL_ICON[a.kind] || "•") + "</div><div class='tl-body'><div class='tl-top'><b>" + esc(a.kind) + "</b>" +
+        (a.outcome ? " <span class='pill'>" + esc(a.outcome) + "</span>" : "") + "<span class='sm-text'>" + esc(a.who) + " · " + fmtT(a.t) + "</span></div>" +
+        (a.note ? "<div class='tl-note'>" + esc(a.note).replace(/\n/g, "<br>") + "</div>" : "") + "</div></div>";
+    }).join("") : "<p class='sm-text pf-none'>No " + (tlTab === "all" ? "activity" : TL_TABS.filter(function (t) { return t[0] === tlTab; })[0][1].toLowerCase()) + " yet.</p>";
+    h += "</section></div>";
+
+    // Right: documents + approvals
+    h += "<aside class='pf-right'><section class='card'><h3 class='sec-h'>📎 Documents</h3>" +
+      "<label class='sm-text'>File type<select id='docCat'>" + DOC_CATS.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + "</select></label>" +
+      "<div class='drop' id='drop' tabindex='0' role='button' aria-label='Add documents'><b>Drop files here</b><span>or click to choose · up to 15 MB each</span><input type='file' id='docFile' multiple hidden></div>" +
+      "<p class='sm-text'>Preview only: files stay in this browser. Use fictional documents, never real patient records.</p>";
+    h += docs.length ? "<ul class='docs'>" + docs.map(function (d) {
+      var viewable = /^image\/|application\/pdf|text\/plain/.test(d.type);
+      return "<li><div class='doc-n'><b>" + esc(d.name) + "</b><span class='sm-text'>" + esc(d.cat) + " · " + fmtSize(d.size) + " · " + esc(d.who) + " · " + fmt(d.t) + "</span></div><div class='doc-b'>" +
+        (viewable ? "<button class='btn ghost sm' data-doc='open' data-id='" + d.id + "'>Open</button>" : "") +
+        "<button class='btn ghost sm' data-doc='dl' data-id='" + d.id + "'>Download</button>" +
+        (can() ? "<button class='btn ghost sm' data-doc='del' data-id='" + d.id + "'>Delete</button>" : "") + "</div></li>";
+    }).join("") + "</ul>" : "<p class='sm-text pf-none'>No documents yet.</p>";
+    h += "</section><section class='card'><h3 class='sec-h'>Treatment approvals</h3>";
     h += aps.length ? "<ul class='log'>" + aps.map(function (a) { var ex = a.status === "approved" && a.expires && a.expires < today(); return "<li><b>" + esc(a.med) + "</b> " + badge(ex ? "expired" : a.status) + "<time>" + esc(a.detail) + " · " + fmt(a.requestedAt) + (a.decidedBy ? " · " + esc(a.decidedBy) : "") + "</time></li>"; }).join("") + "</ul>" : "<p class='sm-text'>None yet.</p>";
-    h += "<div class='dlg-actions'><button class='btn ghost sm' type='button' data-close>Close</button><button class='btn ghost sm' type='button' id='reqFor'>Request approval</button><button class='btn sm' value='ok'>Save</button></div>";
-    dlg(h, function (fd) { p.notes = fd.get("notes"); p.gfe = fd.get("gfe"); if (p.gfe === "complete" && !p.gfeDate) p.gfeDate = today(); addLog("Updated " + p.name); toast("Saved."); go(view); });
-    var r = $("#reqFor"); if (r) r.addEventListener("click", function () { $("#dlg").close(); newApproval(id); });
+    h += "<p><button class='btn sm' id='pfReq'>Request approval</button></p></section></aside></div>";
+    return h;
+  }
+  function saveFiles(files) {
+    var p = patById(curPat); if (!p || !files || !files.length) return;
+    var cat = $("#docCat") ? $("#docCat").value : "Other", jobs = [], bad = 0;
+    [].forEach.call(files, function (f) {
+      if (f.size > DOC_MAX) { bad++; return; }
+      var id = uid();
+      jobs.push(Docs.put(id, f).then(function () {
+        S.docs.unshift({ id: id, pid: p.id, name: f.name, size: f.size, type: f.type || "application/octet-stream", cat: cat, who: me.name, t: new Date().toISOString() });
+        addAct(p.id, "Document", cat, f.name); addLog("Added document " + f.name + " to " + p.name);
+      }));
+    });
+    Promise.all(jobs).then(function () { Store.save(S); toast(jobs.length ? (jobs.length === 1 ? "Document added." : jobs.length + " documents added.") + (bad ? " " + bad + " too large." : "") : "That file is over 15 MB."); go("patient"); })
+      .catch(function () { toast("This browser would not store the file."); go("patient"); });
+  }
+  function docAction(kind, id) {
+    var d = S.docs.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+    if (kind === "del") {
+      if (!can()) return;
+      dlg("<h3>Delete document</h3><p>Delete <b>" + esc(d.name) + "</b> from " + esc(pname(d.pid)) + "'s file?</p><div class='dlg-actions'><button class='btn ghost sm' type='button' data-close>Cancel</button><button class='btn sm' value='ok'>Delete</button></div>", function () {
+        Docs.del(id).catch(function () {}); S.docs = S.docs.filter(function (x) { return x.id !== id; }); addLog("Deleted document " + d.name + " from " + pname(d.pid)); toast("Document deleted."); go("patient");
+      }); return;
+    }
+    Docs.get(id).then(function (b) {
+      if (!b) { toast("That file is not stored in this browser."); return; }
+      var url = URL.createObjectURL(b);
+      if (kind === "open") window.open(url, "_blank");
+      else { var a = document.createElement("a"); a.href = url; a.download = d.name; a.click(); }
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    }).catch(function () { toast("Could not read that file."); });
   }
 
   /* ---------- Bookings & calendar ---------- */
@@ -325,8 +483,10 @@
   /* ---------- Wiring ---------- */
   function wire(el) {
     el.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-go],[data-f],[data-new],[data-dec],[data-open],[data-pat],[data-delmed],[data-wk],[data-slot],[data-appt],[data-dwl]"); if (!t) return;
-      if (t.dataset.go) go(t.dataset.go);
+      var t = e.target.closest("[data-go],[data-f],[data-new],[data-dec],[data-open],[data-pat],[data-delmed],[data-wk],[data-slot],[data-appt],[data-dwl],[data-tl],[data-doc]"); if (!t) return;
+      if (t.dataset.tl) { tlTab = t.dataset.tl; go("patient"); }
+      else if (t.dataset.doc) docAction(t.dataset.doc, t.dataset.id);
+      else if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
       else if (t.dataset.f) { filter = t.dataset.f; go("approvals"); }
       else if (t.dataset.new === "approval") newApproval();
       else if (t.dataset.new === "patient") newPatient();
@@ -339,6 +499,28 @@
       else if (t.dataset.dwl) { var Bw = ELB.load(); Bw.waitlist = Bw.waitlist.filter(function (w) { return w.id !== t.dataset.dwl; }); ELB.save(Bw); go("calendar"); }
       else if (t.dataset.delmed !== undefined && can()) { var m = S.meds.splice(+t.dataset.delmed, 1)[0]; addLog("Removed " + m + " from the medication list"); go("settings"); }
     });
+    // Patient file
+    var pk = $("#pfKind"); if (pk) pk.addEventListener("change", function () { $("#pfOutWrap").hidden = pk.value !== "Call"; });
+    var pl = $("#pfLog"); if (pl) pl.addEventListener("submit", function (e) {
+      e.preventDefault(); var fd = new FormData(pl), note = (fd.get("note") || "").trim(), kind = fd.get("kind"); if (!note) return;
+      addAct(curPat, kind, kind === "Call" ? fd.get("outcome") : "", note); addLog("Logged a " + kind.toLowerCase() + " for " + pname(curPat)); toast(kind + " saved."); go("patient");
+    });
+    var pe = $("#pfEdit"); if (pe) pe.addEventListener("submit", function (e) {
+      e.preventDefault(); var p = patById(curPat), fd = new FormData(pe); if (!p) return;
+      p.name = fd.get("name").trim() || p.name; p.phone = fd.get("phone") || ""; p.email = fd.get("email") || ""; p.status = fd.get("status"); p.notes = fd.get("notes") || "";
+      p.gfe = fd.get("gfe"); if (p.gfe === "complete" && !p.gfeDate) p.gfeDate = today();
+      addLog("Updated " + p.name); toast("Saved."); go("patient");
+    });
+    var pr = $("#pfReq"); if (pr) pr.addEventListener("click", function () { newApproval(curPat); });
+    var dz = $("#drop"), df = $("#docFile");
+    if (dz && df) {
+      dz.addEventListener("click", function () { df.click(); });
+      dz.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); df.click(); } });
+      df.addEventListener("change", function () { saveFiles(df.files); });
+      ["dragenter", "dragover"].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.add("over"); }); });
+      ["dragleave", "drop"].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.remove("over"); }); });
+      dz.addEventListener("drop", function (e) { saveFiles(e.dataTransfer && e.dataTransfer.files); });
+    }
     var qi = $("#q"); if (qi) qi.addEventListener("input", function () { q = qi.value; var pos = q.length; var el2 = $("#view"); el2.innerHTML = vPatients(); wire(el2); var n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
     var mf = $("#medForm"); if (mf) mf.addEventListener("submit", function (e) { e.preventDefault(); var v = $("#newMed").value.trim(); if (v && S.meds.indexOf(v) < 0) { S.meds.push(v); addLog("Added " + v + " to the medication list"); } go("settings"); });
     var rs = $("#resetData"); if (rs) rs.addEventListener("click", function () { Store.reset(); S = Store.load(); toast("Sample data reset."); go("overview"); });
