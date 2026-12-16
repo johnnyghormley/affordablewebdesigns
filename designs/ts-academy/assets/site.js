@@ -5,9 +5,10 @@
   var f=document.getElementById('smsForm');
   if(f){f.addEventListener('submit',function(e){
     e.preventDefault();
-    var n=f.n.value.trim(),a=f.a.value.trim(),msg=f.m.value.trim();
+    var n=f.n.value.trim(),ph=f.ph?f.ph.value.trim():"",a=f.a.value.trim(),msg=f.m.value.trim();
     var t="Hi, this is "+(n||"a parent")+". ";
     if(a)t+="My child is "+a+". ";
+    if(ph)t+="My number is "+ph+". ";
     t+=msg||"I'd like to ask about openings at T's Academy.";
     window.location.href="sms:"+f.getAttribute('data-sms')+"?&body="+encodeURIComponent(t);
   });}
