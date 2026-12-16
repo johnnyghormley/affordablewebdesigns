@@ -9,10 +9,29 @@
 <meta name="theme-color" content="#2D1B8E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
 <body>
 <div class="preview">Free design preview for <b>Little Futuristics Day Care</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
+<div class="notices" id="notices" role="region" aria-label="Notices"></div>
+<script>
+(function () {
+  var SITE = "little-futuristics";
+  var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq." + SITE + "&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
+  var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
+  function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
+  fetch(URL, { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+    if (!rows || !rows.length) return;
+    var box = document.getElementById("notices");
+    box.innerHTML = rows.map(function (n) {
+      var when = n.starts_on && n.ends_on ? (n.starts_on === n.ends_on ? md(n.starts_on) : md(n.starts_on) + " – " + md(n.ends_on)) : n.ends_on ? "Through " + md(n.ends_on) : "";
+      return '<div class="notice ' + (n.kind === "holiday" ? "holiday" : "") + '"><span class="tag">' + (n.kind === "holiday" ? "Holiday" : "Notice") + "</span><span>" + esc(n.message) + "</span>" + (when ? '<span class="when">' + when + "</span>" : "") + "</div>";
+    }).join("");
+    box.className = "notices on";
+  }).catch(function () {});
+})();
+</script>
 
 <header>
   <div class="page head">
@@ -57,7 +76,7 @@
       <div><h4>Pages</h4><a href="../">Home</a><a href="../programs/" aria-current="page">Programs</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
       <div><h4>Contact</h4><a href="tel:+17139795838">(713) 979-5838</a><a href="mailto:thelittlefuturistics101@gmail.com">thelittlefuturistics101@gmail.com</a><a href="../contact/">Ask about openings</a></div>
     </div>
-    <p class="copy">© <span id="yr">2026</span> Little Futuristics Day Care · Houston, TX</p>
+    <p class="copy">© <span id="yr">2026</span> Little Futuristics Day Care · Houston, TX · <a href="../admin/" style="display:inline;opacity:.85">Admin login</a></p>
   </div>
 </footer>
 <script src="../assets/site.js?v=1"></script>

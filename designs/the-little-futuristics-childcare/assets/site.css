@@ -162,3 +162,11 @@ footer p { margin: 10px 0 0; }
 h1, h2 { text-wrap: balance; }
 .card .ic svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+/* site notices (2026-12-16): posted by the owner from /admin/, shown above the header while their dates are current */
+.notices { display: none; }
+.notices.on { display: block; }
+.notice { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; padding: 11px 16px; font-weight: 800; font-size: 16px; background: var(--sun); color: var(--ink); border-bottom: 3px solid #C9A000; }
+.notice.holiday { background: var(--acc); color: #fff; border-bottom-color: var(--accd); }
+.notice .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.6); color: var(--ink); }
+.notice.holiday .tag { background: rgba(255,255,255,.22); color: #fff; }
+.notice .when { font-weight: 700; font-size: 14px; opacity: .9; }
