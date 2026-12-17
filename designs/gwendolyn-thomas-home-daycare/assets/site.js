@@ -1,4 +1,4 @@
-// Gwendolyn Thomas Home Daycare free design: mobile menu, footer year, contact form (opens your own text/email app, sends nothing elsewhere).
+// Gyft Day Care free design: mobile menu, footer year, contact form (opens your own text/email app, sends nothing elsewhere).
 (() => {
   const b = document.getElementById("menuBtn"), m = document.getElementById("menu");
   if (b && m) b.addEventListener("click", () => {
