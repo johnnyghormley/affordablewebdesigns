@@ -72,3 +72,10 @@ input:focus,textarea:focus{outline:3px solid var(--p1);border-color:var(--dark)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
 .fact{background:#fff;border:2px solid var(--dark);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}.fact b{display:block;font-family:'Bowlby One';font-weight:400;font-size:26px;color:var(--dark);line-height:1.1}.fact span{color:var(--muted);font-size:15px}
 .hbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-in,.page-title .wrap{position:relative}.page-title{background:linear-gradient(135deg,#4A2C8F,#2D1F5E)}
+
+.notices{display:none}.notices.on{display:block}
+.notice{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;padding:11px 16px;font-weight:800;font-size:16px;background:var(--p2);color:var(--dark);border-bottom:3px solid var(--dark)}
+.notice.holiday{background:var(--p1);color:#fff}
+.notice .tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.6);color:var(--dark)}
+.notice.holiday .tag{background:rgba(255,255,255,.22);color:#fff}
+.notice .when{font-weight:700;font-size:14px;opacity:.9}

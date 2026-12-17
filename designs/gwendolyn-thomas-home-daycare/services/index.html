@@ -1,8 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Services | Gyft Day Care, Houston</title><meta name="description" content="Early-morning, full-day and evening child care at Gyft Day Care in Houston, Texas.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=1"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=2"></head><body>
 <div class="preview">Free design preview for <b>Gyft Day Care</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
+<div class="notices" id="notices" role="region" aria-label="Notices"></div>
+<script>
+(function () {
+  var SITE = "gyft-day-care";
+  var URL = "https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/site_notices?site=eq." + SITE + "&select=kind,message,starts_on,ends_on&order=starts_on.asc.nullsfirst,id.asc";
+  var KEY = "sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo";
+  function md(d) { var p = d.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
+  fetch(URL, { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+    if (!rows || !rows.length) return;
+    var box = document.getElementById("notices");
+    box.innerHTML = rows.map(function (n) {
+      var when = n.starts_on && n.ends_on ? (n.starts_on === n.ends_on ? md(n.starts_on) : md(n.starts_on) + " \u2013 " + md(n.ends_on)) : n.ends_on ? "Through " + md(n.ends_on) : "";
+      return '<div class="notice ' + (n.kind === "holiday" ? "holiday" : "") + '"><span class="tag">' + (n.kind === "holiday" ? "Holiday" : "Notice") + "</span><span>" + esc(n.message) + "</span>" + (when ? '<span class="when">' + when + "</span>" : "") + "</div>";
+    }).join("");
+    box.className = "notices on";
+  }).catch(function () {});
+})();
+</script>
 <header><div class="wrap head"><a class="logo" href="../"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#261A4A"/><path d="M40 14a18 18 0 1 0 8 30A15 15 0 0 1 40 14z" fill="#FFC847"/><path d="m46 18 1.6 3.4 3.4.5-2.5 2.4.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.5-2.4 3.4-.5z" fill="#FFE7A3"/></svg><span>Gyft Day Care</span></a>
 <nav class="nav" aria-label="Main"><a href="../">Home</a><a href="../services/" aria-current="page">Services</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
 <div style="display:flex;gap:10px;align-items:center"><a class="call" href="tel:3467189934">Call <span>(346) 718-9934</span></a>
@@ -16,5 +35,5 @@
 <footer><div class="wrap"><div class="fgrid"><div><a class="logo" href="../"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#261A4A"/><path d="M40 14a18 18 0 1 0 8 30A15 15 0 0 1 40 14z" fill="#FFC847"/><path d="m46 18 1.6 3.4 3.4.5-2.5 2.4.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.5-2.4 3.4-.5z" fill="#FFE7A3"/></svg><span>Gyft Day Care</span></a><p>Registered home daycare in Houston, Texas.<br>Monday to Friday, 6:30 AM to 9:30 PM.</p></div>
 <div><h4>Pages</h4><a href="../">Home</a><a href="../services/">Services</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
 <div><h4>Contact</h4><a href="tel:3467189934">(346) 718-9934</a><a href="mailto:Gyftdaycare@gmail.com">Gyftdaycare@gmail.com</a><a href="../contact/">Ask about openings</a></div></div>
-<p class="copy">© <span id="yr">2026</span> Gyft Day Care · Houston, TX</p></div></footer>
+<p class="copy">© <span id="yr">2026</span> Gyft Day Care · Houston, TX · <a href="../admin/" style="opacity:.85">Admin login</a></p></div></footer>
 <script src="../assets/site.js?v=2"></script></body></html>
