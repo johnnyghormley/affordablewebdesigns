@@ -49,6 +49,12 @@ footer{background:var(--brand-d);color:#D3EEF3;padding:56px 0 24px}footer .logo{
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}.fgrid p{margin:12px 0 0;max-width:30em}.fgrid h4{color:#fff;font-size:16px;margin-bottom:10px}
 .fgrid a:not(.logo){display:block;text-decoration:none;padding:3px 0}.fgrid a:not(.logo):hover{color:#fff;text-decoration:underline}
 .copy{margin:34px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:14px}
+
+/* photo slideshow (Facebook photos, 2026-12-21) */
+.slideshow{max-width:400px;margin:0 auto}.slides{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--mint);box-shadow:0 8px 28px rgba(10,86,104,.18)}
+.slides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}.slides figure.on{opacity:1}.slides img{width:100%;height:100%;object-fit:cover;display:block}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--brand-d);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.sl-btn:hover{background:#fff}.sl-prev{left:10px}.sl-next{right:10px}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}.sl-dot{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.sl-dot[aria-current="true"]{background:var(--brand)}
 /* reviews band (kit carousel mapped to this theme) */
 section.rv{--rv-bg:var(--brand-d);--rv-accent:var(--accent);--rv-ink:var(--ink);--rv-muted:var(--muted);--rv-line:var(--line);--rv-radius:12px;background:var(--brand-d);color:#fff}
 section.rv h2{color:#fff;text-align:center}section.rv .rv-summary{justify-content:center;color:#D3EEF3}section.rv .rv-summary b{color:#fff}

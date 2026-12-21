@@ -12,6 +12,13 @@
   });
 })();
 
+// photo slideshow: auto-advances, pauses on hover/focus, arrows and dots work, no autoplay with reduced motion
+(function(){var box=document.querySelector('[data-slides]');if(!box)return;var f=box.querySelectorAll('figure'),d=box.querySelectorAll('.sl-dot'),i=0,t=null;
+function show(n){i=(n+f.length)%f.length;f.forEach(function(x,k){x.classList.toggle('on',k===i)});d.forEach(function(x,k){if(k===i)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
+function play(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();t=setInterval(function(){show(i+1)},4500)}function stop(){if(t){clearInterval(t);t=null}}
+box.querySelector('.sl-prev').addEventListener('click',function(){show(i-1);play()});box.querySelector('.sl-next').addEventListener('click',function(){show(i+1);play()});
+d.forEach(function(x,k){x.addEventListener('click',function(){show(k);play()})});box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);box.addEventListener('focusin',stop);box.addEventListener('focusout',play);play()})();
+
 /* ===== Customer reviews carousel (Dex kit, 2026-12-11) =====
    Append to the design's assets/site.js. Turns each [data-rv-carousel] into an auto-advancing slideshow:
    - moves one card every 6 s, only while on screen; loops back to the first card at the end
