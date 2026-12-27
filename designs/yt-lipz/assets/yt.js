@@ -252,6 +252,8 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
   const $ = (id) => document.getElementById(id);
   // mobile menu
   document.addEventListener("DOMContentLoaded", () => {
+    // her own domain is the live site, so the AWD preview bar is left off there
+    if (/(^|\.)yt-lipz\.site$/.test(location.hostname)) document.querySelectorAll(".preview").forEach((e) => e.remove());
     const b = $("menuBtn"), m = $("menu");
     if (b && m) b.onclick = () => { const open = !m.classList.contains("open"); m.classList.toggle("open", open); b.setAttribute("aria-expanded", open); };
     const y = $("yr"); if (y) y.textContent = new Date().getFullYear();

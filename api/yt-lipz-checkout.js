@@ -23,7 +23,7 @@ const SHIPPING = [                   // what customers can pick at checkout; emp
 const SHADES = { clear: "Clear", orange: "Orange Shimmer", pink: "Pink Shimmer", hot: "Hot Pink", red: "Red Shimmer", gold: "Gold Shimmer", taffy: "Taffy Red", fuchsia: "Fuchsia Shimmer", brown: "Brown", green: "Green Shimmer", blue: "Blue Shimmer", purple: "Purple Shimmer" };
 const SCENTS = { clear: ["Tropical", "Cotton Candy"], orange: ["Honeysuckle"], pink: ["Bubblegum"], hot: ["Bubblegum"], red: ["Cherry", "Peach"], gold: ["Strawberry Lemonade"], taffy: ["Strawberry Lemonade"], fuchsia: ["Strawberry Cheesecake"], brown: ["Peach"], green: ["Cotton Candy"], blue: ["Bubblegum"], purple: ["Cherry"] };
 const CAPS = { silvercrystal: "Silver Crystal", rosecrystal: "Rose Gold Crystal", holo: "Holographic", pearl: "Pearl Band", roseglitter: "Rose Glitter", pinkcrystal: "Pink Crystal" };
-const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site"];
+const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site", "https://yt-lipz.site", "https://www.yt-lipz.site"];
 
 const key = () => (process.env.YTLIPZ_STRIPE_KEY || "").trim();
 const ready = () => !!key();
@@ -57,8 +57,9 @@ module.exports = async (req, res) => {
 
   const form = new URLSearchParams();
   form.set("mode", "payment");
-  form.set("success_url", `${origin}/designs/yt-lipz/cart/?paid=1`);
-  form.set("cancel_url", `${origin}/designs/yt-lipz/cart/`);
+  const cartUrl = origin.endsWith("yt-lipz.site") ? `${origin}/cart/` : `${origin}/designs/yt-lipz/cart/`;
+  form.set("success_url", `${cartUrl}?paid=1`);
+  form.set("cancel_url", cartUrl);
   form.set("phone_number_collection[enabled]", "true");
   form.set("billing_address_collection", "auto");
   const summary = [];
