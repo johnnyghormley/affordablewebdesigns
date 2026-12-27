@@ -20,8 +20,8 @@ const SHIPPING = [                   // what customers can pick at checkout; emp
 ];
 // ---------------------------------------------------------------------------------------------------------
 
-const SHADES = { clear: "Clear", orange: "Orange Shimmer", pink: "Pink Shimmer", hot: "Hot Pink", red: "Red Shimmer", gold: "Gold Shimmer" };
-const SCENTS = { clear: ["Tropical", "Cotton Candy"], orange: ["Honeysuckle"], pink: ["Bubblegum"], hot: ["Bubblegum"], red: ["Cherry", "Peach"], gold: ["Strawberry Lemonade"] };
+const SHADES = { clear: "Clear", orange: "Orange Shimmer", pink: "Pink Shimmer", hot: "Hot Pink", red: "Red Shimmer", gold: "Gold Shimmer", taffy: "Taffy Red", fuchsia: "Fuchsia Shimmer", brown: "Brown", green: "Green Shimmer", blue: "Blue Shimmer", purple: "Purple Shimmer" };
+const SCENTS = { clear: ["Tropical", "Cotton Candy"], orange: ["Honeysuckle"], pink: ["Bubblegum"], hot: ["Bubblegum"], red: ["Cherry", "Peach"], gold: ["Strawberry Lemonade"], taffy: ["Strawberry Lemonade"], fuchsia: ["Strawberry Cheesecake"], brown: ["Peach"], green: ["Cotton Candy"], blue: ["Bubblegum"], purple: ["Cherry"] };
 const CAPS = { silvercrystal: "Silver Crystal", rosecrystal: "Rose Gold Crystal", holo: "Holographic", pearl: "Pearl Band", roseglitter: "Rose Glitter", pinkcrystal: "Pink Crystal" };
 const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site"];
 

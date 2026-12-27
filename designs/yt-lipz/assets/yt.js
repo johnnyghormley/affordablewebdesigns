@@ -8,7 +8,13 @@ window.YT = (() => {
     { key: "pink", scents: ["Bubblegum"], name: "Pink Shimmer", desc: "Soft pink with a fine sparkle", base: "#E6A9B8", dark: "#9B5F70", light: "#FCE4EA", sh: "#FFFFFF", ink: "#2B0E1E" },
     { key: "hot", scents: ["Bubblegum"], name: "Hot Pink", desc: "Bright, glossy pink", base: "#E0307A", dark: "#8A0F42", light: "#FF8FBA", sh: null, ink: "#fff" },
     { key: "red", scents: ["Cherry", "Peach"], name: "Red Shimmer", desc: "Deep red with a rich shimmer", base: "#A3121C", dark: "#3F0408", light: "#E5525A", sh: "#FFB3A8", ink: "#fff" },
-    { key: "gold", scents: ["Strawberry Lemonade"], name: "Gold Shimmer", desc: "Golden yellow that catches the light", base: "#E9BD17", dark: "#8A6502", light: "#FFF08A", sh: "#FFFFFF", ink: "#2B0E1E" }
+    { key: "gold", scents: ["Strawberry Lemonade"], name: "Gold Shimmer", desc: "Golden yellow that catches the light", base: "#E9BD17", dark: "#8A6502", light: "#FFF08A", sh: "#FFFFFF", ink: "#2B0E1E" },
+    { key: "taffy", scents: ["Strawberry Lemonade"], name: "Taffy Red", desc: "Rosy red with a shimmer", base: "#C42B45", dark: "#6E0F22", light: "#F0788A", sh: "#FFD0D6", ink: "#fff" },
+    { key: "fuchsia", scents: ["Strawberry Cheesecake"], name: "Fuchsia Shimmer", desc: "Vivid berry fuchsia that sparkles", base: "#B5105F", dark: "#5C0430", light: "#EC5A9E", sh: "#FFC2E0", ink: "#fff" },
+    { key: "brown", scents: ["Peach"], name: "Brown", desc: "Warm caramel brown, glossy and smooth", base: "#94561C", dark: "#4A2606", light: "#CF9455", sh: null, ink: "#fff" },
+    { key: "green", scents: ["Cotton Candy"], name: "Green Shimmer", desc: "Bright green with a shimmer", base: "#1F8A3B", dark: "#07431A", light: "#6FD183", sh: "#E4FFC9", ink: "#fff" },
+    { key: "blue", scents: ["Bubblegum"], name: "Blue Shimmer", desc: "Deep blue with a shimmer", base: "#1D4FB8", dark: "#08215C", light: "#6E98EC", sh: "#D6E6FF", ink: "#fff" },
+    { key: "purple", scents: ["Cherry"], name: "Purple Shimmer", desc: "Rich purple with a shimmer", base: "#6B25A8", dark: "#300A55", light: "#AE74E0", sh: "#EBD6FF", ink: "#fff" }
   ];
   // Decorated cap styles, like the tubes she bought: metal colors (dark, mid, light) + finish.
   const CAPS = [
