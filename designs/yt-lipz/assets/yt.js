@@ -31,6 +31,7 @@ window.YT = (() => {
     { key: "3ml", name: "3 mL wand tube", short: "3 mL", kind: "wand", p: [899, 1199] },
     { key: "5ml", name: "5 mL wand tube", short: "5 mL", kind: "wand", p: [1199, 1499] },
     { key: "8ml", name: "8 mL squeeze tube", short: "8 mL", kind: "squeeze", p: [799, 1099] },
+    { key: "8c", name: "8 mL clear tube", short: "8 mL clear", kind: "clear", p: [899, 1199] },
     { key: "roll", name: "Roll-on", short: "Roll-on", kind: "roll", p: [899, 1199] }
   ];
   const size = (k) => SIZES.find((z) => z.key === k);
@@ -54,7 +55,7 @@ window.YT = (() => {
   // Draw the right container for a size: wand tube (with cap style), squeeze tube or roll-on.
   function art(s, z, c, opts = {}) {
     const k = (size(z) || SIZES[1]).kind;
-    return k === "squeeze" ? squeeze(s, opts) : k === "roll" ? rollon(s, opts) : tube(s, c || CAPS[1], opts);
+    return k === "squeeze" ? squeeze(s, opts) : k === "roll" ? rollon(s, opts) : k === "clear" ? tube(s, CAPS[0], { ...opts, plainCap: true }) : tube(s, c || CAPS[1], opts);
   }
 
   // A clear squeeze tube standing on its cap (her pink-capped squeeze tubes).
@@ -129,7 +130,7 @@ ${label ? `<text transform="translate(74 392) rotate(-90)" text-anchor="middle" 
       glitter: `<rect x="40" y="24" width="60" height="192" filter="url(#${u}cg)"/><rect x="40" y="24" width="60" height="192" filter="url(#${u}cg2)"/>`,
       holo: `<rect x="40" y="24" width="60" height="192" fill="url(#${u}holo)"/><rect x="40" y="24" width="60" height="192" filter="url(#${u}cg)" opacity=".7"/>`
     }[c.finish];
-    return `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} Y.T.Lipz lip gloss in a clear tube with a ${c.name.toLowerCase()} cap">
+    return `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} Y.T.Lipz lip gloss in a clear tube with a ${opts.plainCap ? "clear" : c.name.toLowerCase()} cap">
 <defs>
   <linearGradient id="${u}metal" x1="0" x2="1"><stop offset="0" stop-color="${m1}"/><stop offset=".22" stop-color="${m2}"/><stop offset=".38" stop-color="${m3}"/><stop offset=".55" stop-color="${m2}"/><stop offset=".85" stop-color="${m1}"/><stop offset="1" stop-color="${m2}"/></linearGradient>
   <linearGradient id="${u}shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
@@ -174,7 +175,7 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
 <!-- collar -->
 <rect x="42" y="212" width="56" height="12" fill="url(#${u}collar)"/>
 <!-- cap -->
-<g clip-path="url(#${u}cap)">
+${opts.plainCap ? `<rect x="43" y="132" width="54" height="80" rx="5" fill="url(#${u}glass)" stroke="#A9B2BA" stroke-opacity=".7"/><rect x="66" y="156" width="8" height="56" fill="#DCE2E6" opacity=".9"/><rect x="49" y="138" width="4" height="68" rx="2" fill="#fff" opacity=".8"/></svg>` : `<g clip-path="url(#${u}cap)">
   <rect x="40" y="24" width="60" height="192" fill="url(#${u}metal)"/>
   ${capArt}
   <rect x="40" y="24" width="60" height="192" fill="url(#${u}shade)"/>
@@ -189,7 +190,7 @@ ${label ? `<text x="0" y="0" transform="translate(76 362) rotate(-90)" text-anch
 </g>
 <path d="M40 216V34q0-10 10-10h40q10 0 10 10v182" fill="none" stroke="${m1}" stroke-opacity=".6"/>
 <ellipse cx="70" cy="27" rx="27" ry="2.4" fill="#fff" opacity=".55"/>
-</svg>`;
+</svg>`}`;
   }
 
   // A gloss swatch smear for the main image.

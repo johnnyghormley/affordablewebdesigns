@@ -13,6 +13,7 @@ const SIZES = {
   "3ml": { name: "3 mL wand tube", wand: true, p: [899, 1199] },
   "5ml": { name: "5 mL wand tube", wand: true, p: [1199, 1499] },
   "8ml": { name: "8 mL squeeze tube", wand: false, p: [799, 1099] },
+  "8c": { name: "8 mL clear tube", wand: false, p: [899, 1199] },
   "roll": { name: "Roll-on", wand: false, p: [899, 1199] },
 };
 const SHIPPING = [                   // what customers can pick at checkout; empty = Stripe asks for nothing
