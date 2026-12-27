@@ -1,0 +1,19 @@
+{
+  "headers": [
+    {
+      "source": "/designs/yt-lipz/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.yt-lipz.site"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
