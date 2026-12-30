@@ -63,23 +63,23 @@
     var btn = f.querySelector("button[type=submit]"), fail = document.getElementById("sendErr"), data = {};
     LABELS.forEach(function (l) { data[l[0]] = shown(l[0]); });
     data.website = el.website.value;
-    btn.disabled = true; btn.textContent = "Sending..."; fail.hidden = true;
+    btn.disabled = true; btn.textContent = "Submitting..."; fail.hidden = true;
     fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); finish(rows, true); })
       .catch(function () { fail.hidden = false; })
-      .then(function () { btn.disabled = false; btn.textContent = "Send Inquiry"; });
+      .then(function () { btn.disabled = false; btn.textContent = "Submit Inquiry"; });
   });
 
   function finish(rows, sent) {
     done.textContent = "";
     var first = val("name").split(/\s+/)[0];
     if (sent) {
-      add(done, "h2", "Thanks, " + first + ". We got your inquiry.");
-      add(done, "p", "We'll contact you using the phone or email you gave us. This is what you sent:");
+      add(done, "h2", "Thank you, " + first + ". Your inquiry has been received.");
+      add(done, "p", "We will contact you by phone or email. Your submission:");
     } else {
       add(done, "p", "Preview only: this inquiry was not sent or saved.", "pmode");
-      add(done, "h2", "Thanks, " + first + ". The form works.");
-      add(done, "p", "Once the site is live, customers will see a confirmation here. This is what the inquiry would include:");
+      add(done, "h2", "Thank you, " + first + ". The form is working.");
+      add(done, "p", "Customers will see a confirmation here once the site is live. The inquiry would include:");
     }
     var dl = add(done, "dl", "");
     rows.forEach(function (r) { add(dl, "dt", r[0]); add(dl, "dd", r[1]); });

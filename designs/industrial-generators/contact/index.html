@@ -6,57 +6,57 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Request a Quote | Industrial Gen</title>
 <meta name="description" content="Send Industrial Gen an inquiry: the generator type, size and fuel you want, where it is going and when you need it.">
-<meta name="theme-color" content="#262D36">
+<meta name="theme-color" content="#14263D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="preview">Free design preview for <b>Industrial Gen</b> by Affordable Web Designs · Like it? <a href="tel:8325080059">Call Johnny 832-508-0059</a></div>
 <header>
-  <div class="wrap head"><a class="logo" href="../"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Industrial Gen</span></a>
+  <div class="wrap head"><a class="logo" href="../">Industrial Gen</a>
     <nav class="nav" aria-label="Main"><a href="../">Home</a><a href="../generators/">Generators</a><a href="../about/">About</a><a class="cta" href="../contact/" aria-current="page">Request a Quote</a></nav>
     <div class="phone-tools"><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
   <nav class="menu" id="menu" aria-label="Menu"><a href="../">Home</a><a href="../generators/">Generators</a><a href="../about/">About</a><a class="cta" href="../contact/" aria-current="page">Request a Quote</a></nav>
 </header>
 <main id="main">
-<section class="ptitle"><div class="wrap"><h1>Request a quote</h1><p class="lead">Your name, phone and generator type are all we need to start.</p></div></section>
+<section class="ptitle"><div class="wrap"><h1>Request a Quote</h1><p class="lead">Name, phone number and generator type are required. All other fields are optional.</p></div></section>
 <section class="tight"><div class="wrap contact-grid">
 <div>
 <!-- Preview: nothing is sent or stored. To go live, set data-mode="live" and data-endpoint to the server address that delivers inquiries. The delivery address stays on the server, never in this page. -->
 <form id="askForm" data-mode="preview" data-endpoint="" novalidate>
 <h2>Generator inquiry</h2>
-<p class="pmode"><b>Preview form.</b> You can fill it in and test it, but nothing is sent or saved yet.</p>
-<div class="two"><div class="f"><label for="name">Your name <span class="req">(required)</span></label><input id="name" name="name" aria-describedby="name-err" autocomplete="name" maxlength="80" required><p class="err" id="name-err" hidden></p></div><div class="f"><label for="company">Company</label><input id="company" name="company" aria-describedby="company-err" autocomplete="organization" maxlength="100"><p class="err" id="company-err" hidden></p></div></div>
+<p class="pmode"><b>Preview form.</b> Entries can be tested but are not sent or saved.</p>
+<div class="two"><div class="f"><label for="name">Name <span class="req">(required)</span></label><input id="name" name="name" aria-describedby="name-err" autocomplete="name" maxlength="80" required><p class="err" id="name-err" hidden></p></div><div class="f"><label for="company">Company</label><input id="company" name="company" aria-describedby="company-err" autocomplete="organization" maxlength="100"><p class="err" id="company-err" hidden></p></div></div>
 <div class="two"><div class="f"><label for="phone">Phone <span class="req">(required)</span></label><input id="phone" name="phone" aria-describedby="phone-err" type="tel" autocomplete="tel" maxlength="30" required><p class="err" id="phone-err" hidden></p></div><div class="f"><label for="email">Email</label><input id="email" name="email" aria-describedby="email-err" type="email" autocomplete="email" maxlength="120"><p class="err" id="email-err" hidden></p></div></div>
-<div class="two"><div class="f"><label for="type">Generator type <span class="req">(required)</span></label><select id="type" name="type" aria-describedby="type-err" required><option value="">Choose one</option><option value="diesel-standby">Diesel standby</option><option value="natural-gas-standby">Natural gas standby</option><option value="prime">Prime or continuous power</option><option value="not-sure">Not sure, help me choose</option></select><p class="err" id="type-err" hidden></p></div><div class="f"><label for="size">Size needed</label><select id="size" name="size" aria-describedby="size-err" ><option value="">Choose one</option><option value="under-50">Under 50 kW</option><option value="50-100">50 to 100 kW</option><option value="101-250">101 to 250 kW</option><option value="251-500">251 to 500 kW</option><option value="501-1000">501 to 1,000 kW</option><option value="1001-2000">1,001 to 2,000 kW</option><option value="over-2000">Over 2,000 kW</option><option value="not-sure">Not sure</option></select><p class="err" id="size-err" hidden></p></div></div>
-<div class="two"><div class="f"><label for="fuel">Fuel</label><select id="fuel" name="fuel" aria-describedby="fuel-err" ><option value="">Choose one</option><option value="diesel">Diesel</option><option value="natural-gas">Natural gas</option><option value="either">No preference</option></select><p class="err" id="fuel-err" hidden></p></div><div class="f"><label for="condition">Condition</label><select id="condition" name="condition" aria-describedby="condition-err" ><option value="">Choose one</option><option value="new">New</option><option value="used">Used</option><option value="rebuilt">Rebuilt</option><option value="either">No preference</option></select><p class="err" id="condition-err" hidden></p></div></div>
-<div class="two"><div class="f"><label for="volts">Voltage and phase</label><select id="volts" name="volts" aria-describedby="volts-err" ><option value="">Choose one</option><option value="120-240-1">120/240 V, single phase</option><option value="120-208-3">120/208 V, three phase</option><option value="277-480-3">277/480 V, three phase</option><option value="other">Something else</option><option value="not-sure">Not sure</option></select><p class="err" id="volts-err" hidden></p></div><div class="f"><label for="industry">Industry</label><select id="industry" name="industry" aria-describedby="industry-err" ><option value="">Choose one</option><option value="construction">Construction</option><option value="data-center">Data center or telecom</option><option value="healthcare">Healthcare</option><option value="oil-gas">Oil and gas</option><option value="manufacturing">Manufacturing or industrial</option><option value="building">Commercial building or facility</option><option value="government">Government or utility</option><option value="agriculture">Agriculture</option><option value="marine">Marine</option><option value="other">Other</option></select><p class="err" id="industry-err" hidden></p></div></div>
-<div class="two"><div class="f"><label for="when">When do you need it?</label><select id="when" name="when" aria-describedby="when-err" ><option value="">Choose one</option><option value="now">As soon as possible</option><option value="30-days">Within 30 days</option><option value="1-3-months">1 to 3 months</option><option value="later">More than 3 months</option><option value="planning">Just planning or pricing</option></select><p class="err" id="when-err" hidden></p></div><div class="f"><label for="location">Where is it going?</label><input id="location" name="location" aria-describedby="location-err" maxlength="100" placeholder="City and state"><p class="err" id="location-err" hidden></p></div></div>
-<div class="f"><label for="msg">Anything else?</label><textarea id="msg" name="msg" rows="5" maxlength="1500" aria-describedby="msg-err" placeholder="What it needs to run, nameplate details, questions"></textarea><p class="err" id="msg-err" hidden></p></div>
+<div class="two"><div class="f"><label for="type">Generator type <span class="req">(required)</span></label><select id="type" name="type" aria-describedby="type-err" required><option value="">Select</option><option value="diesel-standby">Diesel standby</option><option value="natural-gas-standby">Natural gas standby</option><option value="prime">Prime or continuous power</option><option value="not-sure">Not sure</option></select><p class="err" id="type-err" hidden></p></div><div class="f"><label for="size">Size</label><select id="size" name="size" aria-describedby="size-err" ><option value="">Select</option><option value="under-50">Under 50 kW</option><option value="50-100">50 to 100 kW</option><option value="101-250">101 to 250 kW</option><option value="251-500">251 to 500 kW</option><option value="501-1000">501 to 1,000 kW</option><option value="1001-2000">1,001 to 2,000 kW</option><option value="over-2000">Over 2,000 kW</option><option value="not-sure">Not sure</option></select><p class="err" id="size-err" hidden></p></div></div>
+<div class="two"><div class="f"><label for="fuel">Fuel</label><select id="fuel" name="fuel" aria-describedby="fuel-err" ><option value="">Select</option><option value="diesel">Diesel</option><option value="natural-gas">Natural gas</option><option value="either">No preference</option></select><p class="err" id="fuel-err" hidden></p></div><div class="f"><label for="condition">Condition</label><select id="condition" name="condition" aria-describedby="condition-err" ><option value="">Select</option><option value="new">New</option><option value="used">Used</option><option value="rebuilt">Rebuilt</option><option value="either">No preference</option></select><p class="err" id="condition-err" hidden></p></div></div>
+<div class="two"><div class="f"><label for="volts">Voltage and phase</label><select id="volts" name="volts" aria-describedby="volts-err" ><option value="">Select</option><option value="120-240-1">120/240 V, single phase</option><option value="120-208-3">120/208 V, three phase</option><option value="277-480-3">277/480 V, three phase</option><option value="other">Other</option><option value="not-sure">Not sure</option></select><p class="err" id="volts-err" hidden></p></div><div class="f"><label for="industry">Industry</label><select id="industry" name="industry" aria-describedby="industry-err" ><option value="">Select</option><option value="construction">Construction</option><option value="data-center">Data center or telecom</option><option value="healthcare">Healthcare</option><option value="oil-gas">Oil and gas</option><option value="manufacturing">Manufacturing or industrial</option><option value="building">Commercial building or facility</option><option value="government">Government or utility</option><option value="agriculture">Agriculture</option><option value="marine">Marine</option><option value="other">Other</option></select><p class="err" id="industry-err" hidden></p></div></div>
+<div class="two"><div class="f"><label for="when">Date required</label><select id="when" name="when" aria-describedby="when-err" ><option value="">Select</option><option value="now">Immediately</option><option value="30-days">Within 30 days</option><option value="1-3-months">1 to 3 months</option><option value="later">More than 3 months</option><option value="planning">Planning or budgeting</option></select><p class="err" id="when-err" hidden></p></div><div class="f"><label for="location">Project location</label><input id="location" name="location" aria-describedby="location-err" maxlength="100" placeholder="City and state"><p class="err" id="location-err" hidden></p></div></div>
+<div class="f"><label for="msg">Additional requirements</label><textarea id="msg" name="msg" rows="5" maxlength="1500" aria-describedby="msg-err" placeholder="Equipment to be supported, nameplate details, questions"></textarea><p class="err" id="msg-err" hidden></p></div>
 <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<button class="btn btn-a" type="submit">Send Inquiry</button>
-<p class="err" id="sendErr" role="alert" hidden>Your inquiry didn't go through. Please try again in a few minutes.</p>
+<button class="btn btn-a" type="submit">Submit Inquiry</button>
+<p class="err" id="sendErr" role="alert" hidden>Your inquiry could not be sent. Please try again in a few minutes.</p>
 </form>
 <div id="done" class="done" tabindex="-1" role="status" hidden></div>
 </div>
-<div class="facts"><h3>What happens next</h3><ol class="steps">
-<li>We read your inquiry.</li><li>We contact you by phone or email.</li><li>We go over the generators that fit.</li></ol>
-<h3>Don't know the details?</h3><p>Choose "Not sure" and use the message box to list what the generator has to run. A nameplate from your current unit helps too.</p>
-<p class="ph"><b>Placeholder</b> Area served and reply times, once confirmed.</p>
+<div class="facts"><h3>After you submit</h3><ol class="steps">
+<li>Your requirements are reviewed.</li><li>We contact you by phone or email.</li><li>We review suitable units and pricing with you.</li></ol>
+<h3>If specifications are unknown</h3><p>Select "Not sure" and list the equipment to be supported. Nameplate details from your current unit are also useful.</p>
+<p class="ph"><b>Placeholder</b> Service area and response time, to be confirmed.</p>
 </div></div></section>
 </main>
 <footer>
   <div class="wrap fgrid">
-    <div><a class="logo" href="../"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Industrial Gen</span></a><p>Generators for businesses, job sites and facilities.</p></div>
+    <div><a class="logo" href="../">Industrial Gen</a><p>Commercial and industrial generators</p></div>
     <div><h2>Pages</h2><a href="../">Home</a><a href="../generators/">Generators</a><a href="../about/">About</a><a href="../contact/">Request a Quote</a></div>
-    <div><h2>Contact</h2><a href="../contact/">Send an inquiry</a></div>
+    <div><h2>Inquiries</h2><a href="../contact/">Submit an inquiry form</a></div>
   </div>
   <p class="wrap copy">© <span id="yr">2026</span> Industrial Gen</p>
 </footer>
 
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>
