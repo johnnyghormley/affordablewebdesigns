@@ -1,4 +1,4 @@
-// Industrial Generators free design: phone menu, footer year, inquiry form.
+// Industrial Gen free design: phone menu, footer year, inquiry form.
 (function () {
   var b = document.getElementById("menuBtn"), m = document.getElementById("menu");
   if (b && m) b.addEventListener("click", function () {
@@ -47,7 +47,7 @@
   });
 
   var LABELS = [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["type", "Generator"], ["size", "Size"],
-    ["fuel", "Fuel"], ["condition", "New or used"], ["when", "Timeline"], ["location", "Location"], ["msg", "Message"]];
+    ["fuel", "Fuel"], ["condition", "Condition"], ["volts", "Voltage"], ["industry", "Industry"], ["when", "Timeline"], ["location", "Location"], ["msg", "Message"]];
 
   function add(parent, tag, text, cls) {
     var n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n;
@@ -58,25 +58,36 @@
     var bad = Object.keys(checks).filter(function (n) { return !check(n); });
     if (bad.length) { el[bad[0]].focus(); return; }
     var rows = LABELS.map(function (l) { return [l[1], shown(l[0])]; }).filter(function (r) { return r[1]; });
-    var to = f.getAttribute("data-to"), live = f.getAttribute("data-mode") === "live" && to;
+    var endpoint = f.getAttribute("data-endpoint"), live = f.getAttribute("data-mode") === "live" && endpoint;
+    if (!live) { finish(rows, false); return; }
+    var btn = f.querySelector("button[type=submit]"), fail = document.getElementById("sendErr"), data = {};
+    LABELS.forEach(function (l) { data[l[0]] = shown(l[0]); });
+    data.website = el.website.value;
+    btn.disabled = true; btn.textContent = "Sending..."; fail.hidden = true;
+    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); finish(rows, true); })
+      .catch(function () { fail.hidden = false; })
+      .then(function () { btn.disabled = false; btn.textContent = "Send Inquiry"; });
+  });
 
+  function finish(rows, sent) {
     done.textContent = "";
-    if (live) {
-      // Same approach as other AWD designs: open the visitor's email or text app with the inquiry filled in.
-      var body = encodeURIComponent(rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n"));
-      location.href = to.indexOf("@") > 0 ? "mailto:" + to + "?subject=" + encodeURIComponent("Generator inquiry") + "&body=" + body : "sms:" + to + "?&body=" + body;
-      add(done, "h2", "Your inquiry is ready to send");
-      add(done, "p", "Your email or text app should be open with everything filled in. Press send there to finish.");
+    var first = val("name").split(/\s+/)[0];
+    if (sent) {
+      add(done, "h2", "Thanks, " + first + ". We got your inquiry.");
+      add(done, "p", "We'll contact you using the phone or email you gave us. This is what you sent:");
     } else {
       add(done, "p", "Preview only: this inquiry was not sent or saved.", "pmode");
-      add(done, "h2", "Thanks, " + val("name").split(/\s+/)[0] + ". The form works.");
+      add(done, "h2", "Thanks, " + first + ". The form works.");
       add(done, "p", "Once the site is live, customers will see a confirmation here. This is what the inquiry would include:");
     }
     var dl = add(done, "dl", "");
     rows.forEach(function (r) { add(dl, "dt", r[0]); add(dl, "dd", r[1]); });
-    var back = add(done, "button", "Edit this inquiry", "btn btn-l"); back.type = "button";
-    back.addEventListener("click", function () { done.hidden = true; f.hidden = false; el.name.focus(); });
+    if (!sent) {
+      var back = add(done, "button", "Edit this inquiry", "btn btn-l"); back.type = "button";
+      back.addEventListener("click", function () { done.hidden = true; f.hidden = false; el.name.focus(); });
+    }
     f.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
     done.scrollIntoView({ block: "start" });
-  });
+  }
 })();
