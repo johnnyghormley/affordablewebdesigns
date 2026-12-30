@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#14263D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,6 @@
 <section class="ptitle"><div class="wrap"><h1>Request a Quote</h1><p class="lead">Name, phone number and generator type are required. All other fields are optional.</p></div></section>
 <section class="tight"><div class="wrap contact-grid">
 <div>
-<!-- Preview: nothing is sent or stored. To go live, set data-mode="live" and data-endpoint to the server address that delivers inquiries. The delivery address stays on the server, never in this page. -->
 <form id="askForm" data-mode="preview" data-endpoint="" novalidate>
 <h2>Generator inquiry</h2>
 <p class="pmode"><b>Preview form.</b> Entries can be tested but are not sent or saved.</p>
@@ -38,14 +37,15 @@
 <div class="f"><label for="msg">Additional requirements</label><textarea id="msg" name="msg" rows="5" maxlength="1500" aria-describedby="msg-err" placeholder="Equipment to be supported, nameplate details, questions"></textarea><p class="err" id="msg-err" hidden></p></div>
 <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <button class="btn btn-a" type="submit">Submit Inquiry</button>
-<p class="err" id="sendErr" role="alert" hidden>Your inquiry could not be sent. Please try again in a few minutes.</p>
+<p class="reply">You will receive a response by phone call or email within 24 to 48 hours.</p>
+<p class="err" id="sendErr" role="alert" hidden>Your inquiry was not sent. Please try again in a few minutes.</p>
 </form>
 <div id="done" class="done" tabindex="-1" role="status" hidden></div>
 </div>
 <div class="facts"><h3>After you submit</h3><ol class="steps">
-<li>Your requirements are reviewed.</li><li>We contact you by phone or email.</li><li>We review suitable units and pricing with you.</li></ol>
+<li>Your requirements are reviewed.</li><li>You will receive a response by phone call or email within 24 to 48 hours.</li><li>We review suitable units and pricing with you.</li></ol>
 <h3>If specifications are unknown</h3><p>Select "Not sure" and list the equipment to be supported. Nameplate details from your current unit are also useful.</p>
-<p class="ph"><b>Placeholder</b> Service area and response time, to be confirmed.</p>
+<p class="ph"><b>Placeholder</b> Service area, to be confirmed.</p>
 </div></div></section>
 </main>
 <footer>
@@ -57,6 +57,6 @@
   <p class="wrap copy">© <span id="yr">2026</span> Industrial Gen</p>
 </footer>
 
-<script src="../assets/site.js?v=5"></script>
+<script src="../assets/site.js?v=6"></script>
 </body>
 </html>

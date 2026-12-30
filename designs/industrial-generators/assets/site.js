@@ -66,7 +66,12 @@
     btn.disabled = true; btn.textContent = "Submitting..."; fail.hidden = true;
     fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); finish(rows, true); })
-      .catch(function () { fail.hidden = false; })
+      .catch(function (x) {
+        fail.textContent = x.message === "429" ? "Too many inquiries were sent from this connection. Please try again in 10 minutes."
+          : x.message === "400" ? "Your inquiry was not sent. Please check the form and try again."
+          : "Your inquiry was not sent. Please try again in a few minutes.";
+        fail.hidden = false;
+      })
       .then(function () { btn.disabled = false; btn.textContent = "Submit Inquiry"; });
   });
 
@@ -75,7 +80,7 @@
     var first = val("name").split(/\s+/)[0];
     if (sent) {
       add(done, "h2", "Thank you, " + first + ". Your inquiry has been received.");
-      add(done, "p", "We will contact you by phone or email. Your submission:");
+      add(done, "p", "You will receive a response by phone call or email within 24 to 48 hours. Your submission:");
     } else {
       add(done, "p", "Preview only: this inquiry was not sent or saved.", "pmode");
       add(done, "h2", "Thank you, " + first + ". The form is working.");
