@@ -13,6 +13,8 @@
     '#awd-ask :focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
     '#awd-ask .ask-open{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#FACC15;color:#1F2937;box-shadow:0 0 0 2px #1F2937,0 8px 24px rgba(0,0,0,.3)}' +
     '#awd-ask .ask-open:hover,#awd-ask .ask-send:hover{background:#EAB308}' +
+    '#awd-ask .ask-hint{position:relative;background:#1F2937;color:#fff;font-weight:700;font-size:15px;line-height:1.2;padding:11px 16px;border-radius:12px;box-shadow:0 0 0 2px #FACC15,0 8px 24px rgba(0,0,0,.3);margin-bottom:4px}' +
+    '.ask-hint::after{content:"";position:absolute;right:23px;bottom:-8px;width:14px;height:14px;background:#1F2937;border:solid #FACC15;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
     '.ask-box{width:340px;max-width:calc(100vw - 36px);max-height:calc(100vh - 108px);max-height:calc(100dvh - 108px);overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #E5E7EB,0 16px 44px rgba(0,0,0,.32)}' +
     '.ask-head{background:#1F2937;color:#fff;padding:18px 20px 16px;border-bottom:3px solid #FACC15}' +
     '.ask-head b{display:block;font-family:Montserrat,Inter,sans-serif;font-size:22px;font-weight:800;line-height:1.2}' +
@@ -42,12 +44,18 @@
       '</form>' +
       '<div class="ask-done" role="status" tabindex="-1" hidden><b>Thank you!</b><p>We\'ll be back with you within 12 hours.</p></div>' +
     '</div>' +
+    '<button type="button" class="ask-hint" hidden>Have a question?</button>' +
     '<button type="button" class="ask-open" aria-controls="ask-box" aria-expanded="false" aria-label="Ask a question">' + CHAT + '</button>';
   document.body.appendChild(root);
 
   var $ = function (s) { return root.querySelector(s); };
   var open = $('.ask-open'), box = $('.ask-box'), form = $('.ask-form'), err = $('.ask-err'), send = $('.ask-send'), doneMsg = $('.ask-done');
+  // Home page only: a "Have a question?" label pointing at the button, until the form is opened.
+  var hint = $('.ask-hint');
+  hint.hidden = !/^\/(index\.html)?$/.test(location.pathname);
+  hint.onclick = function () { show(true); };
   function show(on) {
+    hint.hidden = true;
     box.hidden = !on; open.innerHTML = on ? CLOSE : CHAT;
     open.setAttribute('aria-expanded', String(on)); open.setAttribute('aria-label', on ? 'Close' : 'Ask a question');
     if (!on) open.focus(); else if (!form.hidden) form.question.focus();
