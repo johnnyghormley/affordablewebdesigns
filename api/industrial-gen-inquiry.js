@@ -2,7 +2,7 @@
 //
 // GET  /api/industrial-gen-inquiry   -> { ready }   (ready = delivery is switched on and fully set up)
 // POST /api/industrial-gen-inquiry   body { name, company, phone, email, type, size, fuel, condition, volts,
-//                                          industry, when, location, msg, website }  -> { ok: true }
+//                                          industry, when, state, location, msg, website }  -> { ok: true }
 //
 // Sent through Resend. This repo is public, so the delivery address is NEVER written here, in the page or in
 // an error message. Everything private lives in Vercel environment variables:
@@ -27,6 +27,7 @@ const CHOICES = {
   condition: ["New", "Used", "Rebuilt", "No preference"],
   volts: ["120/240 V, single phase", "120/208 V, three phase", "277/480 V, three phase", "Other", "Not sure"],
   industry: ["Construction", "Data center or telecom", "Healthcare", "Oil and gas", "Manufacturing or industrial", "Commercial building or facility", "Government or utility", "Agriculture", "Marine", "Other"],
+  state: ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Puerto Rico", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming", "Other US territory"],
   when: ["Immediately", "Within 30 days", "1 to 3 months", "More than 3 months", "Planning or budgeting"]
 };
 
@@ -88,18 +89,18 @@ module.exports = async (req, res) => {
   const digits = v.phone.replace(/\D/g, "");
   const phoneOk = digits.length === 10 || (digits.length === 11 && digits[0] === "1");
   const emailOk = !v.email || /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[A-Za-z]{2,}$/.test(v.email);
-  if (v.name.length < 2 || !phoneOk || !emailOk || !v.type) return send(res, 400, { error: "fields" });
+  if (v.name.length < 2 || !phoneOk || !emailOk || !v.type || !v.state) return send(res, 400, { error: "fields" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "?";
   if (tooMany(ip)) return send(res, 429, { error: "slow_down" });
 
   const rows = [["Name", v.name], ["Company", v.company], ["Phone", v.phone], ["Email", v.email || "Not given"], ["Generator type", v.type],
     ["Size", v.size], ["Fuel", v.fuel], ["Condition", v.condition], ["Voltage and phase", v.volts], ["Industry", v.industry],
-    ["Date required", v.when], ["Project location", v.location]].filter((r) => r[1]);
+    ["Date required", v.when], ["Project state", v.state], ["Project city", v.location]].filter((r) => r[1]);
   const mail = {
     from: env("IGEN_INQUIRY_FROM"),
     to: [env("IGEN_INQUIRY_TO")],
-    subject: "Generator inquiry: " + v.type + " (" + v.name + ")",
+    subject: "Generator inquiry: " + v.type + " in " + v.state + " (" + v.name + ")",
     text: ["New inquiry from the Industrial Gen website", ""].concat(rows.map((r) => r[0] + ": " + r[1]),
       v.msg ? ["", "Additional requirements:", v.msg] : [],
       ["", "The website told this customer to expect a phone call or email within 24 to 48 hours.",

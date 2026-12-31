@@ -46,7 +46,8 @@
       return !d ? "Enter a phone number." : (d.length === 10 || (d.length === 11 && d[0] === "1")) ? "" : "Enter a 10-digit phone number, like (555) 123-4567.";
     },
     email: function () { return val("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) ? "Check the email address. It should look like name@company.com." : ""; },
-    type: function () { return val("type") ? "" : "Choose a generator type, or \"Not sure\"."; }
+    type: function () { return val("type") ? "" : "Choose a generator type, or \"Not sure\"."; },
+    state: function () { return val("state") ? "" : "Choose the state where the generator will be used."; }
   };
   function check(n) {
     var msg = checks[n](), e = document.getElementById(n + "-err");
@@ -60,7 +61,7 @@
   });
 
   var LABELS = [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["type", "Generator"], ["size", "Size"],
-    ["fuel", "Fuel"], ["condition", "Condition"], ["volts", "Voltage"], ["industry", "Industry"], ["when", "Timeline"], ["location", "Location"], ["msg", "Message"]];
+    ["fuel", "Fuel"], ["condition", "Condition"], ["volts", "Voltage"], ["industry", "Industry"], ["when", "Timeline"], ["state", "State"], ["location", "City"], ["msg", "Message"]];
 
   function add(parent, tag, text, cls) {
     var n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n;
