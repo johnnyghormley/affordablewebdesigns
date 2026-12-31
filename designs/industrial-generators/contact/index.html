@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Request a Generator Quote | Industrial Gen</title>
 <meta name="description" content="Request a quote or check availability on a commercial or industrial generator for a US project. Send the type, size, fuel and project state.">
 <link rel="canonical" href="https://www.industrialgen.net/contact/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#14263D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="stylesheet" href="../assets/site.css?v=10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.industrialgen.net/#org", "name": "Industrial Gen", "url": "https://www.industrialgen.net/", "areaServed": {"@type": "Country", "name": "United States"}, "description": "Commercial and industrial diesel and natural gas generators, new, used and rebuilt."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.industrialgen.net/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote", "item": "https://www.industrialgen.net/contact/"}]}]}</script>
 </head>
 <body>
@@ -30,9 +30,9 @@
 <section class="ptitle"><div class="wrap"><h1>Request a Generator Quote</h1><p class="lead">For projects in the United States. Name, phone number, generator type and project state are required.</p></div></section>
 <section class="tight"><div class="wrap contact-grid">
 <div>
-<form id="askForm" data-mode="preview" data-endpoint="" novalidate>
+<form id="askForm" data-mode="live" data-endpoint="/api/industrial-gen-inquiry" novalidate>
 <h2>Quote / Availability Request</h2>
-<p class="pmode"><b>Preview form.</b> Entries can be tested but are not sent or saved.</p>
+
 <div class="two"><div class="f"><label for="name">Name <span class="req">(required)</span></label><input id="name" name="name" aria-describedby="name-err" autocomplete="name" maxlength="80" required><p class="err" id="name-err" hidden></p></div><div class="f"><label for="company">Company</label><input id="company" name="company" aria-describedby="company-err" autocomplete="organization" maxlength="100"><p class="err" id="company-err" hidden></p></div></div>
 <div class="two"><div class="f"><label for="phone">Phone <span class="req">(required)</span></label><input id="phone" name="phone" aria-describedby="phone-err" type="tel" autocomplete="tel" maxlength="30" required><p class="err" id="phone-err" hidden></p></div><div class="f"><label for="email">Email</label><input id="email" name="email" aria-describedby="email-err" type="email" autocomplete="email" maxlength="120"><p class="err" id="email-err" hidden></p></div></div>
 <div class="two"><div class="f"><label for="type">Generator type <span class="req">(required)</span></label><select id="type" name="type" aria-describedby="type-err" required><option value="">Select</option><option value="diesel-standby">Diesel standby</option><option value="natural-gas-standby">Natural gas standby</option><option value="prime">Prime or continuous power</option><option value="not-sure">Not sure</option></select><p class="err" id="type-err" hidden></p></div><div class="f"><label for="size">Size</label><select id="size" name="size" aria-describedby="size-err" ><option value="">Select</option><option value="under-50">Under 50 kW</option><option value="50-100">50 to 100 kW</option><option value="101-250">101 to 250 kW</option><option value="251-500">251 to 500 kW</option><option value="501-1000">501 to 1,000 kW</option><option value="1001-2000">1,001 to 2,000 kW</option><option value="over-2000">Over 2,000 kW</option><option value="not-sure">Not sure</option></select><p class="err" id="size-err" hidden></p></div></div>
@@ -51,7 +51,7 @@
 <div class="facts"><h3>After you submit</h3><ol class="steps">
 <li>Your requirements are reviewed.</li><li>You will receive a response by phone call or email within 24 to 48 hours.</li><li>We review suitable units and pricing with you.</li></ol>
 <h3>If specifications are unknown</h3><p>Select "Not sure" and list the equipment to be supported. Nameplate details from your current unit are also useful.</p>
-<p class="ph"><b>Placeholder</b> Service area, to be confirmed.</p>
+
 </div></div></section>
 </main>
 <footer>
@@ -63,6 +63,6 @@
   <p class="wrap copy">© <span id="yr">2026</span> Industrial Gen</p>
 </footer>
 
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body>
 </html>
