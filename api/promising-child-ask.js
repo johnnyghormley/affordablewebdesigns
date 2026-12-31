@@ -11,7 +11,7 @@
 // Until the key is set, ready = false and the form falls back to opening a text message, like before.
 // "website" is a hidden trap field: real people leave it empty, spam bots fill it in.
 
-const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site"];
+const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site", "https://promisingchilddaycare.com", "https://www.promisingchilddaycare.com"];
 const AGES = ["", "Infant", "Toddler", "Pre-K", "School age"];
 const key = () => (process.env.PCLD_CALLMEBOT_KEY || "").trim();
 const phoneTo = () => (process.env.PCLD_WHATSAPP_PHONE || "+18329185965").trim();
