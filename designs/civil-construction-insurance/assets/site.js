@@ -28,7 +28,7 @@
     done.textContent = "";
     add(done, "p", "Preview only: this request was not sent or saved.", "ph"); add(done, "h2", "The form works"); add(done, "p", "Once the site is live, visitors will see a confirmation here. The request would include:");
     var dl = add(done, "dl", "");
-    [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["work", "Work"], ["state", "State"], ["crew", "Employees"], ["trucks", "Trucks"], ["when", "Needed"], ["expires", "Policy ends"], ["msg", "Message"]].forEach(function (r) {
+    [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["work", "Work"], ["state", "State"], ["crew", "Employees"], ["trucks", "Trucks"], ["when", "Needed"], ["expires", "Policy ends"], ["need", "Needs"], ["msg", "Message"]].forEach(function (r) {
       var x = el[r[0]], t = x.tagName === "SELECT" ? (x.value && x.options[x.selectedIndex].text) : val(r[0]); if (t) { add(dl, "dt", r[1]); add(dl, "dd", t); }
     });
     var back = add(done, "button", "Edit this request", "btn"); back.type = "button"; back.addEventListener("click", function () { done.hidden = true; f.hidden = false; el.name.focus(); });
