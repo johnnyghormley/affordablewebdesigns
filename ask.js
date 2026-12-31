@@ -31,7 +31,7 @@
   var root = document.createElement('div'); root.id = 'awd-ask';
   root.innerHTML =
     '<div class="ask-box" id="ask-box" role="dialog" aria-label="Ask us a question" hidden>' +
-      '<div class="ask-head"><b>Hi there 👋</b><span>Have a question? Enter it here.</span></div>' +
+      '<div class="ask-head"><b>Hi there 👋</b><span>Have a question? Enter it here. (Response will be within 12 hours.)</span></div>' +
       '<form class="ask-form" novalidate>' +
         '<label>Your question<textarea name="question" rows="3" maxlength="1500"></textarea></label>' +
         '<label>Phone number<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>' +
