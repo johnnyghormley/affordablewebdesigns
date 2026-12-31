@@ -7,15 +7,6 @@
   var GOOGLE_ADS_ID = '';        // e.g. 'AW-123456789'      (Google Ads → Goals → Conversions → tag setup)
   var GOOGLE_ADS_LEAD_LABEL = ''; // e.g. 'AbCdEfGhIjK'      (the part after the slash in send_to: 'AW-123456789/AbCdEfGhIjK')
 
-  var TAWK_ID = '6b36b3872a92354399db9bdb/1kb6qqi71'; // tawk.to live chat bubble (test, 2026-12-31). Set to '' to turn it off.
-
-  if (TAWK_ID) {
-    window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();
-    var chat = document.createElement('script');
-    chat.async = true; chat.src = 'https://embed.tawk.to/' + TAWK_ID; chat.charset = 'UTF-8'; chat.setAttribute('crossorigin', '*');
-    document.head.appendChild(chat);
-  }
-
   if (META_PIXEL_ID) {
     /* Meta's standard pixel loader */
     !function (f, b, e, v, n, t, s) {
