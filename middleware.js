@@ -1,12 +1,19 @@
-// yt-lipz.site (Y.T.Lipz's own domain, 2026-12-27) serves the files in designs/yt-lipz/ at its root.
+// Client sites on their own domains: each host serves its designs/<folder>/ files at its root.
+// yt-lipz.site (Y.T.Lipz) since 2026-12-27, industrialgen.net (Industrial Gen) since 2026-12-31.
 // Every other host passes through untouched.
-const HOSTS = ["yt-lipz.site", "www.yt-lipz.site"];
+const SITES = {
+  "yt-lipz.site": "/designs/yt-lipz",
+  "www.yt-lipz.site": "/designs/yt-lipz",
+  "industrialgen.net": "/designs/industrial-generators",
+  "www.industrialgen.net": "/designs/industrial-generators"
+};
 
 export default function middleware(request) {
   const url = new URL(request.url);
   const host = (request.headers.get("host") || "").toLowerCase();
-  if (!HOSTS.includes(host)) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/designs/yt-lipz/")) return;
-  url.pathname = "/designs/yt-lipz" + url.pathname;
+  const folder = Object.hasOwn(SITES, host) ? SITES[host] : "";
+  if (!folder) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith(folder + "/")) return;
+  url.pathname = folder + url.pathname;
   return new Response(null, { headers: { "x-middleware-rewrite": url.toString() } });
 }

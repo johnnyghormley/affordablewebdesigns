@@ -6,6 +6,19 @@
   });
   var y = document.getElementById("yr"); if (y) y.textContent = new Date().getFullYear();
 
+  // On the business's own address this is the real site, so the AWD preview bar is left off there.
+  if (/(^|\.)industrialgen\.net$/.test(location.hostname)) document.querySelectorAll(".preview").forEach(function (e) { e.remove(); });
+
+  // Generator pictures fade in once as they scroll into view. Without script or with reduced motion they simply show.
+  var figs = document.querySelectorAll(".room figure");
+  if (figs.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    figs.forEach(function (g) { io.observe(g); });
+  }
+
   // Phone quote bar: appears once the visitor scrolls past the top of the page.
   var bar = document.querySelector(".stick");
   if (bar) {

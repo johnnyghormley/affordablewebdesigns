@@ -14,7 +14,7 @@
 
 const crypto = require("crypto");
 
-const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site"];
+const ALLOWED_ORIGINS = ["https://awd-houston.site", "https://www.awd-houston.site", "https://industrialgen.net", "https://www.industrialgen.net"];
 const MAX_BODY = 12000;
 const env = (n) => (process.env[n] || "").trim();
 const ready = () => env("IGEN_INQUIRY_LIVE") === "true" && !!env("IGEN_INQUIRY_TO") && !!env("IGEN_INQUIRY_FROM") && !!env("IGEN_RESEND_KEY");
