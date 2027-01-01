@@ -29,6 +29,81 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/designs/traffic-control-insurance/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.trafficinsurance.net"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/designs/mixer-batch-plant-insurance/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.batchplantinsurance.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/designs/telecom-installation-insurance/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.usatelecominsurance.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/designs/civil-construction-insurance/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.constructioninsurance.us"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/designs/hydro-excavation-insurance/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.hydroexcavationinsurance.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

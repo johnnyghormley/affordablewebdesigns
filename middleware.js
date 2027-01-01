@@ -1,6 +1,6 @@
 // Client sites on their own domains: each host serves its designs/<folder>/ files at its root.
 // yt-lipz.site (Y.T.Lipz) since 2026-12-27, industrialgen.net (Industrial Gen) since 2026-12-31.
-// Five insurance sites since 2026-12-31 (still previews: noindex, quote forms off until launch).
+// Five insurance sites since 2026-12-31 (launched 2027-01-01).
 // Every other host passes through untouched.
 const SITES = {
   "yt-lipz.site": "/designs/yt-lipz",
