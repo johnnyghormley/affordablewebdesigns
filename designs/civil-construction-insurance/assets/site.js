@@ -27,12 +27,13 @@
     var bad = Object.keys(checks).filter(function (n) { return !check(n); }); if (bad.length) { el[bad[0]].focus(); return; }
     if (f.getAttribute("data-mode") !== "live") { preview(); return; }
     var btn = f.querySelector("button"), data = {};
-    ["name", "company", "phone", "email", "work", "state", "crew", "trucks", "when", "expires", "need", "msg", "website"].forEach(function (n) { data[n] = val(n); });
+    ["name", "company", "phone", "email", "work", "state", "crew", "trucks", "when", "expires", "need", "msg", "website"].forEach(function (n) { data[n] = shown(n); });
     btn.disabled = true; btn.textContent = "Sending...";
     fetch("/api/insurance-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (r) { btn.disabled = false; btn.textContent = "Send Request"; if (r.ok === true) sent(); else notSent(); });
   });
+  function shown(n) { var x = el[n]; return x.tagName === "SELECT" ? (x.value ? x.options[x.selectedIndex].text : "") : val(n); }
   function show() { f.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: "start" }); }
   function edit(label) { var back = add(done, "button", label, "btn"); back.type = "button"; back.addEventListener("click", function () { done.hidden = true; f.hidden = false; el.name.focus(); }); }
   function sent() {
@@ -41,7 +42,7 @@
   }
   function notSent() {
     var tel = f.getAttribute("data-tel"), nice = tel.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
-    var body = "Quote request: " + [val("name"), val("company"), val("phone"), val("email"), val("work"), val("state")].join(", ") + (val("msg") ? ". " + val("msg").slice(0, 300) : "");
+    var body = "Quote request: " + [val("name"), val("company"), val("phone"), val("email"), shown("work"), shown("state")].join(", ") + (val("msg") ? ". " + val("msg").slice(0, 300) : "");
     done.textContent = ""; add(done, "h2", "Your request was not sent"); add(done, "p", "The online form isn't working right now. Please call or text Mark Gilliam instead.");
     add(done, "p", "").appendChild(link("tel:" + tel, "Call " + nice)); add(done, "p", "").appendChild(link("sms:" + tel + "?&body=" + encodeURIComponent(body), "Text this request"));
     edit("Back to the form"); show();
