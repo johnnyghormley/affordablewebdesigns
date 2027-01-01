@@ -140,7 +140,8 @@
     if (!src && (q.get('gclid') || (paid && us === 'google'))) src = 'googlead';
     if (!src && paid && /^(facebook|fb|instagram|ig|meta)$/.test(us)) src = 'fbad';
     // City pages (pasadena/, deer-park/ ...) link here with ?src=city-<town>: note the town in the request.
-    var cityNote = /^city-[a-z-]+$/.test(src) ? '[City page: ' + src.slice(5) + ']' : '';
+    var cityNote = /^city-[a-z-]+$/.test(src) ? '[City page: ' + src.slice(5) + ']' :
+                   /^page-[a-z-]+$/.test(src) ? '[Came from page: /' + src.slice(5) + '/]' : ''; // cheap/, affordable/, website/, free/
     if (m[src]) document.getElementById('source').value = m[src];
     var parts = [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean);
     if (parts.length) adNote = '[Ad: ' + (us || 'unknown') + ' / ' + parts.join(' / ') + ']';
