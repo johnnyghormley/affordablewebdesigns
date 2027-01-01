@@ -6,8 +6,6 @@
   });
   var y = document.getElementById("yr"); if (y) y.textContent = new Date().getFullYear();
 
-  // On the business's own address this is the real site, so the AWD preview bar is left off there.
-  if (/(^|\.)industrialgen\.net$/.test(location.hostname)) document.querySelectorAll(".preview").forEach(function (e) { e.remove(); });
 
   // Generator pictures fade in once as they scroll into view. Without script or with reduced motion they simply show.
   var figs = document.querySelectorAll(".room figure");
