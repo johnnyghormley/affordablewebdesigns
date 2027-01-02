@@ -89,8 +89,18 @@
         <label>Your name<input name="name" required autocomplete="name"></label>
         <label>Business name<input name="business" required autocomplete="organization"></label>
         <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Type of business<input name="trade" maxlength="60" placeholder="e.g. salon, restaurant, plumbing"></label>
         <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
-        <input type="hidden" name="source" id="source">
+        <label>Current website (if any)<input name="website" placeholder="none"></label>
+        <label>How did you hear about us?
+          <select name="source" id="source">
+            <option value="">Choose one (optional)</option>
+            <option>Google search</option><option>Google ad</option><option>Google Maps</option><option>Facebook</option>
+            <option>Facebook/Instagram ad</option><option>LinkedIn</option>
+            <option>Nextdoor</option><option>Friend or referral</option><option>Johnny called, texted or emailed me</option>
+            <option>Met Johnny in person</option><option>Other</option>
+          </select>
+        </label>
         <label>Anything we should know? (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty<input name="company_url" tabindex="-1" autocomplete="off"></label>
         <button type="submit" class="btn btn-yellow btn-block">Send my request</button>
@@ -117,7 +127,7 @@
   // inquiry; database rules block it from reading or changing anything. If saving fails, fall back to email.
   var CRM_URL = 'https://mrklhkseyynmnjzbiokx.supabase.co/rest/v1/inquiries';
   var CRM_KEY = 'sb_publishable_8SekgbrdzwUzWaMCohwznQ_wPZaOpDo';
-  // Links fill in the hidden "source" field: ?src=google|googlead|maps|facebook|fbad|linkedin|nextdoor|referral|call|person
+  // Links can preselect "How did you hear about us?": ?src=google|googlead|maps|facebook|fbad|linkedin|nextdoor|referral|call|person
   // Ad links fill it in automatically from their UTM tags (utm_medium=paid or cpc), and the campaign/ad names
   // are added to the request's notes so the CRM shows which ad brought it in.
   var adNote = '';
