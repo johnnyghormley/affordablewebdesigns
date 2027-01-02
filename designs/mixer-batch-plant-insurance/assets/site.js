@@ -33,7 +33,7 @@
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (r) { btn.disabled = false; btn.textContent = "Send Request"; if (r.ok === true) sent(); else notSent(); });
   });
-  function shown(n) { var x = el[n]; return x.tagName === "SELECT" ? (x.value ? x.options[x.selectedIndex].text : "") : val(n); }
+  function shown(n) { var x = el[n]; if (!x) return ""; return x.tagName === "SELECT" ? (x.value ? x.options[x.selectedIndex].text : "") : val(n); }
   function show() { f.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: "start" }); }
   function edit(label) { var back = add(done, "button", label, "btn"); back.type = "button"; back.addEventListener("click", function () { done.hidden = true; f.hidden = false; el.name.focus(); }); }
   function sent() {
@@ -53,7 +53,7 @@
     add(done, "p", "Preview only: this request was not sent or saved.", "ph"); add(done, "h2", "The form works"); add(done, "p", "Once the site is live, visitors will see a confirmation here. The request would include:");
     var dl = add(done, "dl", "");
     [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["work", "Work"], ["state", "State"], ["crew", "Employees"], ["trucks", "Trucks"], ["when", "Needed"], ["expires", "Policy ends"], ["need", "Needs"], ["msg", "Message"]].forEach(function (r) {
-      var x = el[r[0]], t = x.tagName === "SELECT" ? (x.value && x.options[x.selectedIndex].text) : val(r[0]); if (t) { add(dl, "dt", r[1]); add(dl, "dd", t); }
+      var t = shown(r[0]); if (t) { add(dl, "dt", r[1]); add(dl, "dd", t); }
     });
     edit("Edit this request"); show();
   }

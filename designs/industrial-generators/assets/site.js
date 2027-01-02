@@ -59,7 +59,7 @@
   });
 
   var LABELS = [["name", "Name"], ["company", "Company"], ["phone", "Phone"], ["email", "Email"], ["type", "Generator"], ["size", "Size"],
-    ["fuel", "Fuel"], ["condition", "Condition"], ["volts", "Voltage"], ["industry", "Industry"], ["when", "Timeline"], ["state", "State"], ["location", "City"], ["msg", "Message"]];
+    ["fuel", "Fuel"], ["when", "Timeline"], ["state", "State"], ["location", "City"], ["msg", "Message"]];
 
   function add(parent, tag, text, cls) {
     var n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n;
