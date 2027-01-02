@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://www.yt-lipz.site/">
 <title>Y.T.Lipz Lip Gloss | Premium Gloss, Affordable Prices</title>
-<meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas: twelve shades with their own scents in wand tubes, clear tubes, squeeze tubes and roll-ons, with or without charms. From $7.99. Launching mid-February 2027.">
+<meta name="description" content="Y.T.Lipz lip gloss by Yvonne Thomas: twelve shades with their own scents in mini tubes, wand tubes, clear tubes, squeeze tubes and roll-ons, with or without charms. From $7.99. Launching mid-February 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=4">
@@ -84,7 +84,7 @@
       <div class="txt">
         <p class="brand">Y<i>.</i>T<i>.</i>Lipz</p>
         <h1>Lip gloss with shine you can see from across the room.</h1>
-        <p>Twelve shades, each with its own scent, in wand tubes, clear tubes, squeeze tubes and roll-ons, from $7.99. By Yvonne Thomas, launching mid-February 2027.</p>
+        <p>Twelve shades, each with its own scent, in mini tubes, wand tubes, clear tubes, squeeze tubes and roll-ons, from $7.99. By Yvonne Thomas, launching mid-February 2027.</p>
         <div class="ctas"><a class="btn" href="shop/">Shop the gloss</a><a class="btn light" href="shades/">See all shades</a></div>
       </div>
     </div>
@@ -100,8 +100,8 @@
   <section class="band page">
     <p class="kicker">Sizes &amp; prices</p>
     <h2>Pick your size</h2>
-    <p class="lead">Every shade comes in four sizes. Add clay charms inside for a fun look.</p>
-    <div class="grid four" id="sizeCards"></div>
+    <p class="lead">Every shade comes in six tube styles. Add clay charms inside for a fun look.</p>
+    <div class="grid" id="sizeCards"></div>
   </section>
 
   <section class="band page">
@@ -159,13 +159,13 @@
     <p class="copy">© <span id="yr">2026</span> Y.T.Lipz</p>
   </div>
 </footer>
-<script src="assets/yt.js?v=7"></script>
+<script src="assets/yt.js?v=8"></script>
 <script>
 (() => {
   const { SHADES, CAPS, SIZES, money, art, tube, scentText, $ } = YT;
   $("heroArt").innerHTML = tube(SHADES[3], CAPS[1]) + tube(SHADES[2], CAPS[5], { label: false });
   $("shadeCards").innerHTML = SHADES.map((x, i) => `<a class="card" href="shop/?shade=${x.key}"><div class="im">${tube(x, CAPS[i % CAPS.length])}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="scent">Scent: ${scentText(x)}</span></a>`).join("");
-  $("sizeCards").innerHTML = SIZES.map((z, i) => `<a class="card" href="shop/?size=${z.key}"><div class="im">${art(SHADES[[3,2,4,0][i]], z.key, CAPS[1], { charms: i % 2 === 1 })}</div><h3>${z.name}</h3><span class="pr">${money(z.p[0])} <small>· with charms ${money(z.p[1])}</small></span></a>`).join("");
+  $("sizeCards").innerHTML = SIZES.map((z, i) => `<a class="card" href="shop/?size=${z.key}"><div class="im">${art(SHADES[[3,2,4,0,1,11][i]], z.key, CAPS[1], { charms: i % 2 === 1 })}</div><h3>${z.name}</h3><span class="pr">${money(z.p[0])} <small>· with charms ${money(z.p[1])}</small></span></a>`).join("");
   $("caprow").innerHTML = CAPS.map((c, i) => `<figure>${tube(SHADES[[3,1,0,2,4,5][i]], c, { label: false })}<figcaption>${c.name}</figcaption></figure>`).join("");
 })();
 </script>

@@ -28,12 +28,16 @@ window.YT = (() => {
   // Sizes and prices: from Yvonne via Johnny (CRM note, 2026-12-06). p = [no charms, with charms] in cents.
   // The checkout function (api/yt-lipz-checkout.js) has the same table; the server's copy is the one that charges.
   const SIZES = [
+    { key: "2.5ml", name: "2.5 mL mini tube", short: "2.5 mL", kind: "mini", p: [899, 1199] },
     { key: "3ml", name: "3 mL wand tube", short: "3 mL", kind: "wand", p: [899, 1199] },
     { key: "5ml", name: "5 mL wand tube", short: "5 mL", kind: "wand", p: [1199, 1499] },
     { key: "8ml", name: "8 mL squeeze tube", short: "8 mL", kind: "squeeze", p: [799, 1099] },
     { key: "8c", name: "8 mL clear tube", short: "8 mL clear", kind: "clear", p: [899, 1199] },
     { key: "roll", name: "Roll-on", short: "Roll-on", kind: "roll", p: [899, 1199] }
   ];
+  // 2.5 mL minis use Made by Valencia's product photos (2027-01-02): img/mini/<shade>-mini|tube|lips.jpg.
+  const IMG = new URL("../img/mini/", document.currentScript.src).href;
+  const mini = (s) => `<svg viewBox="0 0 140 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.name} 2.5 mL mini lip gloss tube"><image href="${IMG}${s.key}-mini.jpg" x="0" y="106" width="140" height="348" style="mix-blend-mode:multiply"/></svg>`;
   const size = (k) => SIZES.find((z) => z.key === k);
   const price = (k, ch) => { const z = size(k); return z ? z.p[ch ? 1 : 0] : 0; };
   const money = (c) => "$" + (c / 100).toFixed(2);
@@ -54,7 +58,8 @@ window.YT = (() => {
 
   // Draw the right container for a size: wand tube (with cap style), squeeze tube or roll-on.
   function art(s, z, c, opts = {}) {
-    const k = (size(z) || SIZES[1]).kind;
+    const k = (size(z) || size("5ml")).kind;
+    if (k === "mini") return mini(s);
     return k === "squeeze" ? squeeze(s, opts) : k === "roll" ? rollon(s, opts) : k === "clear" ? tube(s, CAPS[0], { ...opts, plainCap: true }) : tube(s, c || CAPS[1], opts);
   }
 
@@ -260,5 +265,5 @@ ${opts.plainCap ? `<rect x="43" y="132" width="54" height="80" rx="5" fill="url(
     const y = $("yr"); if (y) y.textContent = new Date().getFullYear();
     badge();
   });
-  return { SHADES, CAPS, SIZES, size, price, money, FROM, tube, squeeze, rollon, art, smear, scentText, cart, lineText, toast, $ };
+  return { IMG, SHADES, CAPS, SIZES, size, price, money, FROM, tube, squeeze, rollon, art, smear, scentText, cart, lineText, toast, $ };
 })();

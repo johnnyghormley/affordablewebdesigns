@@ -10,6 +10,7 @@
 // ---- Yvonne's prices (from Johnny's CRM note, 2026-12-06), in cents: [no charms, with charms]. ----
 // Keep in step with SIZES in designs/yt-lipz/assets/yt.js (that copy only shows prices; this one charges).
 const SIZES = {
+  "2.5ml": { name: "2.5 mL mini tube", wand: false, p: [899, 1199] },
   "3ml": { name: "3 mL wand tube", wand: true, p: [899, 1199] },
   "5ml": { name: "5 mL wand tube", wand: true, p: [1199, 1499] },
   "8ml": { name: "8 mL squeeze tube", wand: false, p: [799, 1099] },
