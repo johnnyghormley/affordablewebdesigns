@@ -263,3 +263,10 @@ body > footer { margin-top: auto; }
 .client-review blockquote { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; color: #374151; }
 .client-review figcaption { font-weight: 700; font-size: 14px; }
 @media (max-width: 900px) { .clients-grid { grid-template-columns: 1fr; } }
+
+/* Six menu tabs fit on phones (Services added 2027-01-02) */
+@media (max-width: 480px) { .links { gap: 2px; } .links a { font-size: 12px; padding: 11px 2px; letter-spacing: -.1px; } }
+@media (max-width: 349px) { .links a { font-size: 10.5px; padding: 11px 1px; } }
+.links a, .nav .btn-sm { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) { .nav-inner { gap: 12px; } .links { gap: 12px; } .links a { font-size: 13.5px; } .nav .brand-text { font-size: 13px; white-space: nowrap; } .nav .btn-sm { padding-left: 12px; padding-right: 12px; font-size: 13px; } .nav .social { margin-left: 0; } }
+@media (min-width: 901px) and (max-width: 990px) { .nav .brand-text { display: none; } }
